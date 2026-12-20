@@ -1,5 +1,7 @@
 # value47.github.io
 
+Rules for content and code: [docs/RULES.md](docs/RULES.md). Read them before changing anything.
+
 Research notes per asset, served by GitHub Pages at https://value47.github.io from the repository root.
 Plain HTML, one stylesheet and one small script; no external fonts, libraries or trackers. Every page works
 without JavaScript; the script only adds the jump palette and keyboard shortcuts.
