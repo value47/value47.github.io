@@ -58,6 +58,8 @@ p { margin: 0 0 1.1rem; }
 .rows-compact { margin-top: .75rem; border-top: 1px solid var(--rule); }
 .rows-compact a { grid-template-columns: 6.5rem 1fr auto; padding: .7rem 0; }
 .rows-compact .name { font-size: 1rem; }
+.rows-compact li:last-child { border-bottom: 0; }
+.rows-terms a { grid-template-columns: 7.5rem 1fr auto; }
 .rows-compact .intro { font-size: .85rem; }
 
 /* Breadcrumb (WAI-ARIA APG pattern); separators are drawn in CSS, not read aloud. */
@@ -102,7 +104,7 @@ p { margin: 0 0 1.1rem; }
 .facts td { text-align: right; font-weight: 600; color: var(--ink); }
 .notes { max-width: var(--measure); margin: .9rem 0 0; padding-left: 1.2rem; color: var(--ink-2); }
 .notes li { margin-bottom: .4rem; }
-.note { margin-top: 2.5rem; }
+.page-body > .note:last-child { margin-top: 2.5rem; }
 .soon-box { border: 1px dashed var(--rule); border-radius: 4px; padding: 2rem 1.6rem; max-width: var(--measure); background: var(--wash); }
 .soon-box .badge { margin-bottom: .9rem; }
 .soon-text { font: 400 1.2rem/1.5 var(--serif); color: var(--ink-2); }
@@ -110,8 +112,10 @@ p { margin: 0 0 1.1rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (max-width: 720px) {
-  .crumbs .full { display: none; } .crumbs .abbr { display: inline; }
-  .rows-compact a { grid-template-columns: 1fr; }
+  /* Short asset label on phones; the full name stays for screen readers. */
+  .crumbs .full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .crumbs .abbr { display: inline; }
+  .rows-compact a, .rows-terms a { grid-template-columns: 1fr; }
   .page { padding-top: 2.5rem; } .lead { font-size: 1.15rem; }
   .grid { grid-template-columns: 1fr; }
   .wrap { padding: 0 1.25rem; }
@@ -119,3 +123,27 @@ p { margin: 0 0 1.1rem; }
   .rows a { grid-template-columns: 1fr; gap: .4rem; } .arrow { display: none; }
 }
 .back { margin-top: 3rem; }
+
+/* Page transitions: cross-document View Transitions. Browsers without them, and
+   visitors who prefer reduced motion, get plain page loads. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.site-head { view-transition-name: site-head; }
+.crumbs { view-transition-name: crumbs; }
+.page-title { view-transition-name: page-title; }
+.page-body { view-transition-name: page-body; }
+::view-transition-group(*) { animation-duration: .34s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(*), ::view-transition-new(*) { animation-duration: .34s; }
+html[data-vt="down"]::view-transition-old(page-title), html[data-vt="down"]::view-transition-old(page-body) {
+  animation: .3s cubic-bezier(.4, 0, 1, 1) both vt-out-left; }
+html[data-vt="down"]::view-transition-new(page-title), html[data-vt="down"]::view-transition-new(page-body) {
+  animation: .38s cubic-bezier(0, 0, .2, 1) .04s both vt-in-right; }
+html[data-vt="up"]::view-transition-old(page-title), html[data-vt="up"]::view-transition-old(page-body) {
+  animation: .3s cubic-bezier(.4, 0, 1, 1) both vt-out-right; }
+html[data-vt="up"]::view-transition-new(page-title), html[data-vt="up"]::view-transition-new(page-body) {
+  animation: .38s cubic-bezier(0, 0, .2, 1) .04s both vt-in-left; }
+@keyframes vt-out-left { to { transform: translateX(-3rem); opacity: 0; } }
+@keyframes vt-in-right { from { transform: translateX(3rem); opacity: 0; } }
+@keyframes vt-out-right { to { transform: translateX(3rem); opacity: 0; } }
+@keyframes vt-in-left { from { transform: translateX(-3rem); opacity: 0; } }

@@ -32,6 +32,31 @@ TERMS = [("short", "Short term"), ("long", "Long term")]
 NOT_ADVICE = "These are research notes, not investment advice."
 
 
+# Sets <html data-vt="down|up|side"> for the incoming page of a cross-document view
+# transition, from the URL depth of the page we came from. The CSS slides the content
+# from the right when going deeper and from the left when going up. Without view
+# transitions (or JavaScript) nothing happens and the links work as usual.
+DIRECTION_SCRIPT = """
+addEventListener("pagereveal", function (ev) {
+  var vt = ev.viewTransition;
+  if (!vt) return;
+  var from = "";
+  try {
+    var act = window.navigation && navigation.activation;
+    from = act && act.from && act.from.url ? act.from.url : document.referrer;
+  } catch (_) { from = document.referrer; }
+  if (!from) return;
+  function depth(u) {
+    return new URL(u, location.href).pathname.replace(/index\\.html$/, "").split("/").filter(Boolean).length;
+  }
+  var a = depth(from), b = depth(location.href);
+  var root = document.documentElement;
+  root.dataset.vt = b > a ? "down" : b < a ? "up" : "side";
+  vt.finished.finally(function () { delete root.dataset.vt; });
+});
+""".strip()
+
+
 def e(text) -> str:
     return escape(str(text), quote=True)
 
@@ -46,10 +71,12 @@ def breadcrumb(crumbs: list) -> str:
         text = e(label)
         if short and short != label:
             text = f'<span class="full">{e(label)}</span><span class="abbr" aria-hidden="true">{e(short)}</span>'
+        # One view-transition name per level: shared levels stay put, a new level fades in.
+        li = f'<li style="view-transition-name: crumb-{i}">'
         if i == last:
-            items.append(f'<li><a href="{e(href)}" aria-current="page">{text}</a></li>')
+            items.append(f'{li}<a href="{e(href)}" aria-current="page">{text}</a></li>')
         else:
-            items.append(f'<li><a href="{e(href)}">{text}</a></li>')
+            items.append(f'{li}<a href="{e(href)}">{text}</a></li>')
     return (
         '<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol>'
         + "".join(items)
@@ -88,6 +115,7 @@ def page(title: str, description: str, crumbs: list, head: str, body: str, updat
 <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
+<script>{DIRECTION_SCRIPT}</script>
 </head>
 <body>
 <div class="topbar">
@@ -160,6 +188,10 @@ def term_switch(a: dict, current: str) -> str:
     return switcher(f"{a['name']} technical terms", opts, current)
 
 
+def count(n: int, word: str) -> str:
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
 def asof(date: str) -> str:
     return f'<time datetime="{e(date)}">{e(date)}</time>'
 
@@ -199,13 +231,13 @@ def technical_page(a: dict, updated: str) -> str:
     rows = "\n".join(
         f"""    <li><a href="{url(a['id'], 'technical', tk)}">
       <span class="row-label">{e(label)}</span>
-      <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])} · {len(tech[tk]['facts'])} facts, {len(tech[tk]['notes'])} notes</span></span>
+      <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])} · {count(len(tech[tk]['facts']), 'fact')}, {count(len(tech[tk]['notes']), 'note')}</span></span>
       <span class="arrow" aria-hidden="true">&rarr;</span>
     </a></li>"""
         for tk, label in TERMS
     )
     body = f"""  <div class="section-head"><h2>Terms</h2></div>
-  <ul class="rows">
+  <ul class="rows rows-terms">
 {rows}
   </ul>
   <p class="note small">{NOT_ADVICE}</p>"""

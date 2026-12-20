@@ -9,6 +9,23 @@
 <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css">
+<script>addEventListener("pagereveal", function (ev) {
+  var vt = ev.viewTransition;
+  if (!vt) return;
+  var from = "";
+  try {
+    var act = window.navigation && navigation.activation;
+    from = act && act.from && act.from.url ? act.from.url : document.referrer;
+  } catch (_) { from = document.referrer; }
+  if (!from) return;
+  function depth(u) {
+    return new URL(u, location.href).pathname.replace(/index\.html$/, "").split("/").filter(Boolean).length;
+  }
+  var a = depth(from), b = depth(location.href);
+  var root = document.documentElement;
+  root.dataset.vt = b > a ? "down" : b < a ? "up" : "side";
+  vt.finished.finally(function () { delete root.dataset.vt; });
+});</script>
 </head>
 <body>
 <div class="topbar">
@@ -18,7 +35,7 @@
     <nav class="nav" aria-label="Main"><a href="/">Assets</a></nav>
   </div>
 </header>
-<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Assets</a></li><li><a href="/eth/"><span class="full">Ethereum</span><span class="abbr" aria-hidden="true">ETH</span></a></li><li><a href="/eth/analytical/" aria-current="page">Analytical</a></li></ol></div></nav>
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li style="view-transition-name: crumb-0"><a href="/">Assets</a></li><li style="view-transition-name: crumb-1"><a href="/eth/"><span class="full">Ethereum</span><span class="abbr" aria-hidden="true">ETH</span></a></li><li style="view-transition-name: crumb-2"><a href="/eth/analytical/" aria-current="page">Analytical</a></li></ol></div></nav>
 </div>
 <main>
 <div class="page"><div class="wrap">
