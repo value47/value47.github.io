@@ -55,6 +55,8 @@ p { margin: 0 0 1.1rem; }
 @media (max-width: 720px) {
   .page { padding-top: 2.5rem; } .lead { font-size: 1.15rem; }
   .grid { grid-template-columns: 1fr; }
-  .asset-list a { grid-template-columns: 3.5rem 1fr; } .arrow { display: none; }
+  .wrap { padding: 0 1.25rem; }
+  .card { padding: 1.1rem 1.15rem; }
+  .asset-list a { grid-template-columns: 1fr; gap: .4rem; } .arrow { display: none; }
 }
 .back { margin-top: 3rem; }
