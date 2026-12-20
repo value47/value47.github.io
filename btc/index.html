@@ -11,45 +11,49 @@
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+<div class="topbar">
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/">value<span>47</span></a>
     <nav class="nav" aria-label="Main"><a href="/">Assets</a></nav>
   </div>
 </header>
+<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="/">Assets</a></li><li><a href="/btc/" aria-current="page"><span class="full">Bitcoin</span><span class="abbr" aria-hidden="true">BTC</span></a></li></ol></div></nav>
+</div>
 <main>
 <div class="page"><div class="wrap">
-  <p class="kicker">BTC</p>
-  <h1>Bitcoin</h1>
+  <header class="page-title">
+    <p class="kicker">BTC</p>
+    <h1 id="page-title">Bitcoin</h1>
+    <nav class="switch" aria-label="Assets"><a href="/btc/" aria-current="page">BTC</a><a href="/eth/">ETH</a></nav>
+  </header>
+  <div class="page-body">
   <p class="lead">The reference market for our work: every rule was first built and tested on Bitcoin, and its market condition also steers our Ethereum view.</p>
-  <p class="note small">These are research notes, not investment advice. The figures come from simulations on past data.</p>
-  <section aria-labelledby="technical">
-  <div class="section-head"><h2 id="technical">Technical</h2></div>
+  <p class="note small">These are research notes, not investment advice.</p>
+  <div class="section-head"><h2>Sections</h2></div>
   <div class="grid">
-    <div class="card">
-      <h3 class="term">Long term</h3>
-      <p>The weekly chart moves slowly: about three confirmed weekly pivots a year, and a weekly bottom is usually confirmed five to six weeks after the low. The weekly trend acts as a filter on the daily signals: a daily signal against the weekly trend is read as counter-trend.</p>
-    </div>
-    <div class="card">
-      <h3 class="term">Short term</h3>
-      <p>The daily picture comes from confirmed daily pivots (Heikin-Ashi blocks, volatility from segmentation) and a Dow-style trend score. At our last review, the daily market condition had turned bearish in late November 2026. In this setting, the rules look for a confirmed daily bottom with a bullish pattern at it, such as an engulf, a hammer or a divergence, as the sign of a turn.</p>
-    </div>
+    <section class="card" aria-labelledby="sec-technical">
+      <h3 class="card-title" id="sec-technical"><a href="/btc/technical/">Technical <span aria-hidden="true">&rarr;</span></a></h3>
+      <p class="card-text">Fact sheets for the short term and the long term.</p>
+      <ul class="rows rows-compact">
+        <li><a href="/btc/technical/short/">
+          <span class="row-label">Short term</span>
+          <span><span class="name">TBD</span><span class="intro">As of <time datetime="2026-12-20">2026-12-20</time></span></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a></li>
+        <li><a href="/btc/technical/long/">
+          <span class="row-label">Long term</span>
+          <span><span class="name">TBD</span><span class="intro">As of <time datetime="2026-12-20">2026-12-20</time></span></span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="card card-soon" aria-labelledby="sec-analytical">
+      <h3 class="card-title" id="sec-analytical"><a href="/btc/analytical/">Analytical</a> <span class="badge">Coming soon</span></h3>
+      <p class="card-text">Our analytical view on Bitcoin is in preparation.</p>
+    </section>
   </div>
-  </section>
-  <section aria-labelledby="analytical">
-  <div class="section-head"><h2 id="analytical">Analytical</h2></div>
-  <div class="grid">
-    <div class="card">
-      <h3 class="term">Long term</h3>
-      <p>In our current-knowledge simulation from 2021 (today&#x27;s rules applied to the past), the rebalancing strategy returned about +606% against +166% for holding. Most of the edge comes from stepping aside in falling markets rather than from beating rallies. This is an in-sample result, not a forecast.</p>
-    </div>
-    <div class="card">
-      <h3 class="term">Short term</h3>
-      <p>Patterns at pivots work as probabilities, not certainties. A bullish engulf at a daily bottom has succeeded about 58% of the time, and most patterns have only tens of past cases, so each estimate carries a wide margin. We size each move by its success rate instead of treating a single signal as a verdict.</p>
-    </div>
   </div>
-  </section>
-  <p class="back small"><a href="/">&larr; All assets</a></p>
 </div></div>
 </main>
 <footer class="site-foot">

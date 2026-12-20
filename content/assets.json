@@ -8,13 +8,20 @@
       "intro": "The reference market for our work: every rule was first built and tested on Bitcoin, and its market condition also steers our Ethereum view.",
       "sections": {
         "technical": {
-          "short": "The daily picture comes from confirmed daily pivots (Heikin-Ashi blocks, volatility from segmentation) and a Dow-style trend score. At our last review, the daily market condition had turned bearish in late November 2026. In this setting, the rules look for a confirmed daily bottom with a bullish pattern at it, such as an engulf, a hammer or a divergence, as the sign of a turn.",
-          "long": "The weekly chart moves slowly: about three confirmed weekly pivots a year, and a weekly bottom is usually confirmed five to six weeks after the low. The weekly trend acts as a filter on the daily signals: a daily signal against the weekly trend is read as counter-trend."
+          "short": {
+            "as_of": "2026-12-20",
+            "headline": "TBD",
+            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
+            "notes": ["TBD"]
+          },
+          "long": {
+            "as_of": "2026-12-20",
+            "headline": "TBD",
+            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
+            "notes": ["TBD"]
+          }
         },
-        "analytical": {
-          "short": "Patterns at pivots work as probabilities, not certainties. A bullish engulf at a daily bottom has succeeded about 58% of the time, and most patterns have only tens of past cases, so each estimate carries a wide margin. We size each move by its success rate instead of treating a single signal as a verdict.",
-          "long": "In our current-knowledge simulation from 2021 (today's rules applied to the past), the rebalancing strategy returned about +606% against +166% for holding. Most of the edge comes from stepping aside in falling markets rather than from beating rallies. This is an in-sample result, not a forecast."
-        }
+        "analytical": null
       }
     },
     {
@@ -24,13 +31,20 @@
       "intro": "Ethereum follows Bitcoin's market condition in our system: the regime is read from Bitcoin, while the patterns and signals come from Ethereum's own chart.",
       "sections": {
         "technical": {
-          "short": "Ethereum's daily signals use its own confirmed pivots and patterns, but the market condition that decides when to step aside is Bitcoin's. At our last review that condition was bearish (late November 2026). We look for a confirmed daily bottom on Ethereum while Bitcoin's condition improves.",
-          "long": "Ethereum's weekly swings are larger than Bitcoin's: a typical weekly candle body is about one and a half times as large. That means fewer weekly pivots and deeper pullbacks inside a weekly trend, so weekly confirmations arrive late."
+          "short": {
+            "as_of": "2026-12-20",
+            "headline": "TBD",
+            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
+            "notes": ["TBD"]
+          },
+          "long": {
+            "as_of": "2026-12-20",
+            "headline": "TBD",
+            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
+            "notes": ["TBD"]
+          }
         },
-        "analytical": {
-          "short": "On Ethereum the patterns add less than the market condition does. In our tests from 2021, trading only on the condition's turns returned as much as adding the patterns; from 2024 the patterns gave a smoother ride (higher Sharpe ratio, smaller drawdown). So the short-term view leans more on Bitcoin's regime than on Ethereum's own signals.",
-          "long": "In our current-knowledge simulation from 2021, the rebalancing strategy returned about +836% against +206% for holding. Ethereum has deeper drawdowns than Bitcoin, and its results depend more on avoiding bear markets. This is an in-sample result, not a forecast."
-        }
+        "analytical": null
       }
     }
   ]
