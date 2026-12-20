@@ -71,7 +71,7 @@ p { margin: 0 0 1.1rem; }
   border: solid var(--ink-3); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: .8; }
 .crumbs a { color: var(--ink-2); text-decoration: none; padding: .2rem 0; }
 .crumbs a:hover { color: var(--accent); }
-.crumbs a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.crumbs .here { color: var(--ink); font-weight: 600; padding: .2rem 0; }
 .crumbs .abbr { display: none; }
 
 /* Page title block and sibling switcher (segmented control of plain links). */

@@ -64,7 +64,7 @@ def e(text) -> str:
 # --- shared page parts -------------------------------------------------------
 
 def breadcrumb(crumbs: list) -> str:
-    """WAI-ARIA breadcrumb. crumbs = [(label, href, short_label or None), ...]; the last is the current page."""
+    """WAI-ARIA breadcrumb; the current page is text, not a link (NN/g). crumbs = [(label, href, short_label or None), ...]; the last is the current page."""
     items = []
     last = len(crumbs) - 1
     for i, (label, href, short) in enumerate(crumbs):
@@ -74,7 +74,7 @@ def breadcrumb(crumbs: list) -> str:
         # One view-transition name per level: shared levels stay put, a new level fades in.
         li = f'<li style="view-transition-name: crumb-{i}">'
         if i == last:
-            items.append(f'{li}<a href="{e(href)}" aria-current="page">{text}</a></li>')
+            items.append(f'{li}<span class="here" aria-current="page">{text}</span></li>')
         else:
             items.append(f'{li}<a href="{e(href)}">{text}</a></li>')
     return (
