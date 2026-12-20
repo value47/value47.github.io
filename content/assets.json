@@ -10,15 +10,103 @@
         "technical": {
           "short": {
             "as_of": "2026-12-20",
-            "headline": "TBD",
-            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
-            "notes": ["TBD"]
+            "headline": "Daily trend down, while the 4-hour chart rebounds from the 16 Dec low.",
+            "state": "bearish",
+            "facts": [
+              [
+                "Market condition",
+                "Hyper-bearish (−2)",
+                "Weekly and daily trends both down. Our rules read it from Bitcoin for both coins."
+              ],
+              [
+                "Close",
+                "$47,077",
+                "Daily close of 19 Dec 2026, UTC."
+              ],
+              [
+                "Daily trend",
+                "−1 (narrowing)",
+                "Trend score from the last four confirmed daily pivots, from −3 to +3."
+              ],
+              [
+                "4-hour trend",
+                "+2 (uptrend)",
+                "Higher high and higher low on the 4-hour pivots."
+              ],
+              [
+                "Last daily pivot",
+                "Bottom $44,038, 16 Dec 2026",
+                "Confirmed on 19 Dec 2026."
+              ],
+              [
+                "Distance from it",
+                "+6.9%"
+              ],
+              [
+                "Last daily top",
+                "$50,433, 9 Dec 2026",
+                "Confirmed on 11 Dec 2026."
+              ],
+              [
+                "Daily volatility bar",
+                "5.2%",
+                "A swing must be larger than this to count as a daily pivot."
+              ],
+              [
+                "Latest pattern",
+                "Bearish divergence, 19 Dec",
+                "RSI and MACD divergence at a weekly level, on the 19 Dec candle."
+              ],
+              [
+                "30-day close range",
+                "$43,079–$61,271"
+              ]
+            ],
+            "notes": [
+              "Last 4-hour pivots: top $45,890 on 17 Dec, bottom $44,535 on 18 Dec."
+            ]
           },
           "long": {
             "as_of": "2026-12-20",
-            "headline": "TBD",
-            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
-            "notes": ["TBD"]
+            "headline": "Weekly trend down: price is 46% below the last weekly top of late September.",
+            "state": "bearish",
+            "facts": [
+              [
+                "Weekly trend",
+                "−1 (widening)",
+                "Closed at or below the last weekly low."
+              ],
+              [
+                "Last weekly pivot",
+                "Top $86,530, 28 Sep 2026",
+                "Confirmed on 2 Nov 2026."
+              ],
+              [
+                "Distance from it",
+                "−45.6%"
+              ],
+              [
+                "Previous weekly bottom",
+                "$59,577, 22 Jun 2026",
+                "Broken in November."
+              ],
+              [
+                "Lowest weekly close since",
+                "$46,429",
+                "Lowest weekly close since the last weekly top."
+              ],
+              [
+                "200-day average",
+                "$68,956"
+              ],
+              [
+                "Close vs 200-day average",
+                "−31.7%"
+              ]
+            ],
+            "notes": [
+              "Weekly pivots in 2026: bottom 23 Feb, top 4 May, bottom 22 Jun, top 28 Sep."
+            ]
           }
         },
         "analytical": null
@@ -33,15 +121,101 @@
         "technical": {
           "short": {
             "as_of": "2026-12-20",
-            "headline": "TBD",
-            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
-            "notes": ["TBD"]
+            "headline": "Price closed above the 9 Dec daily top; the 4-hour trend is up.",
+            "state": "neutral",
+            "facts": [
+              [
+                "Market condition",
+                "Hyper-bearish (−2)",
+                "Read from Bitcoin, as our rules do for Ethereum."
+              ],
+              [
+                "Close",
+                "$1,564",
+                "Daily close of 19 Dec 2026, UTC."
+              ],
+              [
+                "Daily trend",
+                "0 (narrowing)",
+                "Closed at or above the last daily high, so the downtrend is no longer confirmed."
+              ],
+              [
+                "4-hour trend",
+                "+3 (uptrend)",
+                "Last 4-hour bottom is above the older 4-hour top."
+              ],
+              [
+                "Last daily pivot",
+                "Bottom $1,360, 16 Dec 2026",
+                "Confirmed on 18 Dec 2026."
+              ],
+              [
+                "Distance from it",
+                "+15.0%"
+              ],
+              [
+                "Last daily top",
+                "$1,510, 9 Dec 2026",
+                "Confirmed on 14 Dec 2026."
+              ],
+              [
+                "Daily volatility bar",
+                "7.1%",
+                "A swing must be larger than this to count as a daily pivot."
+              ],
+              [
+                "Latest pattern",
+                "None on 19 Dec"
+              ],
+              [
+                "30-day close range",
+                "$1,330–$1,724"
+              ]
+            ],
+            "notes": [
+              "Last 4-hour pivots: top $1,489 on 17 Dec, bottom $1,429 on 18 Dec."
+            ]
           },
           "long": {
             "as_of": "2026-12-20",
-            "headline": "TBD",
-            "facts": [["TBD", "TBD"], ["TBD", "TBD"], ["TBD", "TBD"]],
-            "notes": ["TBD"]
+            "headline": "Weekly downtrend: a lower high and a lower low, 43% below the September top.",
+            "state": "bearish",
+            "facts": [
+              [
+                "Weekly trend",
+                "−2 (downtrend)",
+                "Lower high and lower low on the weekly pivots."
+              ],
+              [
+                "Last weekly pivot",
+                "Top $2,727, 28 Sep 2026",
+                "Confirmed on 2 Nov 2026."
+              ],
+              [
+                "Distance from it",
+                "−42.6%"
+              ],
+              [
+                "Previous weekly bottom",
+                "$1,572, 22 Jun 2026"
+              ],
+              [
+                "Lowest weekly close since",
+                "$1,432",
+                "Lowest weekly close since the last weekly top."
+              ],
+              [
+                "200-day average",
+                "$2,041"
+              ],
+              [
+                "Close vs 200-day average",
+                "−23.4%"
+              ]
+            ],
+            "notes": [
+              "The weekly top before that was $4,780 in August 2025."
+            ]
           }
         },
         "analytical": null

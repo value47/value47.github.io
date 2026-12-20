@@ -168,7 +168,7 @@ def page(title: str, description: str, crumbs: list, head: str, body: str, updat
 </div></div>
 </main>
 <footer class="site-foot">
-  <div class="wrap">Research notes, not investment advice. Updated {e(updated)}.</div>
+  <div class="wrap">Research notes, not investment advice. Updated {asof(updated)}.</div>
 </footer>
 <script type="application/json" id="v47-pages">{PAGES_JSON}</script>
 </body>
@@ -234,7 +234,9 @@ def count(n: int, word: str) -> str:
 
 
 def asof(date: str) -> str:
-    return f'<time datetime="{e(date)}">{e(date)}</time>'
+    import datetime as _dt
+    shown = _dt.date.fromisoformat(date).strftime("%d %b %Y").lstrip("0")
+    return f'<time datetime="{e(date)}">{e(shown)}</time>'
 
 
 def asset_page(a: dict, assets: list, updated: str) -> str:
