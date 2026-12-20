@@ -20,6 +20,8 @@ elegant and easier to use, with less text on each page and the detail one step a
 | 11 | [Rauno Freiberg, interaction design](https://rauno.me/craft/interaction-design) (designer of Vercel's command menu, built on Paco Coursey's [cmdk](https://www.npmjs.com/package/cmdk)) | Frequent keyboard actions must be instant (no opening animation); motion must start from where things live | Yes: palette opens instantly; page slides keep their direction |
 | 12 | [Nielsen Norman Group: breadcrumbs](https://www.nngroup.com/articles/breadcrumbs/) and [progressive disclosure](https://www.nngroup.com/articles/progressive-disclosure/) | Breadcrumbs show the place in the hierarchy, never wrap on phones; disclosure works best with at most two levels | Yes, and it changes the build (see below) |
 
+Webby Awards: the 2025 Financial Services & Banking category ([winners page](https://winners.webbyawards.com/winners/websites-and-mobile-sites/general-desktop-mobile-sites/financial-services-banking)) shows a People's Voice winner, Lighthouse Credit Union; it was not reviewed further. Our World in Data's Lovie Award (row 9) comes from the same academy (IADAS) as the Webbys.
+
 Not found: The FWA (thefwa.com) and CSS Design Awards (cssdesignawards.com) pages did not list their winners to an
 automated reader, so no example is cited from them. Linear's site is a well-known style reference for the ⌘K menu,
 but no award for it was found, so none is claimed.
@@ -51,4 +53,5 @@ but no award for it was found, so none is claimed.
 | Hover previews of the next page | Nothing on touch screens; the info tips already cover hover (NN/g: one clear way to the detail) |
 | Sparklines | Deferred until a price or score series exists in the content (Tufte, 10). Inventing data is out of scope |
 | An opening animation for the palette | Rauno (11): frequent actions must feel instant |
+| Fixed sizes with one breakpoint | Replaced by fluid type (clamp), 44 px touch targets and stacked facts under 420 px; checked from 320 to 1440 px |
 | Web fonts | Privacy and speed; system fonts already give a good serif and sans |

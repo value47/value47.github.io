@@ -21,6 +21,7 @@ siblings (BTC ⇄ ETH, Technical ⇄ Analytical, Short term ⇄ Long term). In b
 Transitions, going deeper slides the content in from the right and going up from the left; elsewhere, and with
 reduced motion preferred, pages simply load.
 
+Pages are responsive from 320 px up (fluid type, 44 px touch targets, facts stacked under 420 px).
 The breadcrumb shows the current page as text (not a link). Design choices and their sources:
 `docs/design-research.md`.
 
