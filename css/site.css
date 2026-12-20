@@ -165,3 +165,59 @@ html[data-vt="up"]::view-transition-new(page-title), html[data-vt="up"]::view-tr
 .more { margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: .75rem; }
 .more summary { cursor: pointer; color: var(--ink-2); font-weight: 600; font-size: .925rem; }
 .more summary:hover { color: var(--accent); }
+
+
+/* State chips: arrow + word, never colour alone. Shown only when a sheet has a state. */
+:root { --up: #2f6b45; --down: #a1402f; }
+@media (prefers-color-scheme: dark) { :root { --up: #86d3a0; --down: #f0a08f; } }
+.chip { display: inline-flex; align-items: center; gap: .25rem; font: 600 .72rem/1.5 var(--sans); letter-spacing: .02em;
+  white-space: nowrap; padding: .05rem .5rem; border-radius: 999px; border: 1px solid; vertical-align: middle;
+  color: var(--ink-2); border-color: var(--rule); background: var(--wash); font-variant-numeric: normal; }
+.chip-bullish { color: var(--up); border-color: color-mix(in srgb, var(--up) 35%, transparent);
+  background: color-mix(in srgb, var(--up) 9%, transparent); }
+.chip-bearish { color: var(--down); border-color: color-mix(in srgb, var(--down) 35%, transparent);
+  background: color-mix(in srgb, var(--down) 9%, transparent); }
+.chip-term { font-weight: 500; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; font-size: .62rem; }
+.glance { display: inline-flex; gap: .4rem; flex-wrap: wrap; justify-self: end; }
+.rows a:has(.glance) { grid-template-columns: 5rem 1fr auto auto; }
+.intro .chip { margin-left: .35rem; }
+.asof .chip { margin-left: .4rem; }
+.nobr { white-space: nowrap; } .nobr .tip-text { white-space: normal; }
+.facts th .tip-btn { width: 1.05rem; height: 1.05rem; font-size: .68rem; }
+
+/* Jump palette (Cmd/Ctrl K or "/"); added by js/site.js, absent without JavaScript. */
+.nav { display: flex; align-items: center; }
+.jump { margin-left: 1.2rem; display: inline-flex; align-items: center; gap: .5rem; font: 400 .85rem/1 var(--sans);
+  color: var(--ink-3); background: var(--wash); border: 1px solid var(--rule); border-radius: 6px; padding: .4rem .45rem .4rem .7rem;
+  cursor: pointer; }
+.jump[hidden] { display: none; }
+.jump:hover { color: var(--ink); border-color: var(--ink-3); }
+kbd { font: 500 .72rem/1 var(--sans); color: var(--ink-3); border: 1px solid var(--rule); border-bottom-width: 2px;
+  border-radius: 4px; padding: .15rem .35rem; background: var(--paper); }
+.palette { width: min(36rem, calc(100vw - 2rem)); max-height: min(30rem, calc(100vh - 6rem)); margin: 12vh auto auto;
+  padding: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 24px 64px rgb(0 0 0 / .25); overflow: hidden; }
+.palette[open] { display: flex; flex-direction: column; }
+.palette::backdrop { background: rgb(10 10 12 / .35); }
+.palette-form { display: flex; align-items: center; gap: .6rem; border-bottom: 1px solid var(--rule); padding: 0 1rem; margin: 0; }
+.palette-input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 1.05rem/1.4 var(--sans);
+  padding: 1rem 0; }
+.palette-input::placeholder { color: var(--ink-3); }
+.palette-list { display: flex; flex-direction: column; list-style: none; margin: 0; padding: .4rem; overflow-y: auto; flex: 1; }
+.palette-list a { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 1rem;
+  padding: .5rem .7rem; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.palette-title { font-weight: 600; }
+.palette-where { grid-row: 2; color: var(--ink-3); font-size: .82rem; }
+.palette-list .chip { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.palette-list li[aria-selected="true"] a { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.palette-list li.is-here .palette-title::after { content: "  · you are here"; font-weight: 400; color: var(--ink-3); font-size: .82rem; }
+.palette-empty { margin: 0; padding: 1rem 1.1rem; color: var(--ink-3); }
+.palette-help { margin: 0; padding: .55rem 1rem; border-top: 1px solid var(--rule); color: var(--ink-3); font-size: .78rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.palette-help .sep { width: 1rem; }
+@media (max-width: 720px) {
+  .jump { margin-left: .9rem; padding: .4rem .6rem; } .jump-key { display: none; }
+  .palette { margin-top: 4.5rem; } .palette-help { display: none; }
+  .rows a:has(.glance) { grid-template-columns: 1fr; }
+  .glance { justify-self: start; }
+}

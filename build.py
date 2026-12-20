@@ -23,12 +23,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content" / "assets.json"
-RESERVED = {"css", "content", "index", "404", "favicon"}
+RESERVED = {"css", "js", "docs", "content", "index", "404", "favicon"}
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 SECTIONS = [("technical", "Technical"), ("analytical", "Analytical")]
 TERMS = [("short", "Short term"), ("long", "Long term")]
+# Optional reading of a fact sheet: key -> (label, mark). The mark is a shape, so the
+# state never relies on colour alone.
+STATES = {"bullish": ("Bullish", "\u2197"), "bearish": ("Bearish", "\u2198"), "neutral": ("Neutral", "\u2192")}
 NOT_ADVICE = "These are research notes, not investment advice."
 
 
@@ -94,12 +97,29 @@ def switcher(label: str, options: list, current: str) -> str:
     return f'<nav class="switch" aria-label="{e(label)}">{"".join(links)}</nav>'
 
 
-CSS_VERSION = __import__("hashlib").sha1((Path(__file__).resolve().parent / "css" / "site.css").read_bytes()).hexdigest()[:10]
+def version(rel: str) -> str:
+    """Short content hash, appended as ?v= so browsers fetch a changed file at once."""
+    return __import__("hashlib").sha1((ROOT / rel).read_bytes()).hexdigest()[:10]
 
 
-def tip(text: str, label: str) -> str:
+CSS_VERSION = version("css/site.css")
+JS_VERSION = version("js/site.js")
+PAGES_JSON = "[]"  # the jump palette's page list, set in main()
+
+
+def chip(sheet: dict, prefix: str = "") -> str:
+    """State chip (arrow + word) for a fact sheet with an optional 'state'; empty without one."""
+    key = sheet.get("state")
+    if key not in STATES:
+        return ""
+    label, mark = STATES[key]
+    pre = f'<span class="chip-term">{e(prefix)}</span> ' if prefix else ""
+    return f'<span class="chip chip-{key}">{pre}<span aria-hidden="true">{mark}</span> {e(label)}</span>'
+
+
+def tip(text: str, label: str, key: str = "") -> str:
     """An info button whose text shows on hover, keyboard focus or tap (WAI-ARIA tooltip pattern)."""
-    tid = "tip-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    tid = "tip-" + re.sub(r"[^a-z0-9]+", "-", (key or label).lower()).strip("-")
     return (f'<span class="tip"><button type="button" class="tip-btn" aria-describedby="{tid}" '
             f'aria-label="About {e(label)}">i</button><span role="tooltip" id="{tid}" class="tip-text">{e(text)}</span></span>')
 
@@ -127,13 +147,14 @@ def page(title: str, description: str, crumbs: list, head: str, body: str, updat
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/site.css?v={CSS_VERSION}">
 <script>{DIRECTION_SCRIPT}</script>
+<script src="/js/site.js?v={JS_VERSION}" defer></script>
 </head>
 <body>
 <div class="topbar">
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/">value<span>47</span></a>
-    <nav class="nav" aria-label="Main"><a href="/"{nav_attr}>Assets</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/"{nav_attr}>Assets</a><button type="button" class="jump" hidden aria-keyshortcuts="Meta+K Control+K /">Jump to <kbd class="jump-key">\u2318K</kbd></button></nav>
   </div>
 </header>
 {breadcrumb(crumbs)}
@@ -149,6 +170,7 @@ def page(title: str, description: str, crumbs: list, head: str, body: str, updat
 <footer class="site-foot">
   <div class="wrap">Research notes, not investment advice. Updated {e(updated)}.</div>
 </footer>
+<script type="application/json" id="v47-pages">{PAGES_JSON}</script>
 </body>
 </html>
 """
@@ -164,12 +186,21 @@ def asset_crumbs(a: dict) -> list:
     return [("Assets", "/", None), (a["name"], url(a["id"]), a["symbol"])]
 
 
+def glance(a: dict) -> str:
+    """The asset's state chips, short and long term; empty while no sheet has a state."""
+    tech = a["sections"]["technical"]
+    chips = [chip(tech[tk], label.split()[0]) for tk, label in TERMS]
+    if not any(chips):
+        return ""
+    return '<span class="glance">' + "".join(c for c in chips if c) + "</span>"
+
+
 def index_page(assets: list, updated: str) -> str:
     items = "\n".join(
         f"""      <li><a href="{url(a['id'])}">
         <span class="sym">{e(a['symbol'])}</span>
         <span class="name">{e(a['name'])}</span>
-        <span class="arrow" aria-hidden="true">&rarr;</span>
+        {glance(a)}<span class="arrow" aria-hidden="true">&rarr;</span>
       </a></li>"""
         for a in assets
     )
@@ -211,7 +242,7 @@ def asset_page(a: dict, assets: list, updated: str) -> str:
     term_rows = "\n".join(
         f"""        <li><a href="{url(a['id'], 'technical', tk)}">
           <span class="row-label">{e(label)}</span>
-          <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])}</span></span>
+          <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])}{(' ' + chip(tech[tk])) if chip(tech[tk]) else ''}</span></span>
           <span class="arrow" aria-hidden="true">&rarr;</span>
         </a></li>"""
         for tk, label in TERMS
@@ -237,7 +268,7 @@ def technical_page(a: dict, updated: str) -> str:
     rows = "\n".join(
         f"""    <li><a href="{url(a['id'], 'technical', tk)}">
       <span class="row-label">{e(label)}</span>
-      <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])}</span></span>
+      <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])}{(' ' + chip(tech[tk])) if chip(tech[tk]) else ''}</span></span>
       <span class="arrow" aria-hidden="true">&rarr;</span>
     </a></li>"""
         for tk, label in TERMS
@@ -252,11 +283,21 @@ def technical_page(a: dict, updated: str) -> str:
                 crumbs, head, body, updated)
 
 
+def fact_label(fact: list, key: str) -> str:
+    """The fact's label; with a hint, an info tip that stays on the line of the label's last word."""
+    if len(fact) < 3:
+        return e(fact[0])
+    head, _, last = fact[0].rpartition(" ")
+    lead = e(head) + " " if head else ""
+    return f'{lead}<span class="nobr">{e(last)} {tip(fact[2], fact[0], key)}</span>'
+
+
 def term_page(a: dict, tk: str, label: str, updated: str) -> str:
     sheet = a["sections"]["technical"][tk]
     if sheet["facts"]:
         fact_rows = "\n".join(
-            f'      <tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in sheet["facts"])
+            f'      <tr><th scope="row">{fact_label(f, a["id"] + "-" + tk + "-" + str(i))}</th><td>{e(f[1])}</td></tr>'
+            for i, f in enumerate(sheet["facts"]))
         facts = f"""  <table class="facts">
     <caption class="visually-hidden">{e(label)} facts for {e(a['name'])}</caption>
     <tbody>
@@ -270,7 +311,8 @@ def term_page(a: dict, tk: str, label: str, updated: str) -> str:
                  + "\n".join(f"    <li>{e(n)}</li>" for n in sheet["notes"]) + "\n  </ul>\n  </details>")
     else:
         notes = ""
-    body = f"""  <p class="asof small">As of {asof(sheet['as_of'])}</p>
+    state = chip(sheet)
+    body = f"""  <p class="asof small">As of {asof(sheet['as_of'])}{(' ' + state) if state else ''}</p>
   <p class="lead headline">{e(sheet['headline'])}</p>
 {facts}
 {notes}"""
@@ -300,6 +342,27 @@ def not_found_page(updated: str) -> str:
                 title_block("404", "Page not found"), body, updated)
 
 
+def palette_pages(assets: list) -> list:
+    """Every page, for the jump palette: title, where it sits, url, optional state, search keys."""
+    pages = [{"title": "Assets", "where": "All assets", "url": "/", "keys": "home"}]
+    for a in assets:
+        tech = a["sections"]["technical"]
+        name, sym = a["name"], a["symbol"]
+        pages.append({"title": name, "where": f"{sym} · Asset", "url": url(a["id"]), "keys": a["id"]})
+        pages.append({"title": "Technical", "where": f"{name} ({sym})", "url": url(a["id"], "technical"),
+                      "keys": f"{sym} {a['id']}"})
+        for tk, label in TERMS:
+            item = {"title": label, "where": f"{name} ({sym}) · Technical", "url": url(a["id"], "technical", tk),
+                    "keys": f"{sym} {a['id']} {tk}"}
+            key = tech[tk].get("state")
+            if key in STATES:
+                item["state"] = {"key": key, "label": STATES[key][0], "mark": STATES[key][1]}
+            pages.append(item)
+        pages.append({"title": "Analytical", "where": f"{name} ({sym}) · coming soon",
+                      "url": url(a["id"], "analytical"), "keys": f"{sym} {a['id']} soon"})
+    return pages
+
+
 # --- validation --------------------------------------------------------------
 
 def fail(msg: str) -> None:
@@ -324,10 +387,14 @@ def validate_sheet(aid: str, tk: str, sheet) -> None:
     if not isinstance(sheet["facts"], list):
         fail(f"{where}.facts must be a list of [label, value] pairs")
     for i, fact in enumerate(sheet["facts"]):
-        ok = (isinstance(fact, list) and len(fact) == 2 and is_text(fact[0])
-              and (is_text(fact[1]) or (isinstance(fact[1], (int, float)) and not isinstance(fact[1], bool))))
+        ok = (isinstance(fact, list) and len(fact) in (2, 3) and is_text(fact[0])
+              and (is_text(fact[1]) or (isinstance(fact[1], (int, float)) and not isinstance(fact[1], bool)))
+              and (len(fact) == 2 or is_text(fact[2])))
         if not ok:
-            fail(f"{where}.facts[{i}] must be [label, value] (text label; text or number value)")
+            fail(f"{where}.facts[{i}] must be [label, value] or [label, value, hint] "
+                 "(text label; text or number value; text hint)")
+    if "state" in sheet and sheet["state"] not in STATES:
+        fail(f"{where}.state must be one of {', '.join(STATES)} (or left out)")
     if not isinstance(sheet["notes"], list) or not all(is_text(n) for n in sheet["notes"]):
         fail(f"{where}.notes must be a list of non-empty texts")
 
@@ -368,6 +435,8 @@ def main() -> None:
     data = json.loads(CONTENT.read_text(encoding="utf-8"))
     validate(data)
     updated, assets = data["updated"], data["assets"]
+    global PAGES_JSON
+    PAGES_JSON = json.dumps(palette_pages(assets), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     write(ROOT / "index.html", index_page(assets, updated))
     for a in assets:
         base = ROOT / a["id"]

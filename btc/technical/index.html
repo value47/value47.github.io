@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site.css?v=ad7b8a24d3">
+<link rel="stylesheet" href="/css/site.css?v=2d39796fca">
 <script>addEventListener("pagereveal", function (ev) {
   var vt = ev.viewTransition;
   if (!vt) return;
@@ -26,13 +26,14 @@
   root.dataset.vt = b > a ? "down" : b < a ? "up" : "side";
   vt.finished.finally(function () { delete root.dataset.vt; });
 });</script>
+<script src="/js/site.js?v=e17d056cd3" defer></script>
 </head>
 <body>
 <div class="topbar">
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/">value<span>47</span></a>
-    <nav class="nav" aria-label="Main"><a href="/">Assets</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/">Assets</a><button type="button" class="jump" hidden aria-keyshortcuts="Meta+K Control+K /">Jump to <kbd class="jump-key">⌘K</kbd></button></nav>
   </div>
 </header>
 <nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li style="view-transition-name: crumb-0"><a href="/">Assets</a></li><li style="view-transition-name: crumb-1"><a href="/btc/"><span class="full">Bitcoin</span><span class="abbr" aria-hidden="true">BTC</span></a></li><li style="view-transition-name: crumb-2"><span class="here" aria-current="page">Technical</span></li></ol></div></nav>
@@ -64,5 +65,6 @@
 <footer class="site-foot">
   <div class="wrap">Research notes, not investment advice. Updated 2026-12-20.</div>
 </footer>
+<script type="application/json" id="v47-pages">[{"title":"Assets","where":"All assets","url":"/","keys":"home"},{"title":"Bitcoin","where":"BTC · Asset","url":"/btc/","keys":"btc"},{"title":"Technical","where":"Bitcoin (BTC)","url":"/btc/technical/","keys":"BTC btc"},{"title":"Short term","where":"Bitcoin (BTC) · Technical","url":"/btc/technical/short/","keys":"BTC btc short"},{"title":"Long term","where":"Bitcoin (BTC) · Technical","url":"/btc/technical/long/","keys":"BTC btc long"},{"title":"Analytical","where":"Bitcoin (BTC) · coming soon","url":"/btc/analytical/","keys":"BTC btc soon"},{"title":"Ethereum","where":"ETH · Asset","url":"/eth/","keys":"eth"},{"title":"Technical","where":"Ethereum (ETH)","url":"/eth/technical/","keys":"ETH eth"},{"title":"Short term","where":"Ethereum (ETH) · Technical","url":"/eth/technical/short/","keys":"ETH eth short"},{"title":"Long term","where":"Ethereum (ETH) · Technical","url":"/eth/technical/long/","keys":"ETH eth long"},{"title":"Analytical","where":"Ethereum (ETH) · coming soon","url":"/eth/analytical/","keys":"ETH eth soon"}]</script>
 </body>
 </html>
