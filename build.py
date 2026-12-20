@@ -94,10 +94,21 @@ def switcher(label: str, options: list, current: str) -> str:
     return f'<nav class="switch" aria-label="{e(label)}">{"".join(links)}</nav>'
 
 
-def title_block(kicker: str, title: str, extra: str = "") -> str:
+CSS_VERSION = __import__("hashlib").sha1((Path(__file__).resolve().parent / "css" / "site.css").read_bytes()).hexdigest()[:10]
+
+
+def tip(text: str, label: str) -> str:
+    """An info button whose text shows on hover, keyboard focus or tap (WAI-ARIA tooltip pattern)."""
+    tid = "tip-" + re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
+    return (f'<span class="tip"><button type="button" class="tip-btn" aria-describedby="{tid}" '
+            f'aria-label="About {e(label)}">i</button><span role="tooltip" id="{tid}" class="tip-text">{e(text)}</span></span>')
+
+
+def title_block(kicker: str, title: str, extra: str = "", info: str = "") -> str:
+    t = " " + tip(info, title) if info else ""
     return f"""  <header class="page-title">
     <p class="kicker">{e(kicker)}</p>
-    <h1 id="page-title">{e(title)}</h1>
+    <h1 id="page-title">{e(title)}{t}</h1>
 {extra}  </header>"""
 
 
@@ -114,7 +125,7 @@ def page(title: str, description: str, crumbs: list, head: str, body: str, updat
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v={CSS_VERSION}">
 <script>{DIRECTION_SCRIPT}</script>
 </head>
 <body>
@@ -157,13 +168,12 @@ def index_page(assets: list, updated: str) -> str:
     items = "\n".join(
         f"""      <li><a href="{url(a['id'])}">
         <span class="sym">{e(a['symbol'])}</span>
-        <span><span class="name">{e(a['name'])}</span><span class="intro">{e(a['intro'])}</span></span>
+        <span class="name">{e(a['name'])}</span>
         <span class="arrow" aria-hidden="true">&rarr;</span>
       </a></li>"""
         for a in assets
     )
-    body = f"""  <p class="lead">Our technical view on each asset, short term and long term. The analytical view is coming soon.</p>
-  <div class="section-head"><h2>All assets</h2></div>
+    body = f"""  <div class="section-head"><h2>All assets</h2></div>
   <ul class="rows">
 {items}
   </ul>"""
@@ -206,23 +216,19 @@ def asset_page(a: dict, assets: list, updated: str) -> str:
         </a></li>"""
         for tk, label in TERMS
     )
-    body = f"""  <p class="lead">{e(a['intro'])}</p>
-  <p class="note small">{NOT_ADVICE}</p>
-  <div class="section-head"><h2>Sections</h2></div>
+    body = f"""  <div class="section-head"><h2>Sections</h2></div>
   <div class="grid">
     <section class="card" aria-labelledby="sec-technical">
       <h3 class="card-title" id="sec-technical"><a href="{url(a['id'], 'technical')}">Technical <span aria-hidden="true">&rarr;</span></a></h3>
-      <p class="card-text">Fact sheets for the short term and the long term.</p>
       <ul class="rows rows-compact">
 {term_rows}
       </ul>
     </section>
     <section class="card card-soon" aria-labelledby="sec-analytical">
       <h3 class="card-title" id="sec-analytical"><a href="{url(a['id'], 'analytical')}">Analytical</a> <span class="badge">Coming soon</span></h3>
-      <p class="card-text">Our analytical view on {e(a['name'])} is in preparation.</p>
     </section>
   </div>"""
-    head = title_block(a["symbol"], a["name"], "    " + asset_switch(assets, a["id"]) + "\n")
+    head = title_block(a["symbol"], a["name"], "    " + asset_switch(assets, a["id"]) + "\n", info=a["intro"])
     return page(f"{a['name']} ({a['symbol']}) · value47", a["intro"], asset_crumbs(a), head, body, updated)
 
 
@@ -231,7 +237,7 @@ def technical_page(a: dict, updated: str) -> str:
     rows = "\n".join(
         f"""    <li><a href="{url(a['id'], 'technical', tk)}">
       <span class="row-label">{e(label)}</span>
-      <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])} · {count(len(tech[tk]['facts']), 'fact')}, {count(len(tech[tk]['notes']), 'note')}</span></span>
+      <span><span class="name">{e(tech[tk]['headline'])}</span><span class="intro">As of {asof(tech[tk]['as_of'])}</span></span>
       <span class="arrow" aria-hidden="true">&rarr;</span>
     </a></li>"""
         for tk, label in TERMS
@@ -239,8 +245,7 @@ def technical_page(a: dict, updated: str) -> str:
     body = f"""  <div class="section-head"><h2>Terms</h2></div>
   <ul class="rows rows-terms">
 {rows}
-  </ul>
-  <p class="note small">{NOT_ADVICE}</p>"""
+  </ul>"""
     crumbs = asset_crumbs(a) + [("Technical", url(a["id"], "technical"), None)]
     head = title_block(a["name"], "Technical", "    " + section_switch(a, "technical") + "\n")
     return page(f"Technical · {a['name']} · value47", f"Technical view on {a['name']}, short term and long term.",
@@ -261,17 +266,14 @@ def term_page(a: dict, tk: str, label: str, updated: str) -> str:
     else:
         facts = '  <p class="muted">No facts yet.</p>'
     if sheet["notes"]:
-        notes = '  <ul class="notes">\n' + "\n".join(
-            f"    <li>{e(n)}</li>" for n in sheet["notes"]) + "\n  </ul>"
+        notes = (f'  <details class="more"><summary>Notes ({len(sheet["notes"])})</summary>\n  <ul class="notes">\n'
+                 + "\n".join(f"    <li>{e(n)}</li>" for n in sheet["notes"]) + "\n  </ul>\n  </details>")
     else:
-        notes = '  <p class="muted">No notes yet.</p>'
+        notes = ""
     body = f"""  <p class="asof small">As of {asof(sheet['as_of'])}</p>
   <p class="lead headline">{e(sheet['headline'])}</p>
-  <div class="section-head"><h2>Facts</h2></div>
 {facts}
-  <div class="section-head"><h2>Notes</h2></div>
-{notes}
-  <p class="note small">{NOT_ADVICE}</p>"""
+{notes}"""
     crumbs = asset_crumbs(a) + [("Technical", url(a["id"], "technical"), None),
                                 (label, url(a["id"], "technical", tk), None)]
     head = title_block(f"{a['name']} · Technical", label, "    " + term_switch(a, tk) + "\n")
@@ -282,7 +284,6 @@ def term_page(a: dict, tk: str, label: str, updated: str) -> str:
 def analytical_page(a: dict, updated: str) -> str:
     body = f"""  <div class="soon-box">
     <p class="badge">Coming soon</p>
-    <p class="soon-text">Our analytical view on {e(a['name'])} is in preparation. Short-term and long-term pages will appear here.</p>
     <p class="small"><a href="{url(a['id'], 'technical')}">See the technical view &rarr;</a></p>
   </div>"""
     crumbs = asset_crumbs(a) + [("Analytical", url(a["id"], "analytical"), None)]
