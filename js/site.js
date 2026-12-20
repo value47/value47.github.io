@@ -163,6 +163,10 @@
     }
   });
 
+  // On narrow screens a long trail scrolls sideways; start at its end, where the current page is.
+  var trail = document.querySelector(".crumbs ol");
+  if (trail && trail.scrollWidth > trail.clientWidth) trail.scrollLeft = trail.scrollWidth;
+
   var btn = document.querySelector(".jump");
   if (btn && typeof HTMLDialogElement === "function") {
     var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);

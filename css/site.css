@@ -149,17 +149,18 @@ html[data-vt="up"]::view-transition-new(page-title), html[data-vt="up"]::view-tr
 @keyframes vt-in-left { from { transform: translateX(-3rem); opacity: 0; } }
 
 /* Info tip: text on hover, keyboard focus or tap */
-.tip { position: relative; display: inline-block; vertical-align: middle; }
+.tip { position: static; display: inline-block; vertical-align: middle; }
+/* The tip text hangs from the left edge of the label it explains (the h1 or the fact's cell), so it never
+   leaves the screen, whatever the width or where the button sits. */
+.page-title h1, .facts th { position: relative; }
 .tip-btn { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1px solid var(--ink-3); background: transparent;
   color: var(--ink-3); font: 600 .75rem/1 var(--serif); font-style: italic; cursor: help; padding: 0; margin-left: .35rem; }
 .tip-btn:hover, .tip-btn:focus-visible { color: var(--accent); border-color: var(--accent); }
-.tip-text { position: absolute; left: 50%; top: calc(100% + .5rem); transform: translate(-50%, -4px); z-index: 40;
-  width: max-content; max-width: min(22rem, 80vw); padding: .7rem .9rem; border-radius: 6px; background: var(--ink); color: var(--paper);
+.tip-text { position: absolute; left: 0; top: calc(100% + .25rem); transform: translateY(-4px); z-index: 40;
+  width: max-content; max-width: min(24rem, calc(100vw - 2.5rem)); padding: .7rem .9rem; border-radius: 6px; background: var(--ink); color: var(--paper);
   font: 400 .9rem/1.45 var(--sans); letter-spacing: 0; text-align: left; box-shadow: 0 6px 24px rgb(0 0 0 / .18);
   opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease, transform .15s ease, visibility .15s; }
-.tip:hover .tip-text, .tip-btn:focus + .tip-text { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-@media (max-width: 720px) { .tip-text { left: auto; right: -1rem; transform: translateY(-4px); }
-  .tip:hover .tip-text, .tip-btn:focus + .tip-text { transform: none; } }
+.tip:hover .tip-text, .tip-btn:focus + .tip-text { opacity: 1; visibility: visible; transform: none; }
 @media (prefers-reduced-motion: reduce) { .tip-text { transition: none; } }
 /* Folded notes */
 .more { margin-top: 1.5rem; border-top: 1px solid var(--rule); padding-top: .75rem; }
@@ -220,4 +221,37 @@ kbd { font: 500 .72rem/1 var(--sans); color: var(--ink-3); border: 1px solid var
   .palette { margin-top: 4.5rem; } .palette-help { display: none; }
   .rows a:has(.glance) { grid-template-columns: 1fr; }
   .glance { justify-self: start; }
+}
+
+/* Responsive: fluid type and spacing, 44 px touch targets, stacked facts on very narrow screens. */
+body { font-size: clamp(1rem, .96rem + .2vw, 1.0625rem); }
+h2 { font-size: clamp(1.3rem, 1.15rem + .6vw, 1.5rem); }
+.lead { font-size: clamp(1.12rem, 1rem + .55vw, 1.3rem); }
+.name { font-size: clamp(1.12rem, 1.02rem + .45vw, 1.25rem); }
+.page { padding: clamp(2rem, 1rem + 4vw, 4rem) 0 clamp(3rem, 2rem + 4vw, 5rem); }
+.wrap { padding: 0 clamp(1rem, .6rem + 2vw, 1.5rem); }
+.rows a, .card-title a, .crumbs a, .switch a { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  .crumbs ol { height: 2.75rem; }
+  .crumbs a, .crumbs .here { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .15rem; }
+  .switch a { min-height: 2.75rem; padding: 0 1rem; }
+  .nav a, .jump, .brand { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .jump { min-height: 2.75rem; padding-top: 0; padding-bottom: 0; }
+  .more summary { display: flex; align-items: center; min-height: 2.75rem; }
+  .card-title a { display: inline-flex; align-items: center; gap: .3em; min-height: 2.75rem; }
+  /* The visible circle stays small; the button's hit area grows to 44 x 44. */
+  .tip-btn { position: relative; }
+  .tip-btn::after { content: ""; position: absolute; left: 50%; top: 50%; width: 2.75rem; height: 2.75rem;
+    transform: translate(-50%, -50%); }
+  .palette-list a { min-height: 2.75rem; }
+}
+@media (max-width: 26.25rem) {
+  .facts, .facts tbody, .facts tr, .facts th, .facts td { display: block; }
+  .facts tr { border-bottom: 1px solid var(--rule); padding: .55rem 0; }
+  .facts th, .facts td { border-bottom: 0; padding: 0; text-align: left; }
+  .facts th { font-size: .875rem; color: var(--ink-3); }
+  .switch { display: flex; } .switch a { flex: 1; justify-content: center; }
+  .site-head .wrap { height: 3.25rem; }
+  .nav a { margin-left: .9rem; } .jump { margin-left: .6rem; }
+  .crumbs li + li::before { margin: 0 .5rem 0 .35rem; }
 }
