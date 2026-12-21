@@ -207,3 +207,16 @@ details.fold > summary .intro { margin: 0; font-size: 14px; flex-basis: 100%; }
 @media (max-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } .kline { height: 240px; } }
 
 .does { margin: 0 0 4px; font-size: 16px; line-height: 1.55; }
+
+/* 2026 falls */
+.fallchart { width: 100%; height: 340px; }
+.events { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.events li { display: flex; gap: 12px; align-items: flex-start; scroll-margin-top: 80px; }
+.events li:target { background: var(--md-sys-color-secondary-container); border-radius: var(--md-sys-shape-medium); }
+.evn { flex: 0 0 28px; height: 28px; border-radius: 14px; display: grid; place-items: center; font-weight: 600; font-size: 13px;
+  background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.evlinks { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; margin: 4px 0 0; }
+.evlinks a.evnum { min-width: 28px; min-height: 28px; display: grid; place-items: center; border-radius: 14px;
+  background: var(--md-sys-color-surface-container-high); text-decoration: none; }
+.evtoggle { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-right: 8px; cursor: pointer; }
+.evtoggle input { width: 18px; height: 18px; accent-color: var(--md-sys-color-primary); }

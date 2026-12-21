@@ -4,15 +4,17 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { createLibrary, defineComponent } from "@openuidev/react-lang";
 import * as echarts from "echarts/core";
-import { PieChart, BarChart, CandlestickChart, ScatterChart } from "echarts/charts";
-import { TooltipComponent, GridComponent, DataZoomComponent } from "echarts/components";
+import { PieChart, BarChart, CandlestickChart, ScatterChart, LineChart } from "echarts/charts";
+import { TooltipComponent, GridComponent, DataZoomComponent, MarkLineComponent, LegendComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import data from "../data/chain.json";
 import explain from "../data/explain.json";
 import owners from "../data/owners.json";
 import does from "../data/does.json";
+import fall from "../data/fall2026.json";
+import ev from "../data/events2026.json";
 
-echarts.use([PieChart, BarChart, CandlestickChart, ScatterChart, TooltipComponent, GridComponent, DataZoomComponent, CanvasRenderer]);
+echarts.use([LineChart, MarkLineComponent, LegendComponent, PieChart, BarChart, CandlestickChart, ScatterChart, TooltipComponent, GridComponent, DataZoomComponent, CanvasRenderer]);
 
 const STAGE_COLOUR = { materials: "#8d6e63", equipment: "#5c6bc0", fabs: "#00897b", systems: "#3949ab",
   cloud: "#00838f", labs: "#8e24aa", energy: "#ef6c00" };
@@ -138,6 +140,8 @@ const UP = "#2e7d32", DOWN = "#c62828";
 function WeeklyChart({ sym }) {
   const ref = useRef(null);
   const [state, setState] = useState("loading");
+  const [showEv, setShowEv] = useState(() => { try { return localStorage.getItem("v47-events") !== "off"; } catch { return true; } });
+  const toggleEv = (on) => { setShowEv(on); try { localStorage.setItem("v47-events", on ? "on" : "off"); } catch {} };
   useEffect(() => {
     let chart, ro, gone = false;
     fetch(`weekly/${sym}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
@@ -161,7 +165,11 @@ function WeeklyChart({ sym }) {
           { gridIndex: 1, min: 0, max: 1, show: false }],
         dataZoom: [{ type: "inside", xAxisIndex: [0, 1] }],
         series: [
-          { type: "candlestick", data: k, itemStyle: { color: UP, color0: DOWN, borderColor: UP, borderColor0: DOWN } },
+          { type: "candlestick", data: k, itemStyle: { color: UP, color0: DOWN, borderColor: UP, borderColor0: DOWN },
+            markLine: { symbol: "none", silent: false, lineStyle: { color: cssVar("--md-sys-color-outline"), type: "dashed", width: 1 },
+              label: { show: false }, emphasis: { label: { show: true, formatter: (m) => m.name, color: text, fontSize: 11, position: "insideEndTop" } },
+              tooltip: { trigger: "item", formatter: (m) => { const e = ev.events[+m.name - 1]; return `${e.n}. ${e.date}<br><b>${e.title}</b><br>${e.text}`; } },
+              data: !showEv ? [] : ev.events.map((e) => { const w = d.t.filter((x) => x <= e.date).pop(); return w && { xAxis: w, name: String(e.n) }; }).filter(Boolean) } },
           { type: "scatter", name: "Top", data: tops, symbol: "triangle", symbolRotate: 180, symbolSize: 9, symbolOffset: [0, -10], itemStyle: { color: DOWN } },
           { type: "scatter", name: "Bottom", data: bots, symbol: "triangle", symbolSize: 9, symbolOffset: [0, 10], itemStyle: { color: UP } },
           { type: "bar", xAxisIndex: 1, yAxisIndex: 1, barWidth: "100%", data: d.trend.map((v) => ({ value: 1, itemStyle: { color: tcol(v), opacity: v === 0 ? 0.35 : 0.35 + 0.65 * Math.abs(v) / 3 } })) },
@@ -170,12 +178,14 @@ function WeeklyChart({ sym }) {
       ro = new ResizeObserver(() => chart.resize()); ro.observe(ref.current);
     }).catch(() => !gone && setState("missing"));
     return () => { gone = true; ro && ro.disconnect(); chart && chart.dispose(); };
-  }, [sym]);
+  }, [sym, showEv]);
   return (
     <div className="std-chart">
       <div className="std-label">Weekly candles, 5 years, log scale <span className="meta">· ▼ top ▲ bottom = our confirmed weekly pivots · strip = weekly trend (green up, red down)</span></div>
       {state === "missing" ? <p className="na">Price history not available.</p> :
-        <>{state === "loading" && <p className="meta">Loading chart…</p>}<div ref={ref} className="kline" role="img" aria-label={`Weekly price chart of ${sym} over five years`} /></>}
+        <>{state === "loading" && <p className="meta">Loading chart…</p>}<div ref={ref} className="kline" role="img" aria-label={`Weekly price chart of ${sym} over five years`} />
+        <p className="evlinks"><label className="evtoggle"><input type="checkbox" checked={showEv} onChange={(e) => toggleEv(e.target.checked)} /> Show events</label>
+          {showEv && <><a href="#fall2026">Dashed lines, 2026 events:</a>{ev.events.map((e) => <a className="evnum" key={e.n} href={`#fall2026-e${e.n}`} title={`${e.date}: ${e.title}`}>{e.n}</a>)}</>}</p></>}
     </div>
   );
 }
@@ -432,9 +442,77 @@ const Sources = defineComponent({
   component: () => <ol className="src">{data.sources.map(([t, u]) => <li key={u}><a href={u} rel="noopener">{t}</a></li>)}</ol>,
 });
 
-const LEAVES = [Kpis, Callout, Bullets, ChainMap, StageExplorer, DollarSplit, NodeSizes, WatchTable, GapTable, RiskList, Sources];
+
+// ---------- why prices fell in 2026 ----------
+const pct = (v) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(1)}%`;
+const LINECOL = ["#00696d", "#5c6bc0", "#c77700", "#7b5800"];
+const FallChart = defineComponent({
+  name: "FallChart", description: "Chips, the S&P 500, energy stocks and oil in 2026 (1 Jan = 100), with the numbered events", props: z.object({}),
+  component: () => {
+    const ref = useRef(null);
+    useEffect(() => {
+      const text = cssVar("--md-sys-color-on-surface"), grid = cssVar("--md-sys-color-outline-variant");
+      const chart = echarts.init(ref.current);
+      const names = Object.keys(fall.lines);
+      chart.setOption({
+        animation: false, textStyle: { color: text, fontFamily: cssVar("--font") }, color: LINECOL,
+        legend: { top: 0, textStyle: { color: text } }, tooltip: { trigger: "axis" },
+        grid: { left: 40, right: 16, top: 48, bottom: 28 },
+        xAxis: { type: "time", axisLabel: { color: text } },
+        yAxis: { type: "value", scale: true, axisLabel: { color: text }, splitLine: { lineStyle: { color: grid } } },
+        series: names.map((n, i) => ({ name: n, type: "line", showSymbol: false, data: fall.lines[n],
+          markLine: i ? undefined : { symbol: "none", silent: true, lineStyle: { color: cssVar("--md-sys-color-outline"), type: "dashed", width: 1 },
+            label: { formatter: (m) => m.name, color: text, fontSize: 10 }, data: ev.events.map((e) => ({ xAxis: e.date, name: String(e.n) })) } })),
+      });
+      const ro = new ResizeObserver(() => chart.resize()); ro.observe(ref.current);
+      return () => { ro.disconnect(); chart.dispose(); };
+    }, []);
+    return <div><div ref={ref} className="fallchart" role="img" aria-label="Line chart of chip stocks, the S&P 500, energy stocks and Brent oil in 2026, 1 January = 100" />
+      <p className="meta">1 Jan 2026 = 100, weekly. Data to {fall.as_of}. Numbers are the events below.</p></div>;
+  },
+});
+const CHECK = { price: "checked against daily prices", filing: "company filing", news: "news report, not confirmed" };
+const EventList = defineComponent({
+  name: "EventList", description: "The numbered 2026 events with dates and sources", props: z.object({}),
+  component: () => (
+    <ol className="events">{ev.events.map((e) => (
+      <li key={e.n} id={`fall2026-e${e.n}`}>
+        <span className="evn">{e.n}</span>
+        <div><div><b>{e.title}</b> <span className="meta">· {e.date}</span></div>
+          <div>{e.text}</div>
+          <div className="meta">{e.url ? <a href={e.url} rel="noopener" target="_blank">{e.src}</a> : e.src} · {CHECK[e.check]}</div></div>
+      </li>))}
+    </ol>),
+});
+const FallTable = defineComponent({
+  name: "FallTable", description: "Return per market over the two falls", props: z.object({}),
+  component: () => (
+    <div className="tablewrap"><table className="tbl">
+      <thead><tr><th>Market</th>{fall.windows.map((w) => <th key={w} className="num">{w}</th>)}</tr></thead>
+      <tbody>{fall.rows.map(([n, ...v]) => <tr key={n}><td data-label="Market">{n}</td>{v.map((x, i) => <td key={i} data-label={fall.windows[i]} className="num">{pct(x)}</td>)}</tr>)}</tbody>
+    </table><p className="meta">Daily closes, 2026. Funds: SOXX-style index (chips), QQQ, SPY, RSP, sector funds XLE, XLF, XLV, XLP, XLU; TLT; GLD.</p></div>),
+});
+const LEAVES = [FallChart, EventList, FallTable, Kpis, Callout, Bullets, ChainMap, StageExplorer, DollarSplit, NodeSizes, WatchTable, GapTable, RiskList, Sources];
 const leafUnion = z.union(LEAVES.map((c) => c.ref));
 
+function Fold({ id, title, intro, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const f = () => {
+      const h = location.hash.slice(1);
+      if (h === id || h.startsWith(id + "-")) {
+        ref.current.open = true;
+        requestAnimationFrame(() => (document.getElementById(h) || ref.current).scrollIntoView({ block: "start" }));
+      }
+    };
+    f(); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f);
+  }, [id]);
+  return (
+    <details className="sec fold" id={id} ref={ref}>
+      <summary><h2>{title}</h2><span className="intro">{intro}</span></summary>
+      <div style={{ display: "grid", gap: 16, paddingTop: 12 }}>{children}</div>
+    </details>);
+}
 const Section = defineComponent({
   name: "Section", description: "A titled section; folded unless open is true",
   props: z.object({ id: z.string(), title: z.string(), intro: z.string(), open: z.boolean(), children: z.array(leafUnion) }),
@@ -445,10 +523,7 @@ const Section = defineComponent({
       <div style={{ display: "grid", gap: 16 }}>{renderNode(props.children)}</div>
     </section>
   ) : (
-    <details className="sec fold" id={props.id}>
-      <summary><h2>{props.title}</h2><span className="intro">{props.intro}</span></summary>
-      <div style={{ display: "grid", gap: 16, paddingTop: 12 }}>{renderNode(props.children)}</div>
-    </details>
+    <Fold id={props.id} title={props.title} intro={props.intro}>{renderNode(props.children)}</Fold>
   ),
 });
 
