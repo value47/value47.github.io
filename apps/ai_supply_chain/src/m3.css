@@ -190,3 +190,18 @@ details.fold > summary .intro { margin: 0; font-size: 14px; flex-basis: 100%; }
 .owner dd { margin: 0; word-break: break-word; }
 .owner dd.weak { color: var(--md-sys-color-on-surface-variant); font-style: italic; }
 @media (max-width: 420px) { .owner dl { grid-template-columns: 1fr; } .owner dt { margin-top: 6px; } }
+
+/* standard company view */
+.sheet { width: min(720px, 100%); }
+.std { border-top: 1px solid var(--md-sys-color-outline-variant); margin-top: 12px; padding-top: 8px; }
+.std-name { font-size: 18px; margin: 4px 0 8px; }
+.std-label { font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
+.std-label .meta { font-weight: 400; }
+.kline { width: 100%; height: 300px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tile { background: var(--md-sys-color-surface-container-high); border-radius: var(--md-sys-shape-medium); padding: 10px; display: flex; flex-direction: column; gap: 2px; }
+.tile .tl { font-size: 12px; font-weight: 600; }
+.tile .tv { font-size: 20px; font-weight: 500; }
+.tile .tv.na, .na { color: var(--md-sys-color-on-surface-variant); font-style: italic; font-size: 14px; }
+.tile .th { font-size: 11px; color: var(--md-sys-color-on-surface-variant); line-height: 1.3; }
+@media (max-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } .kline { height: 240px; } }

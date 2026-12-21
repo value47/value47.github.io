@@ -4,14 +4,14 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { z } from "zod/v4";
 import { createLibrary, defineComponent } from "@openuidev/react-lang";
 import * as echarts from "echarts/core";
-import { PieChart, BarChart } from "echarts/charts";
-import { TooltipComponent, GridComponent } from "echarts/components";
+import { PieChart, BarChart, CandlestickChart, ScatterChart } from "echarts/charts";
+import { TooltipComponent, GridComponent, DataZoomComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import data from "../data/chain.json";
 import explain from "../data/explain.json";
 import owners from "../data/owners.json";
 
-echarts.use([PieChart, BarChart, TooltipComponent, GridComponent, CanvasRenderer]);
+echarts.use([PieChart, BarChart, CandlestickChart, ScatterChart, TooltipComponent, GridComponent, DataZoomComponent, CanvasRenderer]);
 
 const STAGE_COLOUR = { materials: "#8d6e63", equipment: "#5c6bc0", fabs: "#00897b", systems: "#3949ab",
   cloud: "#00838f", labs: "#8e24aa", energy: "#ef6c00" };
@@ -127,6 +127,101 @@ function OwnerBlock({ name, multi }) {
   );
 }
 
+// ---------- the standard company view: same chart and same five measures for every company ----------
+let FIN = null;
+const loadFin = () => (FIN ||= fetch("weekly/financials.json").then((r) => r.json()));
+let WIDX = null;
+const loadIdx = () => (WIDX ||= fetch("weekly/index.json").then((r) => r.json()));
+const UP = "#2e7d32", DOWN = "#c62828";
+
+function WeeklyChart({ sym }) {
+  const ref = useRef(null);
+  const [state, setState] = useState("loading");
+  useEffect(() => {
+    let chart, ro, gone = false;
+    fetch(`weekly/${sym}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+      if (gone || !ref.current) return;
+      setState("ok");
+      const text = cssVar("--md-sys-color-on-surface"), grid = cssVar("--md-sys-color-outline-variant");
+      chart = echarts.init(ref.current);
+      const k = d.t.map((_, i) => [d.o[i], d.c[i], d.l[i], d.h[i]]);
+      const tops = d.piv.filter((p) => p[1] === -1).map((p) => [p[0], p[2], p[3]]);
+      const bots = d.piv.filter((p) => p[1] === 1).map((p) => [p[0], p[2], p[3]]);
+      const tcol = (v) => (v > 0 ? UP : v < 0 ? DOWN : grid);
+      chart.setOption({
+        animation: false, textStyle: { color: text, fontFamily: cssVar("--font") },
+        tooltip: { trigger: "axis", axisPointer: { type: "cross" },
+          formatter: (ps) => { const i = ps[0].dataIndex; return `Week of ${d.t[i]}<br>Open ${d.o[i]} · Close ${d.c[i]}<br>High ${d.h[i]} · Low ${d.l[i]}<br>Weekly trend ${d.trend[i] > 0 ? "+" : ""}${d.trend[i]}`; } },
+        grid: [{ left: 56, right: 8, top: 8, bottom: "22%" }, { left: 56, right: 8, top: "86%", height: "9%" }],
+        xAxis: [{ type: "category", data: d.t, axisTick: { show: false },
+          axisLabel: { color: text, formatter: (v) => v.slice(0, 4), interval: (i) => i > 0 && d.t[i].slice(0, 4) !== d.t[i - 1].slice(0, 4) } },
+          { type: "category", data: d.t, gridIndex: 1, show: false }],
+        yAxis: [{ type: "log", min: (v) => v.min * 0.85, max: (v) => v.max * 1.15, axisLabel: { color: text, formatter: (v) => { const a = Number(v.toPrecision(2)); return a >= 1e6 ? a / 1e6 + "M" : a >= 1e3 ? a / 1e3 + "k" : a; } }, splitLine: { lineStyle: { color: grid } } },
+          { gridIndex: 1, min: 0, max: 1, show: false }],
+        dataZoom: [{ type: "inside", xAxisIndex: [0, 1] }],
+        series: [
+          { type: "candlestick", data: k, itemStyle: { color: UP, color0: DOWN, borderColor: UP, borderColor0: DOWN } },
+          { type: "scatter", name: "Top", data: tops, symbol: "triangle", symbolRotate: 180, symbolSize: 9, symbolOffset: [0, -10], itemStyle: { color: DOWN } },
+          { type: "scatter", name: "Bottom", data: bots, symbol: "triangle", symbolSize: 9, symbolOffset: [0, 10], itemStyle: { color: UP } },
+          { type: "bar", xAxisIndex: 1, yAxisIndex: 1, barWidth: "100%", data: d.trend.map((v) => ({ value: 1, itemStyle: { color: tcol(v), opacity: v === 0 ? 0.35 : 0.35 + 0.65 * Math.abs(v) / 3 } })) },
+        ],
+      });
+      ro = new ResizeObserver(() => chart.resize()); ro.observe(ref.current);
+    }).catch(() => !gone && setState("missing"));
+    return () => { gone = true; ro && ro.disconnect(); chart && chart.dispose(); };
+  }, [sym]);
+  return (
+    <div className="std-chart">
+      <div className="std-label">Weekly candles, 5 years, log scale <span className="meta">· ▼ top ▲ bottom = our confirmed weekly pivots · strip = weekly trend (green up, red down)</span></div>
+      {state === "missing" ? <p className="na">Price history not available.</p> :
+        <>{state === "loading" && <p className="meta">Loading chart…</p>}<div ref={ref} className="kline" role="img" aria-label={`Weekly price chart of ${sym} over five years`} /></>}
+    </div>
+  );
+}
+
+const MEASURES = [
+  ["revenue_growth", "Revenue growth", "Last fiscal year against the year before.", (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}%`],
+  ["operating_margin", "Operating margin", "Share of each sale left after running costs (last 12 months).", (v) => `${(v * 100).toFixed(1)}%`],
+  ["fcf_margin", "Free-cash-flow margin", "Cash left after investment, per sale (last 12 months).", (v) => `${(v * 100).toFixed(1)}%`],
+  ["roe", "Return on equity", "Profit per unit of shareholders' money (last 12 months).", (v) => `${(v * 100).toFixed(1)}%`],
+  ["net_debt_ebitda", "Net debt / EBITDA", "Years of operating profit to repay net debt; below 0 means more cash than debt.", (v) => (v < 0 ? "net cash" : `${v.toFixed(1)}×`)],
+];
+
+function Measures({ sym }) {
+  const [f, setF] = useState(undefined);
+  useEffect(() => { loadFin().then((j) => setF(j.companies[sym] || null)).catch(() => setF(null)); }, [sym]);
+  return (
+    <div className="std-measures">
+      <div className="std-label">Five measures <span className="meta">· value created and financial health{f && f.ttm_to ? ` · 12 months to ${f.ttm_to}` : ""}</span></div>
+      <div className="tiles">{MEASURES.map(([k, label, hint, fmt]) => {
+        const v = f ? f[k] : null;
+        return (
+          <div className="tile" key={k}>
+            <span className="tl">{label}</span>
+            <span className={`tv ${v == null ? "na" : ""}`}>{f === undefined ? "…" : v == null ? "not available" : fmt(v)}</span>
+            <span className="th">{hint}</span>
+          </div>);
+      })}</div>
+      <p className="meta">Source: Yahoo Finance fundamentals from company filings, as of 21 Dec 2026. Ratios, so the currency does not matter.</p>
+    </div>
+  );
+}
+
+function StandardView({ research, multi }) {
+  const [sym, setSym] = useState(undefined);
+  useEffect(() => { loadIdx().then((j) => setSym(j[research] || null)).catch(() => setSym(null)); }, [research]);
+  return (
+    <section className="std">
+      {multi && <h3 className="std-name">{research}</h3>}
+      {sym === undefined ? <p className="meta">Loading…</p> : sym === null ? <p className="na">Not listed on a stock exchange: no price chart or market financials.</p> : <>
+        <WeeklyChart sym={sym} />
+        <Measures sym={sym} />
+      </>}
+      {owners.companies[research] && <><div className="std-label">Who owns and runs it</div><OwnerBlock name={research} multi={false} /></>}
+    </section>
+  );
+}
+
 function CompanyPanel() {
   const read = () => { const m = location.hash.match(/co-([a-z0-9-]+)$/); return m ? BY_SLUG[m[1]] : null; };
   const [name, setName] = useState(read);
@@ -149,16 +244,15 @@ function CompanyPanel() {
         </nav>
         <h2 id="co-h">{name}</h2>
         <p className="meta">{country}{tickers.length ? ` · listed as ${tickers.join(", ")}` : " · not listed on its own"}</p>
+        {owners.alias[name] && <>
+          {owners.alias[name].map((r) => <StandardView key={r} research={r} multi={owners.alias[name].length > 1} />)}
+          <p className="meta">Owners and leaders researched 21 Dec 2026 from filings, company pages and press. Grey text: weakly sourced or not found.</p>
+        </>}
         <h3>What it is</h3><p>{what}</p>
         {why && <><h3>Why it matters</h3><p>{why}</p></>}
         <h3>Where it sits in the chain</h3>
         <ul className="plain">{places.map((p) => (
           <li key={p.n.name}><a href={`#stage-${p.n.stage}`}>{stageName(p.n.stage)}</a> › {p.n.name}: <b>{p.pct}%</b> share by {p.n.basis}, {p.n.year}</li>))}</ul>
-        {owners.alias[name] && <>
-          <h3>Who owns and runs it</h3>
-          {owners.alias[name].map((r) => <OwnerBlock key={r} name={r} multi={owners.alias[name].length > 1} />)}
-          <p className="meta">Researched 21 Dec 2026 from filings, company pages and press. Grey text: weakly sourced or not found.</p>
-        </>}
         <h3>Source of the share figure</h3>
         {srcs.length ? <ol className="src">{srcs.map((i) => <li key={i}><a href={data.sources[i][1]} rel="noopener">{data.sources[i][0]}</a></li>)}</ol>
           : <p className="meta">Share from our research notes of December 2026, which cite industry estimates; no single public study found.</p>}
