@@ -1,0 +1,337 @@
+{
+ "Shin-Etsu": [
+  "Japan",
+  "Japanese chemical group and the largest maker of the thin silicon discs (wafers) every chip is built on.",
+  "Chips cannot be made without wafers, and five firms make about 90% of them."
+ ],
+ "SUMCO": [
+  "Japan",
+  "Japanese company that makes only silicon wafers; number two in the world.",
+  "Its profits swing with wafer prices, which lag chip demand."
+ ],
+ "Siltronic": [
+  "Germany",
+  "German wafer maker, partly owned by Wacker Chemie.",
+  "The main European source of large silicon wafers."
+ ],
+ "SK Siltron": [
+  "South Korea",
+  "Korean wafer maker owned by the SK group, sister of SK hynix.",
+  "Not listed on its own; it supplies Korean memory makers."
+ ],
+ "GlobalWafers": [
+  "Taiwan",
+  "Taiwanese wafer maker with factories in Asia, Europe and a new one in Texas.",
+  "Its US plant matters for chips made in America."
+ ],
+ "Sibelco and The Quartz Corp (Spruce Pine)": [
+  "Mines in the United States (North Carolina); Sibelco is Belgian, The Quartz Corp Norwegian-owned",
+  "Two mining companies that dig unusually pure quartz in one small town, Spruce Pine.",
+  "The crucibles used to grow silicon crystals are made from this quartz. When Hurricane Helene shut the mines in 2024, the whole industry worried."
+ ],
+ "TOK, JSR and Shin-Etsu": [
+  "Japan",
+  "Three Japanese chemical makers of photoresist: the light-sensitive coating used to print circuit patterns on wafers.",
+  "The newest chips (printed with EUV light) depend almost entirely on these three."
+ ],
+ "JX Advanced Metals": [
+  "Japan",
+  "Japanese metals company that makes sputtering targets: blocks of ultra-pure metal that are vaporised to lay thin metal layers on chips.",
+  "It supplies about 60% of them worldwide."
+ ],
+ "China": [
+  "China",
+  "Country, not a company: Chinese mines and refineries produce almost all of the world's gallium and most rare earths.",
+  "China can restrict exports, as it did in 2023–2025; those controls are paused, not lifted."
+ ],
+ "Wacker, Hemlock and Tokuyama": [
+  "Germany, United States, Japan",
+  "The makers of the purest grade of polysilicon, the raw material melted down to grow wafers.",
+  "Few plants worldwide reach chip-grade purity."
+ ],
+ "Qatar (Ras Laffan)": [
+  "Qatar",
+  "Country, not a company: helium is a by-product of Qatar's huge gas plant at Ras Laffan.",
+  "Chip factories need helium for cooling; the plant was damaged in March 2026."
+ ],
+ "ASML": [
+  "Netherlands",
+  "Dutch maker of lithography machines, the 'printers' that draw circuit patterns onto wafers.",
+  "It is the only company in the world that makes EUV machines, needed for every leading chip."
+ ],
+ "Applied Materials": [
+  "United States",
+  "The biggest maker of chip-making machines overall: deposition, etching and more.",
+  "Almost every factory buys from it; about 27% of its sales are in China."
+ ],
+ "Lam Research": [
+  "United States",
+  "US maker of machines that etch (carve) and deposit layers on wafers.",
+  "Especially important for memory chips such as HBM."
+ ],
+ "KLA": [
+  "United States",
+  "US maker of inspection machines that find tiny defects on wafers.",
+  "Better inspection means more good chips per wafer; it holds more than half of this market."
+ ],
+ "Canon and Nikon": [
+  "Japan",
+  "The camera makers also build older-type lithography machines.",
+  "They serve less advanced chips; only ASML makes EUV."
+ ],
+ "Advantest": [
+  "Japan",
+  "Japanese maker of testers that check every finished chip works.",
+  "AI chips take much longer to test, so it sells more machines per chip."
+ ],
+ "Teradyne and others": [
+  "United States and others",
+  "Teradyne is the main US maker of chip testers, Advantest's rival.",
+  "The rest of the test market is split among smaller firms."
+ ],
+ "Hanmi Semiconductor": [
+  "South Korea",
+  "Korean maker of bonders that stack memory chips on top of each other to make HBM.",
+  "Most HBM made today goes through its machines."
+ ],
+ "Synopsys and Cadence": [
+  "United States",
+  "The two makers of the software engineers use to design chips (EDA).",
+  "No modern chip is designed without one of them."
+ ],
+ "Siemens EDA": [
+  "Germany",
+  "The chip-design software arm of Siemens, the third player after Synopsys and Cadence.",
+  "Part of the Siemens conglomerate, so not a pure play."
+ ],
+ "Arm": [
+  "United Kingdom",
+  "British company that designs processor blueprints and licenses them; it makes no chips itself.",
+  "Almost every phone and many AI servers use its designs."
+ ],
+ "Synopsys": [
+  "United States",
+  "Chip-design software and ready-made design blocks (IP) that chip makers license.",
+  "Second in design IP after Arm."
+ ],
+ "Cadence": [
+  "United States",
+  "Chip-design software and design blocks; Synopsys's main rival.",
+  "Holds a record order book."
+ ],
+ "Chinese makers (Naura, AMEC, Piotech)": [
+  "China",
+  "Chinese makers of chip-making machines, growing as China replaces foreign tools.",
+  "China wants at least half of the tools in new factories to be Chinese."
+ ],
+ "TSMC": [
+  "Taiwan",
+  "The world's largest contract chip maker: it manufactures chips designed by others.",
+  "It makes almost every AI accelerator, for Nvidia, AMD, Broadcom and Google."
+ ],
+ "Samsung Foundry": [
+  "South Korea",
+  "Samsung's contract chip-making business, far behind TSMC.",
+  "A second source if customers want to rely less on Taiwan."
+ ],
+ "SMIC": [
+  "China",
+  "China's largest contract chip maker.",
+  "Makes chips for Huawei and others under US export limits."
+ ],
+ "SK hynix": [
+  "South Korea",
+  "Korean memory maker and the leader in HBM, the fast memory stacked beside AI chips.",
+  "Each AI accelerator needs several HBM stacks; it supplies the largest share."
+ ],
+ "Samsung": [
+  "South Korea",
+  "The world's largest memory maker; also phones, screens and contract chips.",
+  "It caught up quickly in HBM during 2026."
+ ],
+ "Micron": [
+  "United States",
+  "The only large US memory maker: DRAM, HBM and flash.",
+  "Third in HBM; it expects the HBM market to triple in 2027."
+ ],
+ "SK hynix (incl. Solidigm)": [
+  "South Korea",
+  "SK hynix together with Solidigm, the flash-storage business it bought from Intel.",
+  "Flash stores the data AI models are trained on."
+ ],
+ "YMTC": [
+  "China",
+  "China's leading maker of flash memory (Yangtze Memory).",
+  "Private and under US export limits."
+ ],
+ "ASE / SPIL": [
+  "Taiwan",
+  "The world's largest chip packaging and testing company.",
+  "Packaging joins finished chips and memory into one unit; AI chips need advanced packaging."
+ ],
+ "Amkor": [
+  "United States",
+  "Second-largest packaging company, building a large plant in Arizona.",
+  "The main US-based option for packaging."
+ ],
+ "JCET": [
+  "China",
+  "China's largest chip packaging company.",
+  "Third in the world."
+ ],
+ "Tongfu": [
+  "China",
+  "Chinese packaging company and a major partner of AMD.",
+  ""
+ ],
+ "Powertech": [
+  "Taiwan",
+  "Taiwanese packaging and testing company focused on memory.",
+  "Plans the first large panel-level packaging line in early 2027."
+ ],
+ "Partner packagers": [
+  "Taiwan and others",
+  "Other firms (such as ASE and Amkor) that do parts of TSMC's advanced packaging.",
+  ""
+ ],
+ "Ibiden": [
+  "Japan",
+  "Japanese maker of the substrates: the small boards an AI chip sits on.",
+  "Substrates for AI chips are about 20% short of demand until 2027."
+ ],
+ "Nvidia": [
+  "United States",
+  "Designs the GPUs most AI models are trained and run on, plus the networking that connects them.",
+  "About 70% of AI chip sales; its chips are made by TSMC."
+ ],
+ "Huawei": [
+  "China",
+  "Chinese technology group whose Ascend AI chips are the main local alternative to Nvidia.",
+  "Private, and under US sanctions."
+ ],
+ "T-Head (Alibaba)": [
+  "China",
+  "Alibaba's in-house chip design unit.",
+  "Part of China's push to design its own AI chips."
+ ],
+ "Cambricon": [
+  "China",
+  "Chinese designer of AI chips, listed in Shanghai.",
+  "Gains as Chinese buyers move away from Nvidia."
+ ],
+ "Kunlunxin": [
+  "China",
+  "AI chip unit of Baidu.",
+  ""
+ ],
+ "Hygon": [
+  "China",
+  "Chinese designer of server processors and AI accelerators.",
+  ""
+ ],
+ "Broadcom and Marvell": [
+  "United States",
+  "They co-design custom AI chips for Google, Amazon, Meta and others, and make networking chips.",
+  "Custom chips are a growing alternative to Nvidia's."
+ ],
+ "Ethernet (Celestica, Nvidia, Arista, Cisco)": [
+  "United States, Canada",
+  "Ethernet is the standard networking technology; these firms build the switches that link AI servers.",
+  "Ethernet has overtaken Nvidia's own InfiniBand in AI clusters."
+ ],
+ "InfiniBand (Nvidia)": [
+  "United States",
+  "Nvidia's own high-speed networking for AI clusters.",
+  "Its share is shrinking as Ethernet improves."
+ ],
+ "Asia Vital Components": [
+  "Taiwan",
+  "Taiwanese maker of cooling parts, such as the cold plates that carry liquid over hot AI chips.",
+  "AI racks now need liquid cooling; it holds about 45% of cold plates."
+ ],
+ "Delta Electronics": [
+  "Taiwan",
+  "Taiwanese maker of power supplies and power systems for servers.",
+  "AI racks use far more power; new 800-volt designs start in 2027."
+ ],
+ "Amazon AWS": [
+  "United States",
+  "Amazon's cloud business: it rents computing power and storage.",
+  "The largest cloud provider."
+ ],
+ "Microsoft Azure": [
+  "United States",
+  "Microsoft's cloud business, and OpenAI's main provider.",
+  "Second-largest cloud provider."
+ ],
+ "Google Cloud": [
+  "United States",
+  "Alphabet's cloud business, which also rents out Google's own AI chips (TPUs).",
+  "Third-largest cloud provider."
+ ],
+ "Amazon": [
+  "United States",
+  "Online retail and AWS cloud; one of the four biggest spenders on AI data centres.",
+  ""
+ ],
+ "Alphabet": [
+  "United States",
+  "Google's parent; builds data centres, its own TPU chips and the Gemini models.",
+  ""
+ ],
+ "Microsoft": [
+  "United States",
+  "Software and Azure cloud; major investor in and supplier to OpenAI.",
+  ""
+ ],
+ "Meta": [
+  "United States",
+  "Facebook and Instagram's parent; spends heavily on AI data centres for its own models.",
+  ""
+ ],
+ "GE Vernova, Siemens Energy, Mitsubishi Heavy": [
+  "United States, Germany, Japan",
+  "The three makers of large gas turbines, the power plants many new data centres depend on.",
+  "Their order books are full to about 2030, which limits how fast data centres can be powered."
+ ],
+ "Kazakhstan (Kazatomprom)": [
+  "Kazakhstan",
+  "Kazatomprom is Kazakhstan's state uranium miner, the largest in the world.",
+  "Nuclear plants that power data centres need its uranium."
+ ],
+ "Canada (Cameco …)": [
+  "Canada",
+  "Cameco is Canada's largest uranium miner and a part owner of Westinghouse.",
+  ""
+ ],
+ "Namibia": [
+  "Namibia",
+  "Country, not a company: large uranium mines, many run by Chinese state firms.",
+  ""
+ ],
+ "Rosatom": [
+  "Russia",
+  "Russia's state nuclear company and the largest uranium enricher.",
+  "Western buyers are moving away from it, which tightens supply."
+ ],
+ "Urenco": [
+  "United Kingdom, Netherlands, Germany",
+  "European uranium enrichment company, owned by those three governments and utilities.",
+  "The main Western enricher."
+ ],
+ "CNNC": [
+  "China",
+  "China's state nuclear company.",
+  ""
+ ],
+ "Orano": [
+  "France",
+  "French state nuclear fuel company: mining, enrichment and recycling.",
+  ""
+ ],
+ "Hyosung Heavy Industries": [
+  "South Korea",
+  "Korean maker of very large power transformers.",
+  "Big transformers take 2–5 years to deliver; it supplies about half of the largest US ones."
+ ]
+}

@@ -8,6 +8,7 @@ import { PieChart, BarChart } from "echarts/charts";
 import { TooltipComponent, GridComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import data from "../data/chain.json";
+import explain from "../data/explain.json";
 
 echarts.use([PieChart, BarChart, TooltipComponent, GridComponent, CanvasRenderer]);
 
@@ -96,6 +97,54 @@ function useHashStage() {
   return st;
 }
 
+const CHOKE_TEXT = "A link only one or a few suppliers can provide. If one of them stops, the whole chain slows down, and there is no quick way around it.";
+function ChokeTip() {
+  return (
+    <span className="badge tip" tabIndex={0} aria-label={`Choke point: ${CHOKE_TEXT}`}>
+      Choke point<span className="tiptext" role="tooltip">{CHOKE_TEXT}</span>
+    </span>
+  );
+}
+
+const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const BY_SLUG = Object.fromEntries(Object.keys(explain).map((k) => [slug(k), k]));
+
+function CompanyPanel() {
+  const read = () => { const m = location.hash.match(/co-([a-z0-9-]+)$/); return m ? BY_SLUG[m[1]] : null; };
+  const [name, setName] = useState(read);
+  const ref = useRef(null);
+  useEffect(() => { const f = () => setName(read()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  useEffect(() => { if (name && ref.current) ref.current.focus(); }, [name]);
+  if (!name) return null;
+  const [country, what, why] = explain[name];
+  const st = (location.hash.match(/^#stage-([a-z]+)/) || [])[1];
+  const back = st ? `#stage-${st}` : "#map";
+  const places = data.nodes.flatMap((n) => n.shares.filter((h) => h[0] === name).map((h) => ({ n, pct: h[3], tk: h[1] })));
+  const tickers = [...new Set(places.map((p) => p.tk).filter((t) => t && t !== "private" && t !== "state"))];
+  const srcs = [...new Set(places.flatMap((p) => p.n.src || []))];
+  const close = (e) => { if (e.key === "Escape") location.hash = back; };
+  return (
+    <div className="scrim" onClick={(e) => { if (e.target === e.currentTarget) location.hash = back; }}>
+      <aside className="sheet" role="dialog" aria-modal="true" aria-labelledby="co-h" tabIndex={-1} ref={ref} onKeyDown={close}>
+        <nav className="crumbs" aria-label="Where you are">
+          <a href="#map">Chain</a> › {st && <><a href={back}>{stageName(st)}</a> › </>}<span aria-current="page">{name}</span>
+        </nav>
+        <h2 id="co-h">{name}</h2>
+        <p className="meta">{country}{tickers.length ? ` · listed as ${tickers.join(", ")}` : " · not listed on its own"}</p>
+        <h3>What it is</h3><p>{what}</p>
+        {why && <><h3>Why it matters</h3><p>{why}</p></>}
+        <h3>Where it sits in the chain</h3>
+        <ul className="plain">{places.map((p) => (
+          <li key={p.n.name}><a href={`#stage-${p.n.stage}`}>{stageName(p.n.stage)}</a> › {p.n.name}: <b>{p.pct}%</b> share by {p.n.basis}, {p.n.year}</li>))}</ul>
+        <h3>Sources</h3>
+        {srcs.length ? <ol className="src">{srcs.map((i) => <li key={i}><a href={data.sources[i][1]} rel="noopener">{data.sources[i][0]}</a></li>)}</ol>
+          : <p className="meta">Share from our research notes of December 2026, which cite industry estimates; no single public study found.</p>}
+        <a className="chip" href={back}>Back</a>
+      </aside>
+    </div>
+  );
+}
+
 function NodeCard({ n }) {
   let ci = 0;
   const parts = n.shares.map(([name, tk, cc, pct]) => {
@@ -107,18 +156,18 @@ function NodeCard({ n }) {
   return (
     <div className="card outlined node">
       <div className="node-head">
-        <h3>{n.name}</h3>{n.choke && <span className="badge">Choke point</span>}
+        <h3>{n.name}</h3>{n.choke && <ChokeTip />}
       </div>
       <div className="size">{n.size != null ? `Market ${fmtUsd(n.size)} · ${n.year}` : `Market size not found · ${n.year}`}</div>
       <div className="bar" role="img" aria-label={`${n.name}: ${label}`}>
         {parts.map((p) => <span key={p.name} title={`${p.name}: ${p.pct}%`} style={{ width: `${p.pct}%`, background: p.colour }} />)}
       </div>
-      <div className="leader"><b>{lead.name}</b> {lead.pct}%{lead.cc ? ` · ${lead.cc}` : ""}</div>
+      <div className="leader"><b>{explain[lead.name] ? <a href={`#stage-${n.stage}/co-${slug(lead.name)}`}>{lead.name}</a> : lead.name}</b> {lead.pct}%{lead.cc ? ` · ${lead.cc}` : ""}</div>
       <details className="more">
         <summary>All holders and notes</summary>
         <ul className="legend">
           {parts.map((p) => (
-            <li key={p.name}><i style={{ background: p.colour }} />{p.name} <b>{p.pct}%</b>
+            <li key={p.name}><i style={{ background: p.colour }} />{explain[p.name] ? <a href={`#stage-${n.stage}/co-${slug(p.name)}`}>{p.name}</a> : p.name} <b>{p.pct}%</b>
               {p.cc && <span className="cc">{p.cc}{p.tk && p.tk !== "private" && p.tk !== "state" ? ` · ${p.tk}` : ""}</span>}</li>
           ))}
         </ul>
@@ -138,6 +187,7 @@ const StageExplorer = defineComponent({
     const nodes = data.nodes.filter((n) => n.stage === st);
     return (
       <div ref={ref} id="explorer" style={{ scrollMarginTop: 120 }} aria-live="polite">
+        <CompanyPanel />
         {!stage ? <p className="hint">Pick a stage above to see who holds each part of it.</p> : (
           <div className="explorer" style={{ "--c": STAGE_COLOUR[stage.id] }}>
             <div className="explorer-head">
