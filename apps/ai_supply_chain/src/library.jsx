@@ -1,0 +1,301 @@
+// The page's OpenUI component library: Material 3 styled components that turn data/chain.json into information.
+// The page itself is written in OpenUI Lang (page.openui.js) and rendered by @openuidev/react-lang's Renderer.
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { z } from "zod/v4";
+import { createLibrary, defineComponent } from "@openuidev/react-lang";
+import * as echarts from "echarts/core";
+import { PieChart, BarChart } from "echarts/charts";
+import { TooltipComponent, GridComponent } from "echarts/components";
+import { CanvasRenderer } from "echarts/renderers";
+import data from "../data/chain.json";
+
+echarts.use([PieChart, BarChart, TooltipComponent, GridComponent, CanvasRenderer]);
+
+const STAGE_COLOUR = { materials: "#8d6e63", equipment: "#5c6bc0", fabs: "#00897b", systems: "#3949ab",
+  cloud: "#00838f", labs: "#8e24aa", energy: "#ef6c00" };
+const PALETTE = ["#006a6a", "#4b607c", "#9a4058", "#7a5900", "#3f6837", "#6750a4", "#b3261e", "#00639b"];
+const OTHER = "#9aa5a4";
+const stageName = (id) => (data.stages.find((s) => s.id === id) || {}).name || id;
+const fmtUsd = (bn) => (bn >= 1 ? `$${bn.toLocaleString("en-US", { maximumFractionDigits: 1 })}bn` : `$${Math.round(bn * 1000)}m`);
+const DATE = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function useChart(option) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const chart = echarts.init(el, null, { renderer: "canvas" });
+    const text = cssVar("--md-sys-color-on-surface");
+    chart.setOption({ textStyle: { fontFamily: cssVar("--font"), color: text }, ...option(text) });
+    const ro = new ResizeObserver(() => chart.resize()); ro.observe(el);
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const re = () => chart.setOption({ textStyle: { color: cssVar("--md-sys-color-on-surface") }, ...option(cssVar("--md-sys-color-on-surface")) });
+    mq.addEventListener("change", re);
+    return () => { ro.disconnect(); mq.removeEventListener("change", re); chart.dispose(); };
+  }, []);
+  return ref;
+}
+
+// ---------- leaf components ----------
+const Kpis = defineComponent({
+  name: "Kpis", description: "The headline numbers of the chain, from the data file", props: z.object({}),
+  component: () => (
+    <div className="kpis">{data.kpis.map((k) => (
+      <div className="kpi" key={k.label}><div className="l">{k.label}</div><div className="v">{k.value}</div><div className="n">{k.note}</div></div>
+    ))}</div>
+  ),
+});
+
+const Callout = defineComponent({
+  name: "Callout", description: "One finding in a tinted box",
+  props: z.object({ tone: z.enum(["info", "warn"]), title: z.string(), text: z.string() }),
+  component: ({ props }) => (
+    <div className={`callout ${props.tone === "warn" ? "warn" : ""}`} role="note">
+      <span className="icon" aria-hidden="true">{props.tone === "warn" ? "!" : "i"}</span>
+      <div><b>{props.title}</b>{props.text}</div>
+    </div>
+  ),
+});
+
+const Bullets = defineComponent({
+  name: "Bullets", description: "A short list of sentences", props: z.object({ items: z.array(z.string()) }),
+  component: ({ props }) => <ul className="plain">{props.items.map((t, i) => <li key={i}>{t}</li>)}</ul>,
+});
+
+const ChainMap = defineComponent({
+  name: "ChainMap", description: "The value chain as linked stage cards; energy feeds data centres", props: z.object({}),
+  component: () => {
+    const main = data.stages.filter((s) => s.id !== "energy");
+    const energy = data.stages.find((s) => s.id === "energy");
+    const count = (id) => data.nodes.filter((n) => n.stage === id).length;
+    return (
+      <nav aria-label="Stages of the chain" id="map">
+        <div className="chain">
+          {main.map((s, i) => (
+            <a className="stage" href={`#stage-${s.id}`} key={s.id} style={{ "--c": STAGE_COLOUR[s.id] }}>
+              <span className="n">Stage {i + 1}{count(s.id) ? ` · ${count(s.id)} nodes` : ""}</span>
+              <span className="t">{s.name}</span><span className="s">{s.line}</span><span className="k">{s.size}</span>
+            </a>
+          ))}
+        </div>
+        <div className="energy-row">
+          <a className="stage" href="#stage-energy" style={{ "--c": STAGE_COLOUR.energy }}>
+            <span className="t">{energy.name}</span><span className="s">{energy.line}</span>
+            <span className="k">{energy.size} · feeds stage 5</span>
+          </a>
+        </div>
+      </nav>
+    );
+  },
+});
+
+function useHashStage() {
+  const read = () => (location.hash.match(/^#stage-([a-z]+)/) || [])[1] || null;
+  const [st, setSt] = useState(read);
+  useEffect(() => { const f = () => setSt(read()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  return st;
+}
+
+function NodeCard({ n }) {
+  let ci = 0;
+  const parts = n.shares.map(([name, tk, cc, pct]) => {
+    const other = /^(Others|Rest of|Foreign)/.test(name);
+    return { name, tk, cc, pct, colour: other ? OTHER : PALETTE[ci++ % PALETTE.length] };
+  });
+  const lead = parts[0];
+  const label = parts.map((p) => `${p.name} ${p.pct}%`).join(", ");
+  return (
+    <div className="card outlined node">
+      <div className="node-head">
+        <h3>{n.name}</h3>{n.choke && <span className="badge">Choke point</span>}
+      </div>
+      <div className="size">{n.size != null ? `Market ${fmtUsd(n.size)} · ${n.year}` : `Market size not found · ${n.year}`}</div>
+      <div className="bar" role="img" aria-label={`${n.name}: ${label}`}>
+        {parts.map((p) => <span key={p.name} title={`${p.name}: ${p.pct}%`} style={{ width: `${p.pct}%`, background: p.colour }} />)}
+      </div>
+      <div className="leader"><b>{lead.name}</b> {lead.pct}%{lead.cc ? ` · ${lead.cc}` : ""}</div>
+      <details className="more">
+        <summary>All holders and notes</summary>
+        <ul className="legend">
+          {parts.map((p) => (
+            <li key={p.name}><i style={{ background: p.colour }} />{p.name} <b>{p.pct}%</b>
+              {p.cc && <span className="cc">{p.cc}{p.tk && p.tk !== "private" && p.tk !== "state" ? ` · ${p.tk}` : ""}</span>}</li>
+          ))}
+        </ul>
+        <p className="note">Share by {n.basis}. {n.note}{n.size != null && n.shares.length > 1 ? ` Largest holder about ${fmtUsd((n.size * lead.pct) / 100)} (share × market).` : ""}</p>
+      </details>
+    </div>
+  );
+}
+
+const StageExplorer = defineComponent({
+  name: "StageExplorer", description: "Shows the nodes of the stage picked on the chain map; a hint when none is picked", props: z.object({}),
+  component: () => {
+    const st = useHashStage();
+    const ref = useRef(null);
+    useEffect(() => { if (st && ref.current) ref.current.scrollIntoView({ block: "start" }); }, [st]);
+    const stage = data.stages.find((s) => s.id === st);
+    const nodes = data.nodes.filter((n) => n.stage === st);
+    return (
+      <div ref={ref} id="explorer" style={{ scrollMarginTop: 120 }} aria-live="polite">
+        {!stage ? <p className="hint">Pick a stage above to see who holds each part of it.</p> : (
+          <div className="explorer" style={{ "--c": STAGE_COLOUR[stage.id] }}>
+            <div className="explorer-head">
+              <h2>{stage.name}</h2>
+              <a className="chip" href="#map">Back to the chain</a>
+            </div>
+            <p className="intro">{stage.line} {stage.size}.</p>
+            {nodes.length ? <div className="grid nodes">{nodes.map((n) => <NodeCard n={n} key={n.name} />)}</div>
+              : stage.id === "labs" ? <LabsTableBody /> : <p className="hint">Node shares for this stage are in the tables below.</p>}
+          </div>
+        )}
+      </div>
+    );
+  },
+});
+
+const DollarSplit = defineComponent({
+  name: "DollarSplit", description: "Donut of where one AI data-centre dollar goes", props: z.object({}),
+  component: () => {
+    const d = data.dollar;
+    const ref = useChart((text) => ({
+      tooltip: { trigger: "item", valueFormatter: (v) => `${v}%` },
+      series: [{ type: "pie", radius: ["45%", "72%"], itemStyle: { borderColor: cssVar("--md-sys-color-surface"), borderWidth: 2 },
+        label: { color: text, formatter: "{b}\n{c}%" },
+        data: d.parts.map(([name, v], i) => ({ name, value: v, itemStyle: { color: [STAGE_COLOUR.systems, STAGE_COLOUR.energy, STAGE_COLOUR.cloud, OTHER][i] } })) }],
+    }));
+    return (
+      <div className="card">
+        <h3>{d.title}</h3>
+        <div ref={ref} className="chart" role="img" aria-label={d.parts.map(([n, v]) => `${n} ${v}%`).join(", ")} />
+        <p className="meta">{d.source}. Other estimates put chips and memory at 55–65% of the total.</p>
+      </div>
+    );
+  },
+});
+
+const NodeSizes = defineComponent({
+  name: "NodeSizes", description: "Bar chart of the market size of every node whose size was found", props: z.object({}),
+  component: () => {
+    const rows = data.nodes.filter((n) => n.size != null).sort((a, b) => a.size - b.size);
+    const ref = useChart((text) => ({
+      grid: { left: 8, right: 56, top: 8, bottom: 8, containLabel: true },
+      tooltip: { trigger: "item", formatter: (p) => `${rows[p.dataIndex].name}<br>${fmtUsd(p.value)} · ${rows[p.dataIndex].year}` },
+      xAxis: { type: "log", axisLabel: { color: text, formatter: (v) => fmtUsd(v) }, splitLine: { lineStyle: { color: cssVar("--md-sys-color-outline-variant") } } },
+      yAxis: { type: "category", data: rows.map((r) => r.name), axisLabel: { color: text, width: 150, overflow: "truncate" } },
+      series: [{ type: "bar", data: rows.map((r) => ({ value: r.size, itemStyle: { color: STAGE_COLOUR[r.stage], borderRadius: [0, 6, 6, 0] } })),
+        label: { show: true, position: "right", color: text, formatter: (p) => fmtUsd(p.value) } }],
+    }));
+    return (
+      <div className="card">
+        <h3>Market size of each node (log scale)</h3>
+        <div ref={ref} className="chart" style={{ height: 40 + rows.length * 30 }} role="img"
+          aria-label={rows.map((r) => `${r.name} ${fmtUsd(r.size)} ${r.year}`).join(", ")} />
+        <p className="meta">Years differ by node; cloud is one quarter, capex is 2026 plans. Colour shows the stage.</p>
+      </div>
+    );
+  },
+});
+
+function SortTable({ columns, rows, caption }) {
+  const [sort, setSort] = useState(null);
+  const sorted = useMemo(() => {
+    if (!sort) return rows;
+    const [i, dir] = sort;
+    return [...rows].sort((a, b) => String(a[i].sort ?? a[i].text).localeCompare(String(b[i].sort ?? b[i].text), "en", { numeric: true }) * dir);
+  }, [rows, sort]);
+  return (
+    <div className="tablewrap">
+      <table>
+        <caption className="meta" style={{ textAlign: "left", padding: "8px 12px" }}>{caption}</caption>
+        <thead><tr>{columns.map((c, i) => (
+          <th key={c} aria-sort={sort && sort[0] === i ? (sort[1] > 0 ? "ascending" : "descending") : "none"}>
+            <button onClick={() => setSort(sort && sort[0] === i ? [i, -sort[1]] : [i, 1])}>{c}<span aria-hidden="true">{sort && sort[0] === i ? (sort[1] > 0 ? "▲" : "▼") : "↕"}</span></button>
+          </th>))}</tr></thead>
+        <tbody>{sorted.map((r, ri) => <tr key={ri}>{r.map((cell, ci) => <td key={ci}>{cell.node ?? cell.text}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+const cellName = (name, tk, cc) => ({ text: name, node: <>{name}<span className="tk">{[tk, cc].filter(Boolean).join(" · ")}</span></> });
+
+const WatchTable = defineComponent({
+  name: "WatchTable", description: "Sortable list of companies with rising AI exposure, filterable by stage", props: z.object({}),
+  component: () => {
+    const [stage, setStage] = useState("all");
+    const stages = ["all", ...data.stages.map((s) => s.id).filter((id) => data.watch.some((w) => w[3] === id))];
+    const rows = data.watch.filter((w) => stage === "all" || w[3] === stage).map(([name, tk, cc, st, why, risk, val]) => [
+      cellName(name, tk, cc), { text: stageName(st) }, { text: why }, { text: risk }, { text: val }]);
+    return (
+      <>
+        <div className="seg" role="group" aria-label="Filter by stage">
+          {stages.map((s) => <button key={s} aria-pressed={stage === s} onClick={() => setStage(s)}>{s === "all" ? "All" : stageName(s).split(",")[0]}</button>)}
+        </div>
+        <SortTable columns={["Company", "Stage", "Why its AI exposure is rising", "Main risk", "Valuation found"]} rows={rows}
+          caption={`${rows.length} companies. Facts and reasons from the research, not advice. Valuations carry the date found.`} />
+      </>
+    );
+  },
+});
+
+const GapTable = defineComponent({
+  name: "GapTable", description: "Companies whose results rose while their share price fell", props: z.object({}),
+  component: () => (
+    <SortTable columns={["Company", "Latest results", "Share price", "Note"]}
+      rows={data.gap.map(([n, tk, res, px, note]) => [cellName(n, tk), { text: res }, { text: px }, { text: note }])}
+      caption="Results from the latest reported quarter; price moves as reported in Nov–Dec 2026." />
+  ),
+});
+
+function LabsTableBody() { return (
+    <SortTable columns={["Company", "Revenue run-rate", "Latest valuation", "Note"]}
+      rows={data.labs.map(([n, rev, val, note]) => [{ text: n }, { text: fmtUsd(rev) + " a year", sort: String(rev).padStart(8, "0") }, { text: val }, { text: note }])}
+      caption="Private companies; figures from company releases and press reports." />
+  ); }
+
+const RiskList = defineComponent({
+  name: "RiskList", description: "The cross-chain risks as cards", props: z.object({}),
+  component: () => <div className="grid">{data.risks.map(([t, d]) => <div className="card outlined" key={t}><h3>{t}</h3><p style={{ margin: 0 }}>{d}</p></div>)}</div>,
+});
+
+const Sources = defineComponent({
+  name: "Sources", description: "Numbered list of the main sources", props: z.object({}),
+  component: () => <ol className="src">{data.sources.map(([t, u]) => <li key={u}><a href={u} rel="noopener">{t}</a></li>)}</ol>,
+});
+
+const LEAVES = [Kpis, Callout, Bullets, ChainMap, StageExplorer, DollarSplit, NodeSizes, WatchTable, GapTable, RiskList, Sources];
+const leafUnion = z.union(LEAVES.map((c) => c.ref));
+
+const Section = defineComponent({
+  name: "Section", description: "A titled section; folded unless open is true",
+  props: z.object({ id: z.string(), title: z.string(), intro: z.string(), open: z.boolean(), children: z.array(leafUnion) }),
+  component: ({ props, renderNode }) => props.open ? (
+    <section className="sec" id={props.id}>
+      {props.title && <h2>{props.title}</h2>}
+      {props.intro && <p className="intro">{props.intro}</p>}
+      <div style={{ display: "grid", gap: 16 }}>{renderNode(props.children)}</div>
+    </section>
+  ) : (
+    <details className="sec fold" id={props.id}>
+      <summary><h2>{props.title}</h2><span className="intro">{props.intro}</span></summary>
+      <div style={{ display: "grid", gap: 16, paddingTop: 12 }}>{renderNode(props.children)}</div>
+    </details>
+  ),
+});
+
+const Page = defineComponent({
+  name: "Page", description: "The report page",
+  props: z.object({ title: z.string(), lead: z.string(), children: z.array(z.union([Section.ref, ...LEAVES.map((c) => c.ref)])) }),
+  component: ({ props, renderNode }) => (
+    <>
+      <h1 className="display">{props.title}</h1>
+      <p className="lead">{props.lead}</p>
+      <p className="meta">Research as of {DATE(data.as_of)} · {data.nodes.length} nodes · {data.watch.length} companies on the list</p>
+      {renderNode(props.children)}
+    </>
+  ),
+});
+
+export const library = createLibrary({ components: [Page, Section, ...LEAVES], root: "Page" });
+export const SECTIONS = data.stages;
+export const AS_OF = data.as_of;
