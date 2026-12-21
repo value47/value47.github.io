@@ -141,3 +141,15 @@ details.fold > summary h2::before { content: "▸ "; color: var(--md-sys-color-p
 details.fold[open] > summary h2::before { content: "▾ "; }
 details.fold > summary .intro { margin: 0; font-size: 14px; flex-basis: 100%; }
 .stage[aria-current="true"] { outline: 2px solid var(--c); }
+
+/* phones: each table row becomes a card, column names become labels */
+@media (max-width: 600px) {
+  .tablewrap { border: 0; overflow: visible; }
+  .tablewrap table, .tablewrap tbody, .tablewrap tr, .tablewrap td { display: block; width: 100%; }
+  .tablewrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tablewrap caption { display: block; padding: 0 0 8px !important; }
+  .tablewrap tr { border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-medium); margin: 0 0 10px; padding: 6px 0; }
+  .tablewrap td { border: 0; padding: 4px 12px; }
+  .tablewrap td:first-child { font-weight: 600; }
+  .tablewrap td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12px; color: var(--md-sys-color-on-surface-variant); }
+}

@@ -212,7 +212,7 @@ function SortTable({ columns, rows, caption }) {
           <th key={c} aria-sort={sort && sort[0] === i ? (sort[1] > 0 ? "ascending" : "descending") : "none"}>
             <button onClick={() => setSort(sort && sort[0] === i ? [i, -sort[1]] : [i, 1])}>{c}<span aria-hidden="true">{sort && sort[0] === i ? (sort[1] > 0 ? "▲" : "▼") : "↕"}</span></button>
           </th>))}</tr></thead>
-        <tbody>{sorted.map((r, ri) => <tr key={ri}>{r.map((cell, ci) => <td key={ci}>{cell.node ?? cell.text}</td>)}</tr>)}</tbody>
+        <tbody>{sorted.map((r, ri) => <tr key={ri}>{r.map((cell, ci) => <td key={ci} data-label={columns[ci]}>{cell.node ?? cell.text}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
