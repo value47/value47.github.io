@@ -155,9 +155,9 @@ function WeeklyChart({ sym }) {
       const tcol = (v) => (v > 0 ? UP : v < 0 ? DOWN : grid);
       chart.setOption({
         animation: false, textStyle: { color: text, fontFamily: cssVar("--font") },
-        tooltip: { trigger: "axis", axisPointer: { type: "cross" },
+        tooltip: { trigger: "axis", confine: true, extraCssText: "max-width: 280px; white-space: normal;", axisPointer: { type: "cross", label: { precision: 2 } },
           formatter: (ps) => { const i = ps[0].dataIndex; return `Week of ${d.t[i]}<br>Open ${d.o[i]} · Close ${d.c[i]}<br>High ${d.h[i]} · Low ${d.l[i]}<br>Weekly trend ${d.trend[i] > 0 ? "+" : ""}${d.trend[i]}`; } },
-        grid: [{ left: 56, right: 8, top: 8, bottom: "22%" }, { left: 56, right: 8, top: "86%", height: "9%" }],
+        grid: [{ left: 56, right: 8, top: 22, bottom: "22%" }, { left: 56, right: 8, top: "86%", height: "9%" }],
         xAxis: [{ type: "category", data: d.t, axisTick: { show: false },
           axisLabel: { color: text, formatter: (v) => v.slice(0, 4), interval: (i) => i > 0 && d.t[i].slice(0, 4) !== d.t[i - 1].slice(0, 4) } },
           { type: "category", data: d.t, gridIndex: 1, show: false }],
@@ -168,7 +168,7 @@ function WeeklyChart({ sym }) {
           { type: "candlestick", data: k, itemStyle: { color: UP, color0: DOWN, borderColor: UP, borderColor0: DOWN },
             markLine: { symbol: "none", silent: false, lineStyle: { color: cssVar("--md-sys-color-outline"), type: "dashed", width: 1 },
               label: { show: false }, emphasis: { label: { show: true, formatter: (m) => m.name, color: text, fontSize: 11, position: "insideEndTop" } },
-              tooltip: { trigger: "item", formatter: (m) => { const e = ev.events[+m.name - 1]; return `${e.n}. ${e.date}<br><b>${e.title}</b><br>${e.text}`; } },
+              tooltip: { trigger: "item", confine: true, formatter: (m) => { const e = ev.events[+m.name - 1]; return `${e.n}. ${e.date}<br><b>${e.title}</b><br>${e.text}`; } },
               data: !showEv ? [] : ev.events.map((e) => { const w = d.t.filter((x) => x <= e.date).pop(); return w && { xAxis: w, name: String(e.n) }; }).filter(Boolean) } },
           { type: "scatter", name: "Top", data: tops, symbol: "triangle", symbolRotate: 180, symbolSize: 9, symbolOffset: [0, -10], itemStyle: { color: DOWN } },
           { type: "scatter", name: "Bottom", data: bots, symbol: "triangle", symbolSize: 9, symbolOffset: [0, 10], itemStyle: { color: UP } },
@@ -456,7 +456,7 @@ const FallChart = defineComponent({
       const names = Object.keys(fall.lines);
       chart.setOption({
         animation: false, textStyle: { color: text, fontFamily: cssVar("--font") }, color: LINECOL,
-        legend: { top: 0, textStyle: { color: text } }, tooltip: { trigger: "axis" },
+        legend: { top: 0, textStyle: { color: text } }, tooltip: { trigger: "axis", confine: true },
         grid: { left: 40, right: 16, top: 48, bottom: 28 },
         xAxis: { type: "time", axisLabel: { color: text } },
         yAxis: { type: "value", scale: true, axisLabel: { color: text }, splitLine: { lineStyle: { color: grid } } },
