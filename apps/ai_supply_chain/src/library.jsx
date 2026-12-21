@@ -10,6 +10,7 @@ import { CanvasRenderer } from "echarts/renderers";
 import data from "../data/chain.json";
 import explain from "../data/explain.json";
 import owners from "../data/owners.json";
+import does from "../data/does.json";
 
 echarts.use([PieChart, BarChart, CandlestickChart, ScatterChart, TooltipComponent, GridComponent, DataZoomComponent, CanvasRenderer]);
 
@@ -213,6 +214,7 @@ function StandardView({ research, multi }) {
   return (
     <section className="std">
       {multi && <h3 className="std-name">{research}</h3>}
+      {does[research] && <><div className="std-label">What it does</div><p className="does">{does[research]}</p></>}
       {sym === undefined ? <p className="meta">Loading…</p> : sym === null ? <p className="na">Not listed on a stock exchange: no price chart or market financials.</p> : <>
         <WeeklyChart sym={sym} />
         <Measures sym={sym} />

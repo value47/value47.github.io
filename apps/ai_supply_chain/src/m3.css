@@ -205,3 +205,5 @@ details.fold > summary .intro { margin: 0; font-size: 14px; flex-basis: 100%; }
 .tile .tv.na, .na { color: var(--md-sys-color-on-surface-variant); font-style: italic; font-size: 14px; }
 .tile .th { font-size: 11px; color: var(--md-sys-color-on-surface-variant); line-height: 1.3; }
 @media (max-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } .kline { height: 240px; } }
+
+.does { margin: 0 0 4px; font-size: 16px; line-height: 1.55; }
