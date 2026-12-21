@@ -180,3 +180,13 @@ details.fold > summary .intro { margin: 0; font-size: 14px; flex-basis: 100%; }
   .scrim { align-items: flex-end; }
   .sheet { height: 85vh; border-radius: 16px 16px 0 0; }
 }
+
+/* who owns and runs it */
+.owner { border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 8px; margin-top: 8px; }
+.owner h4 { margin: 4px 0; font-size: 15px; }
+.owner .control { font-weight: 500; margin: 4px 0 8px !important; }
+.owner dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; margin: 0; font-size: 14px; }
+.owner dt { color: var(--md-sys-color-on-surface-variant); }
+.owner dd { margin: 0; word-break: break-word; }
+.owner dd.weak { color: var(--md-sys-color-on-surface-variant); font-style: italic; }
+@media (max-width: 420px) { .owner dl { grid-template-columns: 1fr; } .owner dt { margin-top: 6px; } }

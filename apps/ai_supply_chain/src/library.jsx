@@ -9,6 +9,7 @@ import { TooltipComponent, GridComponent } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import data from "../data/chain.json";
 import explain from "../data/explain.json";
+import owners from "../data/owners.json";
 
 echarts.use([PieChart, BarChart, TooltipComponent, GridComponent, CanvasRenderer]);
 
@@ -109,6 +110,23 @@ function ChokeTip() {
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const BY_SLUG = Object.fromEntries(Object.keys(explain).map((k) => [slug(k), k]));
 
+function OwnerBlock({ name, multi }) {
+  const o = owners.companies[name];
+  const rows = [["Head office", o.hq_country], ["Main plants", o.main_plants], ["Listed", o.listed], ["Largest owners", o.owners],
+    ["Chief executive", o.ceo], ["Chair", o.chair]];
+  const weak = (t) => /not (found|verified)|unverified|latest found|general knowledge|wikipedia/i.test(t || "");
+  return (
+    <div className="owner">
+      {multi && <h4>{name}</h4>}
+      <p className="control">{o.control}</p>
+      <dl>{rows.map(([k, v]) => <React.Fragment key={k}><dt>{k}</dt><dd className={weak(v) ? "weak" : ""}>{v}</dd></React.Fragment>)}</dl>
+      {o.sources.length > 0 && <details className="more"><summary>{o.sources.length} sources</summary>
+        <ol className="src">{o.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}{s.date ? ` (${s.date})` : ""}</li>)}</ol>
+      </details>}
+    </div>
+  );
+}
+
 function CompanyPanel() {
   const read = () => { const m = location.hash.match(/co-([a-z0-9-]+)$/); return m ? BY_SLUG[m[1]] : null; };
   const [name, setName] = useState(read);
@@ -136,7 +154,12 @@ function CompanyPanel() {
         <h3>Where it sits in the chain</h3>
         <ul className="plain">{places.map((p) => (
           <li key={p.n.name}><a href={`#stage-${p.n.stage}`}>{stageName(p.n.stage)}</a> › {p.n.name}: <b>{p.pct}%</b> share by {p.n.basis}, {p.n.year}</li>))}</ul>
-        <h3>Sources</h3>
+        {owners.alias[name] && <>
+          <h3>Who owns and runs it</h3>
+          {owners.alias[name].map((r) => <OwnerBlock key={r} name={r} multi={owners.alias[name].length > 1} />)}
+          <p className="meta">Researched 21 Dec 2026 from filings, company pages and press. Grey text: weakly sourced or not found.</p>
+        </>}
+        <h3>Source of the share figure</h3>
         {srcs.length ? <ol className="src">{srcs.map((i) => <li key={i}><a href={data.sources[i][1]} rel="noopener">{data.sources[i][0]}</a></li>)}</ol>
           : <p className="meta">Share from our research notes of December 2026, which cite industry estimates; no single public study found.</p>}
         <a className="chip" href={back}>Back</a>

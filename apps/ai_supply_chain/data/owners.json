@@ -1,0 +1,1529 @@
+{
+ "as_of": "2026-12-21",
+ "companies": {
+  "ASML": {
+   "hq_country": "Netherlands (Veldhoven)",
+   "main_plants": "Netherlands (Veldhoven); US (Wilton CT, San Diego) (general knowledge)",
+   "listed": "Euronext Amsterdam: ASML; Nasdaq: ASML",
+   "owners": "Widely held by institutions, no controlling owner. Aggregator 2026-12-18: BlackRock 7.22%, Vanguard Capital Mgmt 4.02%, Norges Bank IM 2.36%. Capital Group's stake not shown by the aggregator: not verified.",
+   "ceo": "Christophe Fouquet, President & CEO since April 2024 (2025 annual report)",
+   "chair": "Nils Andersen, Chair of the Supervisory Board (2025 annual report; no 2026 change found)",
+   "control": "No one controls ASML: it is owned by big index and pension funds; management is overseen by an independent Supervisory Board under Dutch two-tier rules.",
+   "sources": [
+    {
+     "title": "ASML Board of Management",
+     "url": "https://www.asml.com/en/company/governance/board-of-management",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "ASML 2025 Annual Report, corporate governance section",
+     "url": "https://ourbrand.asml.com/m/24fb6cd4a43aa039/original/asml-2025-annual-report-corporate-governance-section.pdf",
+     "date": "2026"
+    },
+    {
+     "title": "ASML Supervisory Board intends to appoint Christophe Fouquet as CEO",
+     "url": "https://www.asml.com/news/press-releases/2023/asml-board-of-management-changes",
+     "date": "2023-11"
+    },
+    {
+     "title": "Simply Wall St: ASML ownership",
+     "url": "https://simplywall.st/stocks/nl/semiconductors/ams-asml/asml-holding-shares/ownership",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  "TSMC": {
+   "hq_country": "Taiwan (Hsinchu)",
+   "main_plants": "Taiwan (bulk); US (Arizona, 100%); Japan (JASM, 72.65%); China (Nanjing, 100%); Germany (ESMC Dresden, 70%, being built)",
+   "listed": "Taiwan Stock Exchange: 2330; NYSE ADR: TSM",
+   "owners": "As of 2025-12-17 (annual report): ADR holders via depositary 20.49%; National Development Fund, Executive Yuan (Taiwan government) 6.38%; Government of Singapore 2.08%; Norges Bank 1.81%. Otherwise widely held, mostly foreign institutions and index funds.",
+   "ceo": "C.C. Wei, CEO (CEO since 2018, chairman added June 2024); board term to 2027-06-03",
+   "chair": "C.C. Wei, Chairman since June 2024 (also CEO)",
+   "control": "Management-run and widely held; Taiwan's government is the largest single direct holder (6.38%) with one board seat, but it does not control the company.",
+   "sources": [
+    {
+     "title": "TSMC 2025 Annual Report, ch. 4 (Capital and Shares: major shareholders, directors, long-term investments)",
+     "url": "https://investor.tsmc.com/static/annualReports/2025/english/pdf/2025_tsmc_ar_e_ch4.pdf",
+     "date": "2026 (data as of 2025-12-17 / 2026-02-28)"
+    },
+    {
+     "title": "TSMC 2026 AGM agenda",
+     "url": "https://investor.tsmc.com/sites/ir/shareholders-meeting/2026-06-04/2026AGM_Agenda_wmn_2.pdf",
+     "date": "2026-06-04"
+    },
+    {
+     "title": "Focus Taiwan: Wei holds 7.45 million TSMC shares",
+     "url": "https://focustaiwan.tw/business/202608110015",
+     "date": "2026-08-11"
+    }
+   ]
+  },
+  "Nvidia": {
+   "hq_country": "United States (Santa Clara, CA)",
+   "main_plants": "Fabless: chips made by TSMC (Taiwan, some in Arizona); packaging/assembly by partners (general knowledge)",
+   "listed": "Nasdaq: NVDA",
+   "owners": "Widely held by index funds. Aggregator 2026-12-18: BlackRock 8.07%, Vanguard Capital Mgmt 6.98%, State Street 4.26%. Jensen Huang 3.37% (largest individual).",
+   "ceo": "Colette Kress, interim CEO since 2026-11-12 (still EVP & CFO); Jensen Huang resigned as President, CEO and director effective 2026-11-12; search for a permanent CEO under way",
+   "chair": "Harvey C. Jones, Chair of the Board since 2026-11-12 (first-ever chair role at Nvidia)",
+   "control": "Now board-controlled: index funds own the most, and with the founder gone the independent board under Harvey Jones runs the CEO search.",
+   "sources": [
+    {
+     "title": "NVIDIA Form 8-K, Ex. 99.1: NVIDIA announces CEO transition",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm",
+     "date": "2026-11-12"
+    },
+    {
+     "title": "NVIDIA Form 8-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvda-20261111.htm",
+     "date": "2026-11-12"
+    },
+    {
+     "title": "SF Standard: Nvidia CEO Jensen Huang resigns",
+     "url": "https://sfstandard.com/2026/11/12/nvidia-ceo-jensen-huang-resigns/",
+     "date": "2026-11-12"
+    },
+    {
+     "title": "Simply Wall St: NVIDIA ownership",
+     "url": "https://simplywall.st/stocks/us/semiconductors/nasdaq-nvda/nvidia/ownership",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  "SK hynix": {
+   "hq_country": "South Korea (Icheon)",
+   "main_plants": "South Korea (Icheon, Cheongju); China (Wuxi DRAM, Dalian NAND); US (Indiana packaging, planned) (general knowledge)",
+   "listed": "Korea Exchange (KOSPI): 000660",
+   "owners": "SK Square 20.0% (146.1 million shares; aggregator 20.55%); National Pension Service 8.08%; BlackRock 5.33% (aggregator 2026-12-21). SK Group chairman Chey Tae-won bought 3,620 shares directly in July 2026 (tiny).",
+   "ceo": "Kwak Noh-jung, CEO (named CEO in Aug, Oct and Dec 2026 reports; start date not verified here)",
+   "chair": "Koh Seung-bum, outside director and Chairman of the Board (Aug 2026 report)",
+   "control": "SK Group, i.e. the Chey family, controls it through holding company SK Square's 20% stake; the rest is spread among pension and index funds.",
+   "sources": [
+    {
+     "title": "Kyunghyang: Chey Tae-won buys SK hynix shares; SK Square 20.00%",
+     "url": "https://www.khan.co.kr/en/article/202607302009037",
+     "date": "2026-07-30"
+    },
+    {
+     "title": "Edaily: SK Square holds 20.0% of SK hynix",
+     "url": "https://en.edaily.co.kr/news/eda202607315228/",
+     "date": "2026-07-31"
+    },
+    {
+     "title": "Financial News: caption naming CEO Kwak No-jung and board chair Koh Seung-bum",
+     "url": "https://en.fnnews.com/news/202608141118010990",
+     "date": "2026-08-14"
+    },
+    {
+     "title": "Herald: Yoon Poong-young to head Corporate Center reporting to CEO Kwak Noh-jung",
+     "url": "https://biz.heraldcorp.com/article/10920238",
+     "date": "2026-10-30"
+    },
+    {
+     "title": "Money Today: SK hynix 2027 reorganisation",
+     "url": "https://www.mt.co.kr/en/industry/2026/12/03/2026120313224732533",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Simply Wall St: SK hynix ownership",
+     "url": "https://simplywall.st/stocks/kr/semiconductors/kose-a000660/sk-hynix-shares/ownership",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "Samsung Electronics": {
+   "hq_country": "South Korea (Suwon)",
+   "main_plants": "South Korea (Giheung, Hwaseong, Pyeongtaek chips); US (Austin; Taylor TX fab); China (Xi'an NAND); Vietnam (phones) (general knowledge)",
+   "listed": "Korea Exchange (KOSPI): 005930 (common), 005935 (preferred); GDRs in London",
+   "owners": "Samsung Life Insurance ~7.7-8.5%; National Pension Service ~7.1%; Samsung C&T ~4.5-5%; BlackRock 5.08% (aggregator). Lee family + affiliates as related parties: 19.7% of voting shares (Korea Times, Oct 2026).",
+   "ceo": "Two CEOs: Jun Young-hyun (Vice Chairman, DS chips, CEO since Mar 2025) and Roh Tae-moon (President, DX devices; CEO since Nov 2025); both kept in the 20 Nov 2026 reshuffle",
+   "chair": "Shin Je-yoon, Chairman of the Board and independent director (chair since Mar 2025; term to 2027-03-28). Lee Jae-yong is company Chairman (since Oct 2022) but not a registered board director.",
+   "control": "The Lee family (chairman Lee Jae-yong) controls it through a chain of group companies (Samsung C&T -> Samsung Life -> Samsung Electronics) with about 20% of votes combined.",
+   "sources": [
+    {
+     "title": "Samsung Electronics IR: Board of Directors",
+     "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Korea Times: Samsung Electronics names new heads of memory, mobile businesses",
+     "url": "https://www.koreatimes.co.kr/business/companies/20261120/samsung-electronics-names-new-heads-of-memory-mobile-businesses",
+     "date": "2026-11-20"
+    },
+    {
+     "title": "Korea Times: Samsung chairman to receive shares from mother (related parties 19.7%; Samsung Life 8.51%)",
+     "url": "https://www.koreatimes.co.kr/business/companies/20261013/samsung-chairman-to-receive-samsung-electronics-shares-worth-194-bil-from-mother",
+     "date": "2026-10-13"
+    },
+    {
+     "title": "Asiae: Jun Young-hyun appointed CEO, two-top system restored",
+     "url": "https://www.asiae.co.kr/en/article/2025031915144553013",
+     "date": "2025-03-19"
+    },
+    {
+     "title": "Simply Wall St: Samsung Electronics ownership",
+     "url": "https://simplywall.st/stocks/kr/tech/kose-a005930/samsung-electronics-shares/ownership",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Asiae: Samsung establishes Jun Young-hyun and Roh Tae-moon dual CEO system",
+     "url": "https://www.asiae.co.kr/en/article/2025112109523397756",
+     "date": "2025-11-21"
+    }
+   ]
+  },
+  "Micron": {
+   "hq_country": "United States (Boise, Idaho)",
+   "main_plants": "Taiwan (Taichung, Taoyuan DRAM); Japan (Hiroshima); Singapore (NAND); US (Manassas VA; Boise ID and Clay NY fabs being built); Malaysia, China (Xi'an) assembly (general knowledge)",
+   "listed": "Nasdaq: MU",
+   "owners": "Widely held by index funds. Aggregator 2026-12-18: BlackRock 9.27%, Vanguard Capital Mgmt 7.12%, State Street 4.52%. Insiders ~0.2%.",
+   "ceo": "Sanjay Mehrotra, CEO since 2017 (2026 proxy)",
+   "chair": "Sanjay Mehrotra, Chairman since Jan 2025 (2026 proxy); Lynn A. Dugle lead independent director",
+   "control": "No controlling owner: index funds hold the most, and CEO-chair Mehrotra runs it under an independent board.",
+   "sources": [
+    {
+     "title": "Micron 2026 Proxy Statement",
+     "url": "https://s25.q4cdn.com/621799436/files/doc_financials/2026/ar/2026-Micron-Proxy-Statement.pdf",
+     "date": "2026"
+    },
+    {
+     "title": "Simply Wall St: Micron ownership",
+     "url": "https://simplywall.st/stocks/us/semiconductors/nasdaq-mu/micron-technology/ownership",
+     "date": "2026-12-18"
+    }
+   ]
+  },
+  "Shin-Etsu Chemical": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Shin-Etsu Handotai wafers: Gunma, Fukushima etc.); US (Shintech PVC, Texas/Louisiana); Malaysia, Taiwan wafer plants (general knowledge)",
+   "listed": "Tokyo Stock Exchange Prime: 4063",
+   "owners": "Widely held; trust-bank custody accounts lead the register (Master Trust Bank of Japan trust a/c 18.19% as of 2026-03-31; these are nominees for index and pension funds). Beneficial holders (aggregator 2026-12-21): BlackRock 6.72%, Nomura AM 6.49%, Nissay AM 4.23%.",
+   "ceo": "Yasuhiko Saitoh, Representative Director & President since 2016 (TSE governance report updated 2026-07-03)",
+   "chair": "Fumio Akiya, Chairman (aggregator, Dec 2026); not verified from a 2026 company filing",
+   "control": "No controlling owner: Japanese trust banks hold shares for index and pension funds; long-serving management under President Saitoh runs it.",
+   "sources": [
+    {
+     "title": "Shin-Etsu Chemical corporate governance report (TSE)",
+     "url": "https://www2.jpx.co.jp/disc/40630/100920260623577165.html",
+     "date": "2026-07-03"
+    },
+    {
+     "title": "finboard / ullet: Shin-Etsu major shareholders (FY ending 2026-03)",
+     "url": "https://finboard.jp/companies/JP%3A4063/ownership",
+     "date": "2026-03-31 data"
+    },
+    {
+     "title": "Simply Wall St: Shin-Etsu ownership",
+     "url": "https://simplywall.st/stocks/jp/materials/tse-4063/shin-etsu-chemical-shares/ownership",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Simply Wall St: Shin-Etsu management",
+     "url": "https://simplywall.st/stocks/jp/materials/tse-4063/shin-etsu-chemical-shares/management",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "SUMCO": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Saga, Imari, Yamagata etc.); Taiwan (Formosa SUMCO); US (Oregon) (general knowledge)",
+   "listed": "Tokyo Stock Exchange Prime: 3436",
+   "owners": "Widely held. Register (H1 FY2026): Master Trust Bank of Japan trust a/c 15.53%, Custody Bank of Japan trust a/c 7.80% (nominees). Beneficial (aggregator 2026-12-21): FMR (Fidelity) 4.61%, Eastspring 4.50%, Nomura AM 4.37%. Founders Mitsubishi Materials and Nippon Steel held 18.39% each in FY2015; Nippon Steel left the top 10 by FY2021; Mitsubishi Materials' current stake not found.",
+   "ceo": "Jiro Ryuta (also romanised Tatsuta), Representative Director and President since 2026-03-27; former Chairman & CEO Mayuki Hashimoto became director advisor",
+   "chair": "Jiro Ryuta, listed as Chairman of the Board as well as President (SUMCO officer page); not verified as a formal 'Chairman' title",
+   "control": "No controlling owner any more: the two founding parents sold down and the shares now sit mostly with funds; management runs it.",
+   "sources": [
+    {
+     "title": "SUMCO officers page",
+     "url": "https://www.sumcosi.com/english/corporate/officer.html",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "SUMCO notice of changes in representative directors (TDnet via Yahoo)",
+     "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260210/20260209552272.pdf",
+     "date": "2026-02-09"
+    },
+    {
+     "title": "EDINET DB: SUMCO major shareholders",
+     "url": "https://edinetdb.jp/company/E02103/shareholders",
+     "date": "H1 FY2026"
+    },
+    {
+     "title": "the-shashi: SUMCO shareholder history",
+     "url": "https://the-shashi.com/tse/3436/shareholders/",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Simply Wall St: SUMCO ownership",
+     "url": "https://simplywall.st/stocks/jp/semiconductors/tse-3436/sumco-shares/ownership",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "Sibelco": {
+   "hq_country": "Belgium (Antwerp)",
+   "main_plants": "118 production sites in 31 countries (company); high-purity quartz mine and plant at Spruce Pine, North Carolina, US",
+   "listed": "Not on a main market. SCR-Sibelco NV shares trade only thinly off the main market (it ran a share buyback offer in Jan-Feb 2024 under an FSMA prospectus); exact listing venue not verified",
+   "owners": "Family-controlled by descendants of the Emsens family (founders, 1872), several of whom sit on the board; holding structure and % not found",
+   "ceo": "Hilmar Rode, CEO since Sept 2020 (H1 2026 results; governance page)",
+   "chair": "Paul Depuydt, Chairman since the April 2024 AGM (governance page)",
+   "control": "The founding Emsens family; a closely held Belgian company run by a hired CEO.",
+   "sources": [
+    {
+     "title": "Sibelco governance",
+     "url": "https://www.sibelco.com/en/investors/governance",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Sibelco appoints new chairman and board members",
+     "url": "https://sibelco.com/en/news/sibelco-appoints-new-chairman-and-board-members",
+     "date": "2024 (before April AGM)"
+    },
+    {
+     "title": "Sibelco delivers resilient 2026 first-half results",
+     "url": "https://www.sibelco.com/en/news/sibelco-delivers-resilient-2026-first-half-results",
+     "date": "2026 H1"
+    },
+    {
+     "title": "Sibelco: meet our people, Pascal Emsens (board member)",
+     "url": "https://www.sibelco.com/meet-our-people/pascal-emsens",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "FSMA prospectus: SCR-Sibelco share buyback offer",
+     "url": "https://www.fsma.be/sites/default/files/prospectus/files/2024/2024-%2528SIBELCO%2529-NL-OPA20230330-A19-B01-C01-NP-CD16_01.pdf",
+     "date": "2024-01-16"
+    },
+    {
+     "title": "Sibelco about us (118 sites, 31 countries)",
+     "url": "https://www.sibelco.com/en/about-us",
+     "date": "accessed 2026-12-21"
+    }
+   ]
+  },
+  "The Quartz Corp": {
+   "hq_country": "Norway (registered office Drag) / French-Norwegian owned",
+   "main_plants": "US (Spruce Pine and Micaville, North Carolina: mining and processing; one Spruce Pine plant closed indefinitely mid-2026); Norway (Drag: refining, chlorination)",
+   "listed": "private (50/50 joint venture)",
+   "owners": "Imerys (France) 50% and Norsk Mineral AS (Norway) 50%, joint venture since 2011. Imerys is itself ~55% owned by Belgium's Groupe Bruxelles Lambert (Frère/Desmarais families; 2024-25 data). Norsk Mineral is a family office in Molde; owner family not found.",
+   "ceo": "Thomas Guillaume, CEO (company leadership page, accessed Dec 2026; start date not found)",
+   "chair": "not found",
+   "control": "Shared 50/50 by French minerals group Imerys and the Norwegian family firm Norsk Mineral; neither controls it alone.",
+   "sources": [
+    {
+     "title": "The Quartz Corp: Who we are (leadership)",
+     "url": "https://thequartzcorp.com/who-we-are",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "The Quartz Corp: History",
+     "url": "https://thequartzcorp.com/articles/history",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "The Quartz Corp: Restructuring in the US",
+     "url": "https://www.thequartzcorp.com/articles/restructuring-us",
+     "date": "2026-06-30"
+    },
+    {
+     "title": "Imerys: Quartz (50% interest in The Quartz Corp)",
+     "url": "https://imerys.com/minerals/quartz",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Norwegian Competition Authority: Norsk Mineral / Mircal JV filing",
+     "url": "https://konkurransetilsynet.no/wp-content/uploads/2011/02/OFF_-2011_0150-1-Norsk-Mineral-AS-Mircal-SA-The-Quartz-Corp-SAS.pdf",
+     "date": "2011-02"
+    },
+    {
+     "title": "Bloomberg Law: GBL weighs buyout of Imerys (55% stake)",
+     "url": "https://news.bloomberglaw.com/private-equity/gbl-is-said-to-weigh-buyout-of-specialty-materials-firm-imerys",
+     "date": "2025-02"
+    },
+    {
+     "title": "FOX Carolina: quartz producer announces shutdown of WNC facility",
+     "url": "https://www.foxcarolina.com/2026/07/02/quartz-producer-announces-shutdown-western-nc-facility-amid-restructuring/",
+     "date": "2026-07-02"
+    }
+   ]
+  },
+  "JX Advanced Metals": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Ibaraki: Hitachi/Isohara; Kurami etc.), Taiwan, China, US (indicative)",
+   "listed": "Tokyo Stock Exchange Prime, 5016 (IPO March 2025)",
+   "owners": "ENEOS Holdings 35.28% after June 2026 tender into JXAM buyback (was 42.38% at 2026-03-31; 100% before IPO); Master Trust Bank of Japan (trust) 8.02% (2026-03-31, aggregator); third holder not found",
+   "ceo": "Yoichi Hayashi, President & Representative Director, CEO (president since April 2023 per third-party profiles; confirmed in June 2026 AGM notice)",
+   "chair": "Shizuo Sugawara, Chairman and Director from 26 June 2026 (succeeding Seiichi Murayama)",
+   "control": "ENEOS, the former parent, is still the single largest owner with about 35%, enough to block special resolutions, but no longer controls it; the rest is mostly institutional.",
+   "sources": [
+    {
+     "title": "ENEOS: result of tender offer for JXAM shares",
+     "url": "https://www.hd.eneos.co.jp/english/news/release_information/upload/20260618_02_01_mr02.pdf",
+     "date": "2026-06-18"
+    },
+    {
+     "title": "ENEOS: plan to tender JXAM shares",
+     "url": "https://www.hd.eneos.co.jp/english/news/release_information/upload/20260511_01_02_mr02.pdf",
+     "date": "2026-05-11"
+    },
+    {
+     "title": "maonline: ENEOS change report on JX Metals (35.28%)",
+     "url": "https://maonline.jp/kabuhoyu/sh-s100yoei",
+     "date": "2026-07-15"
+    },
+    {
+     "title": "finboard: JX Metals major shareholders",
+     "url": "https://finboard.jp/companies/JP:5016/ownership",
+     "date": "2026-03-31 data"
+    },
+    {
+     "title": "JXAM AGM convocation notice (signed by Hayashi)",
+     "url": "https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260626/20260625580952.pdf",
+     "date": "2026-06"
+    },
+    {
+     "title": "JXAM personnel changes (Sugawara chairman)",
+     "url": "https://www2.infomart.co.jp/web/jp/images/upload/3722/140120260602560148_23041698.pdf",
+     "date": "2026-05-11"
+    }
+   ]
+  },
+  "Tokyo Ohka Kogyo (TOK)": {
+   "hq_country": "Japan (Kawasaki)",
+   "main_plants": "Japan, South Korea, Taiwan, US, China (indicative)",
+   "listed": "Tokyo Stock Exchange Prime, 4186",
+   "owners": "Master Trust Bank of Japan (trust) 13.84%; Custody Bank of Japan (trust) 4.94%; Meiji Yasuda Life 4.57% (as of 2026-06-30). Then MUFG Bank 3.02%, Bank of Yokohama 2.57%, Tokyo Ohka Foundation 2.46%, MUFG group entities ~4.5% more. No parent, state or family control.",
+   "ceo": "Noriaki Taneichi, President & Representative Director (confirmed March 2026 AGM notice; start date not verified)",
+   "chair": "not found (no chairman named in 2026 sources)",
+   "control": "Widely held; the top holders are trust banks holding index and pension money, with a loose Mitsubishi UFJ group and Japanese insurers as stable holders. Management runs it.",
+   "sources": [
+    {
+     "title": "TOK Stock Information (top 10 shareholders)",
+     "url": "https://www.tok.co.jp/eng/ir/info/stock",
+     "date": "2026-06-30 data"
+    },
+    {
+     "title": "TOK 96th AGM notice / resolutions",
+     "url": "https://www.tok.co.jp/application/files/3717/7258/3298/260209_5_en.pdf",
+     "date": "2026-03"
+    }
+   ]
+  },
+  "Hanmi Semiconductor": {
+   "hq_country": "South Korea (Incheon)",
+   "main_plants": "South Korea (Incheon)",
+   "listed": "KOSPI, 042700",
+   "owners": "Kwak Dong-shin about 33.69% (after Dec 2026 purchase); with family (Kwak relatives) the largest-shareholder group was 55.7% at end-2025 (business report via aggregator); other holders not found",
+   "ceo": "Kwak Dong-shin, Representative Director and Chairman (chairman since Dec 2024; CEO per Q1 2026 report)",
+   "chair": "Board chair: Kim Min-hyun (inside director, chair per 2025 report; promoted vice chairman April 2026); 2026 board-chair status not verified",
+   "control": "Founding Kwak family; Kwak Dong-shin alone holds about a third and the family over half, so he controls it outright.",
+   "sources": [
+    {
+     "title": "Sedaily: Chairman Kwak buys additional 8bn won shares",
+     "url": "https://en.sedaily.com/finance/2026/05/19/hanmi-semiconductor-chairman-kwak-buys-additional-8-billion",
+     "date": "2026-05-19"
+    },
+    {
+     "title": "Asiae: Kwak stake rises to 33.6%",
+     "url": "https://view.asiae.co.kr/en/article/2026061615584972389",
+     "date": "2026-06-16"
+    },
+    {
+     "title": "Dailian: Kwak stake 33.63%",
+     "url": "https://www.dailian.co.kr/news/view/1698716",
+     "date": "2026-10"
+    },
+    {
+     "title": "etfshopping: largest shareholder group 55.7%",
+     "url": "https://etfshopping.com/stock/042700/company",
+     "date": "2025-12 data"
+    },
+    {
+     "title": "KIND Q1 2026 report (CEO Kwak Dong-shin)",
+     "url": "https://kind.krx.co.kr/external/2026/05/15/001759/20260515003902/11013.htm",
+     "date": "2026-05-15"
+    },
+    {
+     "title": "CEO Score: Kim Min-hyun promoted vice chairman",
+     "url": "https://ceoscoredaily.com/page/view/2026041413565344573",
+     "date": "2026-04-14"
+    },
+    {
+     "title": "IB Tomato: board chair Kim Min-hyun",
+     "url": "https://www.ibtomato.com/ExternalView.aspx?no=15246&type=1",
+     "date": "2025-06"
+    }
+   ]
+  },
+  "Synopsys": {
+   "hq_country": "United States (Sunnyvale, California)",
+   "main_plants": "Software/IP and simulation (Ansys acquired 2025); no fabs. Large R&D in US, India, Armenia, Europe (indicative)",
+   "listed": "Nasdaq, SNPS",
+   "owners": "Vanguard ~9-10% (13F, late 2025; since Jan 2026 reported per sub-entity, e.g. Vanguard Capital Management ~7.5%); BlackRock ~5-8.6% (aggregators disagree); Capital Research ~4.7% (Simply Wall St). 2026 proxy 5% table not read.",
+   "ceo": "Sassine Ghazi, President & CEO since January 2024 (confirmed FY2026 10-K)",
+   "chair": "Aart de Geus, co-founder, Executive Chair since January 2024 (confirmed FY2026 10-K)",
+   "control": "Widely held by index and mutual funds; no controlling owner. The board and co-founder de Geus as executive chair steer it.",
+   "sources": [
+    {
+     "title": "Synopsys Form 10-K FY2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000883241/000088324126000027/snps-20261031.htm",
+     "date": "2026-12"
+    },
+    {
+     "title": "Synopsys DEF 14A 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/883241/000088324126000007/snps-20260219.htm",
+     "date": "2026-02-19"
+    },
+    {
+     "title": "Vanguard 13G/A on SNPS (0% after disaggregation)",
+     "url": "https://www.stocktitan.net/sec-filings/SNPS/schedule-13g-a-synopsys-inc-amended-passive-investment-disclosure-34212315d7a4.html",
+     "date": "2026-03-27"
+    },
+    {
+     "title": "Simply Wall St: Synopsys ownership",
+     "url": "https://simplywall.st/stocks/us/software/nasdaq-snps/synopsys/ownership",
+     "date": "undated"
+    }
+   ]
+  },
+  "Cadence Design Systems": {
+   "hq_country": "United States (San Jose, California)",
+   "main_plants": "Software/IP and hardware emulators; no fabs. R&D in US, India, China, Europe (indicative)",
+   "listed": "Nasdaq, CDNS",
+   "owners": "Vanguard 9.86% (13G/A, 2025-12-31); BlackRock 7.93% (13G/A, 2025-03-31); no other 5% holder (2026 proxy, based on 276.1m shares at 2026-03-09)",
+   "ceo": "Anirudh Devgan, President & CEO since December 2021 (2026 proxy)",
+   "chair": "Mary Louise (ML) Krakauer, independent Board Chair since 2023 (2026 proxy)",
+   "control": "Widely held by index funds; no controlling owner. The independent board and CEO Devgan run it.",
+   "sources": [
+    {
+     "title": "Cadence DEF 14A 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/813672/000119312526124264/d932644ddef14a.htm",
+     "date": "2026-03-25"
+    },
+    {
+     "title": "Cadence 8-K, 2026 annual meeting results",
+     "url": "https://www.boardroomalpha.com/sec/cdns-8-k-2026-05-12-0000813672-26-000067",
+     "date": "2026-05-12"
+    }
+   ]
+  },
+  "Broadcom": {
+   "hq_country": "United States (Palo Alto, California)",
+   "main_plants": "Mostly fabless (TSMC, Taiwan); own fab for some RF/optical parts in US; software (VMware) (indicative)",
+   "listed": "Nasdaq, AVGO",
+   "owners": "Vanguard 9.9%; BlackRock 7.3% (2026 proxy, from 13G/As of 2024; 4.74bn shares at 2026-02-24). No other 5% holder listed. Since 2026 Vanguard reports per sub-entity (Vanguard Capital Management 7.49%, April 2026, aggregator).",
+   "ceo": "Hock Tan, President & CEO since March 2006 (2026 proxy); PSU award meant to keep him to 2030",
+   "chair": "Henry Samueli, co-founder, Chairman of the Board (2026 proxy; since date not verified)",
+   "control": "Widely held by index funds; no controlling owner. Hock Tan as long-serving CEO effectively steers it, with co-founder Samueli as chair.",
+   "sources": [
+    {
+     "title": "Broadcom DEF 14A 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
+     "date": "2026-03-02"
+    },
+    {
+     "title": "sec-api: Broadcom top 13F holders Q3 2026",
+     "url": "https://sec-api.io/insights/who-holds-broadcom-inc-avgo-top-13f-holders-at-q3-2026-top-10-read-own-31-4-vanguard-10-2-sec-filing-analysis",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "Ibiden": {
+   "hq_country": "Japan (Ogaki, Gifu)",
+   "main_plants": "Japan (Gifu: Ogaki, Gama etc.), Malaysia (Penang), Philippines, China; ceramics also Europe/Mexico (indicative)",
+   "listed": "Tokyo Stock Exchange Prime, 4062",
+   "owners": "Master Trust Bank of Japan (trust) 22.24%; Custody Bank of Japan (trust) 10.7%; Toyota Industries 4.45% (as of 2026-03-31, aggregator from securities report); GIC 3.24%",
+   "ceo": "Koji Kawashima, President & Representative Director since June 2024 (JPX governance report June 2026)",
+   "chair": "not verified",
+   "control": "Widely held; trust banks holding index and active fund money dominate, with Toyota Industries as a small stable holder. Management runs it.",
+   "sources": [
+    {
+     "title": "edinetdb: Ibiden major shareholders",
+     "url": "https://edinetdb.jp/company/E00775/shareholders",
+     "date": "2026-03-31 data"
+    },
+    {
+     "title": "JPX corporate governance report, Ibiden",
+     "url": "https://www2.jpx.co.jp/disc/40620/100920260622575738.html",
+     "date": "2026-06-22"
+    },
+    {
+     "title": "the-shashi: Koji Kawashima profile",
+     "url": "https://the-shashi.com/en/tse/4062/kawashima-koji/",
+     "date": "undated"
+    }
+   ]
+  },
+  "GE Vernova": {
+   "hq_country": "United States (Cambridge, Massachusetts)",
+   "main_plants": "US (Greenville SC gas turbines, Schenectady NY), France (Belfort), Switzerland, India, Spain; grid equipment in Europe/India (indicative)",
+   "listed": "NYSE, GEV (spun off from GE April 2024)",
+   "owners": "FMR (Fidelity) 8.7%; Vanguard 8.7%; BlackRock 6.5% (as of 2026-03-03, 2026 proxy per secondary listing; not read in the filing itself)",
+   "ceo": "Scott Strazik, CEO since spin-off (April 2024)",
+   "chair": "Stephen Angel, independent non-executive Chair since April 2024; Strazik becomes Chair on 1 Jan 2027, Angel lead independent director (press release 2026-12-15)",
+   "control": "Widely held by Fidelity and index funds; no controlling owner. CEO Strazik leads, and from January 2027 also chairs the board.",
+   "sources": [
+    {
+     "title": "GE Vernova doubles dividend, appoints CEO Scott Strazik chair of the board",
+     "url": "https://www.gevernova.com/news/press-releases/ge-vernova-doubles-dividend-appoints-ceo-scott-strazik-chair-board",
+     "date": "2026-12-15"
+    },
+    {
+     "title": "GE Vernova DEF 14A 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/1996810/000199681026000049/gev-20260402.htm",
+     "date": "2026-04-03"
+    },
+    {
+     "title": "knowingasset: GEV DEF 14A 5% holders",
+     "url": "https://knowingasset.com/web/stocks/GEV/filings/120?filing_type=def14a",
+     "date": "2026-04"
+    }
+   ]
+  },
+  "Siemens Energy (now branded Omterra)": {
+   "hq_country": "Germany (Munich)",
+   "main_plants": "Germany (Berlin, Mülheim, Erlangen), US (Charlotte), Spain and Denmark (Siemens Gamesa wind), India, China (indicative)",
+   "listed": "Frankfurt (Xetra, DAX), ENR; legal name still Siemens Energy AG; brand Omterra since 1 Dec 2026",
+   "owners": "Siemens AG 4.98% (fell below 5% on 2026-09-08, via Siemens Beteiligungen Inland); BlackRock ~5-8% and Goldman Sachs ~6.5% (undated notices, not verified for 2026); Siemens Pension-Trust ~4.65% (aggregator, undated)",
+   "ceo": "Christian Bruch, President & CEO (since 2020; confirmed at Feb 2026 AGM)",
+   "chair": "Joe Kaeser, Chairman of the Supervisory Board (since 2020; confirmed at Feb 2026 AGM)",
+   "control": "No longer controlled by Siemens AG (under 5% since Sept 2026, plus a separate pension-trust block); widely held by institutions, with management and a Kaeser-led supervisory board in charge.",
+   "sources": [
+    {
+     "title": "Deutsche Börse: Siemens Energy WpHG notice, Siemens AG 4.98%",
+     "url": "https://live.deutsche-boerse.com/news/Siemens-Energy-AG-Release-according-to-Article-40-Section-1-of-the-WpHG-61285660-c616-4617-bb9a-8b62e06aba0f",
+     "date": "2026-09-09"
+    },
+    {
+     "title": "Siemens Energy annual shareholder meeting 2026",
+     "url": "https://www.siemens-energy.com/global/en/company/investor-relations/annual-shareholder-meeting.html",
+     "date": "2026-02-26"
+    },
+    {
+     "title": "Turbomachinery: Siemens Energy becomes Omterra",
+     "url": "https://www.turbomachinerymag.com/view/siemens-energy-becomes-omterra-sgt-gas-turbines-renamed-ogt",
+     "date": "2026-12-03"
+    },
+    {
+     "title": "Siemens Energy: Omterra brand announcement",
+     "url": "https://www.siemens-energy.com/global/en/home/press-releases/omterra-brand-announcement.html",
+     "date": "2026-07"
+    },
+    {
+     "title": "Simply Wall St: Siemens Energy ownership",
+     "url": "https://simplywall.st/stocks/de/capital-goods/etr-enr/siemens-energy-shares/ownership",
+     "date": "undated"
+    }
+   ]
+  },
+  "Hyosung Heavy Industries": {
+   "hq_country": "South Korea (Seoul)",
+   "main_plants": "South Korea (Changwon transformers/switchgear), US (Memphis, Tennessee transformer plant), China, India (indicative)",
+   "listed": "KOSPI, 298040",
+   "owners": "Hyosung Corp (group holding) 32.47%; Chairman Cho Hyun-joon 9.99% (after selling 4.9% to a US tech fund, May 2025); Vice Chairman Cho Hyun-sang ~1.2% (2024). 2026 figures not found.",
+   "ceo": "Woo Tae-hee, CEO since March 2024; term renewed 19 Mar 2026 to Mar 2028",
+   "chair": "Woo Tae-hee also chairs the board (appointed 21 Mar 2026)",
+   "control": "The founding Cho family via Chairman Cho Hyun-joon, who controls holding company Hyosung Corp (32.5%) and holds about 10% directly. His brother Cho Hyun-sang split off to the separate HS Hyosung group and is not in control.",
+   "sources": [
+    {
+     "title": "Hyosung Heavy Industries: composition of directors",
+     "url": "https://www.hyosungheavyindustries.com/en/company/ir/governance/composition-directors",
+     "date": "2026"
+    },
+    {
+     "title": "Korea Times: Hyosung chief sells 4.9% stake in Hyosung Heavy to US tech fund",
+     "url": "https://www.koreatimes.co.kr/business/companies/20250523/hyosung-group-chief-sells-49-stake-in-hyosung-heavy-to-us-tech-fund",
+     "date": "2025-05-23"
+    },
+    {
+     "title": "Asiae: Cho Hyun-sang stake falls to 1% range",
+     "url": "https://www.asiae.co.kr/en/article/2024052117553138481",
+     "date": "2024-05-21"
+    },
+    {
+     "title": "Asiae: Woo Tae-hee appointed CEO",
+     "url": "https://www.asiae.co.kr/en/article/2024031816465228516",
+     "date": "2024-03-18"
+    },
+    {
+     "title": "Korea Times: HS Hyosung promotes 2 CEOs to presidents",
+     "url": "https://www.koreatimes.co.kr/business/companies/20261126/hs-hyosung-promotes-2-ceos-to-presidents",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  "Siltronic": {
+   "hq_country": "Germany (Munich)",
+   "main_plants": "Germany (Burghausen, Freiberg), USA (Portland OR), Singapore",
+   "listed": "Frankfurt Stock Exchange (Prime Standard), ticker SHL",
+   "owners": "Sep 2026: Wacker Chemie ~15% (cut from 21.67% after placements, down from 30.83% in Dec 2025); HAL Trust/HAL Investments 15.1% before the June 2026 capital increase and expected to be largest holder now; Sino-American Silicon Products 13.67% (Dec 2025, older data, not re-verified); rest free float. Post-increase exact % not found.",
+   "ceo": "Michael Heckmeier (CEO; start date not found; latest found: Wikipedia-de, Dec 2025 data)",
+   "chair": "Tobias Ohler (supervisory board; latest found: Dec 2025 data)",
+   "control": "No one controls it any more: Wacker, once the anchor holder, sold down to ~15% in 2026 and Dutch HAL Trust (Dutch Van der Vorm family investment vehicle) is likely the largest holder, the rest is free float.",
+   "sources": [
+    {
+     "title": "Boersen-Zeitung: Bei Siltronic verschieben sich die Machtverhaeltnisse",
+     "url": "https://www.boersen-zeitung.de/unternehmen-branchen/bei-siltronic-verschieben-sich-die-machtverhaeltnisse",
+     "date": "2026-09-22"
+    },
+    {
+     "title": "Wacker press release: placement of Siltronic shares",
+     "url": "https://www.wacker.com/cms/en-at/press-and-media/press/press-releases/2026/press-releases-detail-2026-313729.html",
+     "date": "2026-05-26"
+    },
+    {
+     "title": "Wikipedia-de Siltronic (shareholders Dec 2025, CEO, chair)",
+     "url": "https://de.wikipedia.org/wiki/Siltronic",
+     "date": "2025-12-31"
+    }
+   ]
+  },
+  "SK Siltron": {
+   "hq_country": "South Korea (Gumi)",
+   "main_plants": "South Korea (Gumi), USA (Auburn, Michigan; Bay City - via SK Siltron CSS, being liquidated per press) - US part from general knowledge",
+   "listed": "private (unlisted; Doosan says it will stay unlisted)",
+   "owners": "SK Inc. 70.61% (47.3m shares) being sold to Doosan Corp. for ~2.3 trn won, SPA signed 31 Jul 2026; remaining ~29.4% reported held by SK Chairman Chey Tae-won personally, separate negotiation planned. Earlier (Dec 2023) structure: SK Inc. 51%, financial investors 19.4% / 11.5% / 10% / 8.1%.",
+   "ceo": "Lee Yong-wook (latest found: Korean Wikipedia, undated, structure data Dec 2023; may have changed)",
+   "chair": "not found",
+   "control": "SK Group (SK Inc.) controls it today, but a signed sale hands control to Doosan Group; closing date not found.",
+   "sources": [
+    {
+     "title": "Korea Times: SK signs $1.6 bil deal to sell SK Siltron to Doosan",
+     "url": "https://www.koreatimes.co.kr/business/companies/20260731/sk-signs-16-bil-to-sell-chip-materials-firm-sk-siltron-to-doosan",
+     "date": "2026-07-31"
+    },
+    {
+     "title": "Asiae: SK to sell 70.61% stake in SK Siltron",
+     "url": "https://view.asiae.co.kr/en/article/2026073118010899065",
+     "date": "2026-07-31"
+    },
+    {
+     "title": "Korea Herald: SK chief's personal holding could be final piece",
+     "url": "https://www.koreaherald.com/article/10830464",
+     "date": "2026"
+    },
+    {
+     "title": "Korean Wikipedia SK Siltron",
+     "url": "https://ko.wikipedia.org/wiki/SK실트론",
+     "date": "2023-12"
+    }
+   ]
+  },
+  "GlobalWafers": {
+   "hq_country": "Taiwan (Hsinchu)",
+   "main_plants": "Taiwan, South Korea, USA (Sherman TX, Texas fab opened May 2025), Japan, Italy, Denmark, Malaysia (the last four from general knowledge)",
+   "listed": "Taipei Exchange (TPEx), ticker 6488",
+   "owners": "Sino-American Silicon Products (SAS) ~46.6% (older figure 51%); Cathay Life ~2.98%; Vanguard ~2.32% (aggregator data, undated)",
+   "ceo": "Doris Hsu (Chairperson and CEO; 2026 sources; start date not found)",
+   "chair": "Doris Hsu",
+   "control": "The Hsu family-led Sino-American Silicon group controls it via SAS holding about half; Doris Hsu runs it as both chair and CEO.",
+   "sources": [
+    {
+     "title": "Simply Wall St GlobalWafers ownership",
+     "url": "https://simplywall.st/stocks/tw/semiconductors/tpex-6488/globalwafers-shares/ownership",
+     "date": "undated 2026"
+    },
+    {
+     "title": "DIGITIMES AGM report",
+     "url": "https://www.digitimes.com/news/a20260526PD214.html",
+     "date": "2026-05-26"
+    },
+    {
+     "title": "Wikipedia GlobalWafers",
+     "url": "https://en.wikipedia.org/wiki/GlobalWafers",
+     "date": "undated"
+    }
+   ]
+  },
+  "JSR Corporation": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Yokkaichi, Chiba), USA, Belgium, South Korea (partly general knowledge)",
+   "listed": "private; delisted from Tokyo Stock Exchange in 2024",
+   "owners": "Japan Investment Corporation (JIC, state-backed fund) via JIC Capital's acquisition vehicle JICC-02, which merged into JSR on 1 Dec 2024; exact % not found (JIC-led consortium).",
+   "ceo": "Tetsuro Hori (President, CEO; since 1 Apr 2025, re-appointed 23 Jun 2026)",
+   "chair": "Shogo Ikeuchi (JIC Capital; chair per governance page, period shown 2024-2025; he was re-appointed director June 2026; chair role in 2026 not explicitly confirmed)",
+   "control": "The Japanese government-backed JIC fund owns and controls JSR.",
+   "sources": [
+    {
+     "title": "JSR notice: Appointment of Directors",
+     "url": "https://www.jsr.co.jp/jsr_e/news/assets/pdf/20260626_Appointment%20of%20Directors.pdf",
+     "date": "2026-06-26"
+    },
+    {
+     "title": "JSR corporate governance",
+     "url": "https://www.jsr.co.jp/jsr_e/sustainability/governance/corporate-governance.html",
+     "date": "2025"
+    },
+    {
+     "title": "Reuters: JSR's incoming CEO",
+     "url": "https://finance.yahoo.com/news/jsrs-incoming-ceo-signals-focus-014047937.html",
+     "date": "2025-03-26"
+    }
+   ]
+  },
+  "Wacker Chemie": {
+   "hq_country": "Germany (Munich)",
+   "main_plants": "Germany (Burghausen, Nuenchritz), USA (Charleston TN), China, plus others (27 sites worldwide)",
+   "listed": "Frankfurt Stock Exchange, ticker WCH (MDAX)",
+   "owners": "Dr. Alexander Wacker Familiengesellschaft 51.31%; Blue Elephant Holding GmbH 10.86%; treasury 4.74%; free float 33.09% (Wikipedia-de, 2025 data)",
+   "ceo": "Christian Hartel (since May 2021; contract to 2028)",
+   "chair": "Peter-Alexander Wacker (supervisory board chair, 2025 annual report)",
+   "control": "The Wacker family holds a majority through its family company and a family-aligned holding, so it controls the company.",
+   "sources": [
+    {
+     "title": "Wacker Annual Report 2025: report of the supervisory board",
+     "url": "https://reports.wacker.com/2025/annual-report/for-our-shareholders/report-of-the-supervisory-board.html",
+     "date": "2026"
+    },
+    {
+     "title": "Wikipedia-de Wacker Chemie",
+     "url": "https://de.wikipedia.org/wiki/Wacker_Chemie",
+     "date": "2025"
+    },
+    {
+     "title": "Wacker executive board page / press releases 2026",
+     "url": "https://www.wacker.com/cms/en/wacker_group/wacker_facts/board/board.jsp?no-check",
+     "date": "2026"
+    }
+   ]
+  },
+  "Hemlock Semiconductor": {
+   "hq_country": "USA (Hemlock, Michigan)",
+   "main_plants": "USA (Hemlock, Midland, Thomas Township - all Michigan)",
+   "listed": "private",
+   "owners": "Corning Incorporated ~80.5%; Shin-Etsu Handotai/Shin-Etsu Chemical ~19.5% (Wikipedia, undated; hscpoly.com says majority-owned by Corning with Shin-Etsu minority). Dow and Mitsubishi Materials no longer hold stakes.",
+   "ceo": "Arabinda (AB) Ghosh, Chairman and CEO (succeeded Mark Bassett; year of start not clear from page; latest found: hscpoly news dated 2025-09-03)",
+   "chair": "Arabinda Ghosh (combined role)",
+   "control": "Corning controls it with about four-fifths; Shin-Etsu is a minority partner.",
+   "sources": [
+    {
+     "title": "Hemlock (HSC) appoints new COO / leadership news",
+     "url": "https://www.hscpoly.com/hsc-appoints-new-chief-operating-officer/",
+     "date": "2025"
+    },
+    {
+     "title": "Wikipedia Hemlock Semiconductor",
+     "url": "https://en.wikipedia.org/wiki/Hemlock_Semiconductor",
+     "date": "undated"
+    }
+   ]
+  },
+  "Tokuyama": {
+   "hq_country": "Japan (Tokyo; Shunan, Yamaguchi is main works)",
+   "main_plants": "Japan (Shunan, Suzuka, Tsukuba R&D), Malaysia (polysilicon, Sarawak; general knowledge), Taiwan, others",
+   "listed": "Tokyo Stock Exchange, ticker 4043",
+   "owners": "Nomura Asset Mgmt 5.93%; Oasis Management 5.08%; Amova Asset Mgmt 4.08% (Simply Wall St, 21 Dec 2026); widely held by funds",
+   "ceo": "Tomohiro Inoue (President, since 1 Apr 2026)",
+   "chair": "Hiroshi Yokota (Chairman, since 1 Apr 2026; previously president)",
+   "control": "Widely held by Japanese asset managers and index funds; activist Oasis holds about 5% but no one controls it.",
+   "sources": [
+    {
+     "title": "Simply Wall St Tokuyama ownership",
+     "url": "https://simplywall.st/stocks/jp/materials/tse-4043/tokuyama-shares/ownership",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Tokuyama management change release (via bridge-salon)",
+     "url": "https://www.bridge-salon.jp/upload/tekiji_pdf/T~~40430~000000~4602~0~20260602~0800~20260601557066G.pdf",
+     "date": "2026-06-02"
+    }
+   ]
+  },
+  "Applied Materials": {
+   "hq_country": "USA (Santa Clara, CA)",
+   "main_plants": "USA (Texas, California), Singapore, Taiwan, China, Korea, India, Israel (R&D/manufacturing mix)",
+   "listed": "Nasdaq, ticker AMAT",
+   "owners": "Vanguard ~9.6%; BlackRock ~9.3-10%; State Street ~4.7% (Simply Wall St, Nov 2025; WallStreetZen mid-2026). Widely held by index funds.",
+   "ceo": "Gary Dickerson (President and CEO, since 2013)",
+   "chair": "Thomas Iannotti (Wikipedia, undated; not confirmed from proxy)",
+   "control": "Widely held by index funds and institutions; no controlling holder.",
+   "sources": [
+    {
+     "title": "Simply Wall St AMAT ownership",
+     "url": "https://simplywall.st/stocks/us/semiconductors/nasdaq-amat/applied-materials/ownership",
+     "date": "2025-11"
+    },
+    {
+     "title": "WallStreetZen AMAT ownership",
+     "url": "https://www.wallstreetzen.com/stocks/us/nasdaq/amat/ownership",
+     "date": "2026"
+    },
+    {
+     "title": "Wikipedia Applied Materials",
+     "url": "https://en.wikipedia.org/wiki/Applied_Materials",
+     "date": "undated"
+    }
+   ]
+  },
+  "Lam Research": {
+   "hq_country": "USA (Fremont, CA)",
+   "main_plants": "USA (Oregon, California), Malaysia (Batu Kawan), South Korea, India (planned)",
+   "listed": "Nasdaq, ticker LRCX",
+   "owners": "BlackRock ~10.7% (31 Mar 2026); Vanguard ~10.4% (Q4 2025, now split into entities); third not found. Widely held by index funds.",
+   "ceo": "Tim Archer (President and CEO, since 2018; confirmed in 2026 insider filings)",
+   "chair": "Abhi Talwalkar (Wikipedia, undated; unverified in 2026)",
+   "control": "Widely held by index funds; no controlling holder.",
+   "sources": [
+    {
+     "title": "Nasdaq: 13F filers holding LRCX",
+     "url": "https://www.nasdaq.com/articles/see-which-recent-13f-filers-hold-lrcx",
+     "date": "2026"
+    },
+    {
+     "title": "WallStreetZen LRCX ownership",
+     "url": "https://www.wallstreetzen.com/stocks/us/nasdaq/lrcx/ownership",
+     "date": "2026"
+    },
+    {
+     "title": "Wikipedia Lam Research",
+     "url": "https://en.wikipedia.org/wiki/Lam_Research",
+     "date": "undated"
+    }
+   ]
+  },
+  "KLA": {
+   "hq_country": "USA (Milpitas, CA)",
+   "main_plants": "USA (California), Israel, Germany, Singapore, Taiwan, China, Michigan (partly general knowledge)",
+   "listed": "Nasdaq, ticker KLAC",
+   "owners": "5% holders not read (proxy truncated); typically Vanguard and BlackRock; widely held by index funds. Not verified.",
+   "ceo": "Richard (Rick) Wallace (CEO since Jan 2006)",
+   "chair": "Robert Calderoni (independent chair since Nov 2022)",
+   "control": "Widely held by institutions and index funds; no controlling holder.",
+   "sources": [
+    {
+     "title": "KLA DEF 14A FY2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000319201/000119312526397898/d83268ddef14a.htm",
+     "date": "2026-09/10"
+    }
+   ]
+  },
+  "Canon": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan, China, Vietnam, Thailand, Malaysia, Taiwan, Netherlands/Germany/France/US (general knowledge); lithography in Utsunomiya and Toride Japan",
+   "listed": "Tokyo Stock Exchange, ticker 7751; NYSE ADR CAJ",
+   "owners": "Master Trust Bank of Japan (trust a/c) 17.6%; Custody Bank of Japan (trust a/c) 6.1%; Mizuho Bank 2.6% (Canon integrated report 2026). Trust accounts are custodians for funds.",
+   "ceo": "Fujio Mitarai (Chairman & CEO; as of 1 Aug 2026)",
+   "chair": "Fujio Mitarai; Kazuto Ogawa is President & COO",
+   "control": "Widely held by custody and trust banks (index and pension money); founder-family-era chairman Mitarai leads management but no controlling owner.",
+   "sources": [
+    {
+     "title": "Canon executive page",
+     "url": "https://global.canon/en/corporate/executive/",
+     "date": "2026-08-01"
+    },
+    {
+     "title": "Canon integrated report 2026",
+     "url": "https://global.canon/en/ir/integrated/canon-int-print-2026-e-10.pdf",
+     "date": "2026"
+    }
+   ]
+  },
+  "Nikon": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Kumagaya, Sendai, Tochigi), Thailand, China, Laos, Netherlands (litho service; partly general knowledge)",
+   "listed": "Tokyo Stock Exchange, ticker 7731",
+   "owners": "not found (Master Trust and Custody Bank trust accounts typically top; not verified)",
+   "ceo": "Yasuhiro Ohmura (President and CEO since 1 Apr 2026)",
+   "chair": "Muneaki Tokunari (Chairman, Representative Director); Takuya Nakata is non-executive Chairman of the Board (as of 1 Oct 2026)",
+   "control": "Widely held by Japanese institutions; no controlling holder.",
+   "sources": [
+    {
+     "title": "Nikon management page",
+     "url": "https://www.nikon.com/company/corporate/management/",
+     "date": "2026-10-01"
+    },
+    {
+     "title": "Nikon CEO message on new structure",
+     "url": "https://www.nikon.com/company/news/2026/0401_01/",
+     "date": "2026-04-01"
+    }
+   ]
+  },
+  "Advantest": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Gunma), plus Singapore, Germany, Americas ops (R&D/service); production largely Japan and outsourced",
+   "listed": "Tokyo Stock Exchange, ticker 6857; ADR ATEYY OTC",
+   "owners": "Master Trust Bank of Japan 28.49%; Custody Bank of Japan 11.56%; State Street Bank 505001 4.00% (30 Sep 2026)",
+   "ceo": "Douglas Lefever (Group CEO since 2025)",
+   "chair": "Yoshiaki Yoshida (Chairperson of the Board; also Koichi Tsukui is President/Group COO) as of 31 Jul 2026",
+   "control": "Held mostly through custody and trust banks for index and pension funds; no controlling owner.",
+   "sources": [
+    {
+     "title": "Advantest share information",
+     "url": "https://www.advantest.com/en/investors/shares-and-corporate-bonds/share-information",
+     "date": "2026-09-30"
+    },
+    {
+     "title": "Advantest management",
+     "url": "https://www.advantest.com/en/about/management/",
+     "date": "2026-07-31"
+    }
+   ]
+  },
+  "Teradyne": {
+   "hq_country": "USA (North Reading, MA)",
+   "main_plants": "USA, Denmark (Universal Robots), Philippines, Malaysia, Thailand, China (partly general knowledge)",
+   "listed": "Nasdaq, ticker TER",
+   "owners": "not found (top holders likely Vanguard, BlackRock; not verified)",
+   "ceo": "Greg Smith (President and CEO since Feb 2023)",
+   "chair": "Paul J. Tufano (board chair per investor page, 2026)",
+   "control": "Widely held by institutions and index funds; no controlling holder.",
+   "sources": [
+    {
+     "title": "Teradyne governance",
+     "url": "https://investors.teradyne.com/governance",
+     "date": "2026"
+    },
+    {
+     "title": "Teradyne 2026 proxy",
+     "url": "https://investors.teradyne.com/sec-filings/all-sec-filings/content/0001193125-26-127510/0001193125-26-127510.pdf",
+     "date": "2026"
+    }
+   ]
+  },
+  "Siemens AG": {
+   "hq_country": "Germany (Munich/Berlin)",
+   "main_plants": "Germany (Amberg, Erlangen), China, USA, others; Siemens EDA (Digital Industries Software) HQ Plano TX and Wilsonville OR (general knowledge)",
+   "listed": "Frankfurt (XETRA), ticker SIE",
+   "owners": "Siemens family ~6-7% (6% Aug 2025 per Wikipedia-de; 6.9% per English page); institutions ~66%; private holders ~21%. Large named holders (e.g. BlackRock) not found.",
+   "ceo": "Roland Busch (CEO since Feb 2021)",
+   "chair": "Jim Hagemann Snabe (supervisory board); Mark Schneider designated successor after AGM 11 Feb 2027",
+   "control": "Widely held; the founding family keeps about 6-7% and a seat on the supervisory board, no controlling shareholder.",
+   "sources": [
+    {
+     "title": "Siemens press release on succession in supervisory board",
+     "url": "https://press.siemens.com/global/en/pressrelease/supervisory-board-siemens-ag-announces-further-steps-orderly-succession-planning",
+     "date": "2026-05"
+    },
+    {
+     "title": "Wikipedia-de Siemens",
+     "url": "https://de.wikipedia.org/wiki/Siemens",
+     "date": "2025-08"
+    }
+   ]
+  },
+  "Arm Holdings": {
+   "hq_country": "UK (Cambridge); main US office San Jose/Austin",
+   "main_plants": "fabless (no plants); design centres UK, USA, India, others",
+   "listed": "Nasdaq, ticker ARM",
+   "owners": "SoftBank Group ~86.4% (about 90% per Bloomberg); rest free float",
+   "ceo": "Rene Haas (since Feb 2022; contract extended to 2033; becomes SoftBank Group Vice Chairman from 1 Dec 2026)",
+   "chair": "Masayoshi Son (Chairman, Arm board page)",
+   "control": "SoftBank Group, led by Masayoshi Son, controls about 86-90% of Arm.",
+   "sources": [
+    {
+     "title": "Arm board page",
+     "url": "https://www.arm.com/company/board",
+     "date": "2026"
+    },
+    {
+     "title": "Bloomberg: SoftBank taps Arm CEO for bigger role",
+     "url": "https://www.bloomberg.com/news/articles/2026-04-21/softbank-taps-arm-ceo-for-bigger-role-in-masa-s-pivot-to-chips",
+     "date": "2026-04-21"
+    },
+    {
+     "title": "Arm newsroom: Haas commitment",
+     "url": "https://newsroom.arm.com/news/arm-ceo-rene-haas-long-term-commitment-to-lead-companys-next-phase-of-growth",
+     "date": "2026"
+    }
+   ]
+  },
+  "Naura Technology": {
+   "hq_country": "China (Beijing)",
+   "main_plants": "China",
+   "listed": "SZSE 002371",
+   "owners": "[\"Beijing Sevenstar Science & Technology ~33.2% (Sep 2025)\", \"Beijing Electronics Holding (BEHC) ~9.3% direct\", \"Big Fund (I) ~5%, older figure\"]",
+   "ceo": "not found",
+   "chair": "Zhao Jinrong (single cninfo-page source; unverified for 2026)",
+   "control": "Beijing municipal state group BEHC, via Sevenstar and related entities (~40.5% combined), is the de facto controller; Dec 2025 deal moves a further 2% to state-owned Guoxin Investment.",
+   "sources": [
+    {
+     "title": "cninfo Naura profile",
+     "url": "https://static.cninfo.com.cn/finalpage/enpage//002371_2.pdf",
+     "date": "data to 2025-09-30"
+    },
+    {
+     "title": "FilingReader: Beijing Electronics to transfer Naura shares to Guoxin",
+     "url": "https://filingreader.com/news-wire/shenzhen/2025-12-15/beijing-electronics-to-transfer-naura-shares-to-state-owned-guoxin",
+     "date": "2025-12-15"
+    },
+    {
+     "title": "Simply Wall St ownership",
+     "url": "https://simplywall.st/stocks/cn/semiconductors/szse-002371/naura-technology-group-shares/ownership",
+     "date": "2026"
+    }
+   ]
+  },
+  "AMEC (Advanced Micro-Fabrication Equipment)": {
+   "hq_country": "China (Shanghai)",
+   "main_plants": "China (Shanghai, Nanchang)",
+   "listed": "SSE STAR 688012",
+   "owners": "[\"Largest holders not found\", \"Founder Gerald Yin 0.664% (Jan 2026)\", \"Widely held public float; no controlling shareholder confirmed\"]",
+   "ceo": "Gerald Yin (Yin Zhiyao), also GM (2026 reports; start date not found)",
+   "chair": "Gerald Yin (Aug-Oct 2026 reports)",
+   "control": "Founder-led, mostly widely held STAR-market company; I did not confirm any state fund stake.",
+   "sources": [
+    {
+     "title": "Caixin: Gerald Yin's bet on chipmaking",
+     "url": "https://www.caixinglobal.com/2026-01-15/from-silicon-valley-to-shanghai-gerald-yins-bet-on-chipmaking-in-china-102403946.html",
+     "date": "2026-01-15"
+    },
+    {
+     "title": "China Daily/SSE: AMEC targets global expansion",
+     "url": "https://english.sse.com.cn/news/newsrelease/voice/c/c_20260811_10828603.shtml",
+     "date": "2026-08-11"
+    }
+   ]
+  },
+  "Piotech": {
+   "hq_country": "China (Shenyang)",
+   "main_plants": "China (Shenyang, Shanghai/Wuxi area)",
+   "listed": "SSE STAR 688072",
+   "owners": "[\"Big Fund Phase I: largest holder, 16.5% (Mar 2026 Q1 report); planned sell-down up to 3% Dec 2025-Mar 2026, outcome not found\", \"Others not found\"]",
+   "ceo": "Liu Jing (Wikipedia; undated, unverified)",
+   "chair": "Lu Guangquan (Wikipedia; undated, unverified)",
+   "control": "No single controller found; the state Big Fund is the largest holder and is selling down.",
+   "sources": [
+    {
+     "title": "SCMP: Piotech looks to acquire Wuxi Shangji",
+     "url": "https://scmp.com/tech/tech-war/article/3358745/chinas-piotech-looks-acquire-wuxi-shangji-amid-us-chip-curbs",
+     "date": "2026"
+    },
+    {
+     "title": "Yicai: Big Fund plans sell-off in Piotech",
+     "url": "https://www.yicaiglobal.com/news/chinas-big-fund-plans-usd421-million-sell-off-in-chip-firms-piotech-yandong-in-early-stage-exit",
+     "date": "2025-11"
+    }
+   ]
+  },
+  "SMIC": {
+   "hq_country": "China (Shanghai)",
+   "main_plants": "China (Shanghai, Beijing, Tianjin, Shenzhen)",
+   "listed": "SSE STAR 688981; HKEX 0981",
+   "owners": "[\"China Integrated Circuit Industry Investment Fund (Big Fund) ~6.8% direct (undated aggregator) and now 3rd-largest after the 2026 SMNC buyout\", \"Datang Telecom (state) - % not found\", \"Shanghai IC fund (% not found)\"]",
+   "ceo": "Co-CEOs Zhao Haijun and Liang Mong Song (Wikipedia, undated)",
+   "chair": "Zhou Zixue (Wikipedia, undated; latest found)",
+   "control": "State-owned: Datang Telecom, Big Fund and Shanghai/Beijing state funds together hold the stakes; no private controller.",
+   "sources": [
+    {
+     "title": "SCMP: Big Fund becomes SMIC's 3rd largest shareholder",
+     "url": "https://www.scmp.com/tech/big-tech/article/3358332/chinas-big-fund-becomes-smics-third-largest-shareholder-after-record-star-market-buyout",
+     "date": "2026"
+    },
+    {
+     "title": "Wikipedia: Semiconductor_Manufacturing_International_Corporation",
+     "url": "https://en.wikipedia.org/wiki/Semiconductor_Manufacturing_International_Corporation",
+     "date": "accessed 2026-12"
+    },
+    {
+     "title": "Caixin: SMIC buys out chip unit",
+     "url": "https://www.caixinglobal.com/2025-12-30/smic-buys-out-chip-unit-for-58-billion-in-consolidation-push-102398777.html",
+     "date": "2025-12-30"
+    }
+   ]
+  },
+  "YMTC (Yangtze Memory)": {
+   "hq_country": "China (Wuhan)",
+   "main_plants": "China (Wuhan, third fab due late 2026)",
+   "listed": "private; parent CCSH STAR IPO application accepted 2026-08-21 (33bn yuan); a later report of suspension is unverified",
+   "owners": "[\"Hubei Changsheng Development ~26.9% (2025)\", \"Wuhan Xinfei Technology ~25.7% (2025)\", \"Big Fund I ~12% and Big Fund II ~11.4% (older TrendForce figure)\"]",
+   "ceo": "Chen Nanxiang (acting CEO since Sep 2022 per third-party; Wikipedia lists him)",
+   "chair": "Chen Nanxiang (since May 2021 per third-party profile; chair of restructured parent elected 2025)",
+   "control": "Hubei provincial and Wuhan state vehicles plus Big Fund hold most shares; state-controlled.",
+   "sources": [
+    {
+     "title": "Wikipedia: Yangtze_Memory_Technologies",
+     "url": "https://en.wikipedia.org/wiki/Yangtze_Memory_Technologies",
+     "date": "accessed 2026-12"
+    },
+    {
+     "title": "Caixin: YMTC parent restructures",
+     "url": "https://www.caixinglobal.com/2025-09-26/yangtze-memorys-parent-restructures-to-pave-way-for-ipo-amid-sanctions-pressures-102366235.html",
+     "date": "2025-09-26"
+    },
+    {
+     "title": "Benzinga: YMTC institutional backing",
+     "url": "https://www.benzinga.com/Opinion/25/10/48171622/yangtze-memory-secures-institutional-backing-ahead-of-an-expected-ipo",
+     "date": "2025-10"
+    }
+   ]
+  },
+  "ASE Technology": {
+   "hq_country": "Taiwan (Kaohsiung)",
+   "main_plants": "Taiwan, China, Malaysia, South Korea, Singapore, Japan",
+   "listed": "TWSE 3711; NYSE ADR ASX",
+   "owners": "[\"Chang family (C.S. Chang ~24.5%, Mar 2026, Simply Wall St)\", \"BlackRock ~4.2%\", \"Vanguard ~3.4%\"]",
+   "ceo": "not found (ASE docs name Tien Wu as Group COO/GM; third parties differ)",
+   "chair": "Jason C.S. Chang, since holding company founded Apr 2018 (ASE 2025 CSR)",
+   "control": "Founded and led by the Chang brothers; family holds a quarter, rest widely held by institutions.",
+   "sources": [
+    {
+     "title": "ASE 2025 CSR sustainable governance",
+     "url": "https://www.aseglobal.com/en/pdf/2025-aseh-csr-sustainable-governance.pdf",
+     "date": "2025"
+    },
+    {
+     "title": "Simply Wall St ownership",
+     "url": "https://simplywall.st/stocks/tw/semiconductors/twse-3711/ase-technology-holding-shares/ownership",
+     "date": "2026-03"
+    }
+   ]
+  },
+  "Amkor Technology": {
+   "hq_country": "USA (Tempe, Arizona)",
+   "main_plants": "South Korea, Vietnam, China, Japan, Philippines, Malaysia, Taiwan, Portugal; Arizona under construction",
+   "listed": "Nasdaq AMKR",
+   "owners": "[\"Kim family (>49% after Feb 2026 10M-share secondary)\", \"Individual figures: James Kim ~14%, Susan Kim ~5.7% (Simply Wall St, weak)\", \"Institutions not found\"]",
+   "ceo": "Kevin Engel, President & CEO (amkor.com leadership page; Rutten retired end 2025; start date not found)",
+   "chair": "Susan Kim (amkor.com; James Kim retired as Exec Chair Oct 2024, now Chairman Emeritus)",
+   "control": "Kim family controls it with about half the shares.",
+   "sources": [
+    {
+     "title": "Amkor leadership",
+     "url": "https://amkor.com/leadership/",
+     "date": "2026"
+    },
+    {
+     "title": "Amkor Q3 2025 results and CEO succession",
+     "url": "https://amkortech.gcs-web.com/node/23441",
+     "date": "2025-10-27"
+    },
+    {
+     "title": "BusinessWire: Amkor secondary offering",
+     "url": "https://www.businesswire.com/news/home/20260212204898/en/",
+     "date": "2026-02-12"
+    }
+   ]
+  },
+  "JCET Group": {
+   "hq_country": "China (Jiangyin, Jiangsu)",
+   "main_plants": "China, South Korea (STATS ChipPAC), Singapore, Malaysia",
+   "listed": "SSE 600584",
+   "owners": "[\"Controlling shareholder 磐石润企 (Pan-Shi Runqi, SASAC-backed; % not found)\", \"Big Fund and SMIC unit historically (current % not found)\", \"Guoxin Hongsheng new top-ten float holder 0.44% (Q3 2026)\"]",
+   "ceo": "Li Zheng (Zheng Li) (Aug 2026 report)",
+   "chair": "not found",
+   "control": "State-aligned: controlling shareholder Panshi Runqi, with 2026 placement cleared by SASAC.",
+   "sources": [
+    {
+     "title": "PRNewswire: JCET Q1 2026",
+     "url": "https://www.prnewswire.com/apac/news-releases/jcet-reports-42-7-yoy-surge-in-q1-2026-net-profit-attributable-to-shareholders-302755534.html",
+     "date": "2026-04-28"
+    },
+    {
+     "title": "10jqka: JCET top-10 float holders",
+     "url": "https://news.10jqka.com.cn/20261023/c680997594.shtml",
+     "date": "2026-10-23"
+    }
+   ]
+  },
+  "Tongfu Microelectronics": {
+   "hq_country": "China (Nantong)",
+   "main_plants": "China (Nantong, Suzhou, Hefei, Xiamen), Malaysia (Penang)",
+   "listed": "SZSE 002156",
+   "owners": "[\"Nantong Huada Microelectronics Group ~19.9%\", \"Big Fund ~11.3% (Wikipedia, undated)\", \"Third not found\"]",
+   "ceo": "Shi Lei (Wikipedia lists chairman & CEO; undated, latest found)",
+   "chair": "Shi Lei (latest found, undated)",
+   "control": "Nantong Huada group (local state-linked) is the top holder with the Big Fund second; AMD is a key partner via its former plants, not an owner.",
+   "sources": [
+    {
+     "title": "Wikipedia: Tongfu_Microelectronics",
+     "url": "https://en.wikipedia.org/wiki/Tongfu_Microelectronics",
+     "date": "accessed 2026-12"
+    },
+    {
+     "title": "TrendForce: OSAT giants step up Tongfu raise",
+     "url": "https://www.trendforce.com/news/2026/01/19/news-chinas-osat-giants-step-up-tongfu-microelectronics-to-raise-rmb-4-4b-jcet-backs-chip-fund/",
+     "date": "2026-01-19"
+    }
+   ]
+  },
+  "Powertech Technology": {
+   "hq_country": "Taiwan (Hsinchu)",
+   "main_plants": "Taiwan, China (Xi'an), Singapore, Japan (via Greatek/PTI units; plants not verified)",
+   "listed": "TWSE 6239",
+   "owners": "[\"not found\"]",
+   "ceo": "Boris Hsieh (craft.co; unverified)",
+   "chair": "D.K. Tsai (Tsai Du-kung), re-elected after the 2026-05-27 AGM (2026 AGM notice)",
+   "control": "Founder D.K. Tsai chairs it; shareholder structure not found, likely widely held.",
+   "sources": [
+    {
+     "title": "PTI 2026 AGM info",
+     "url": "https://financialreports.eu/filings/pti-6239/agm-information/2026/36123565/",
+     "date": "2026"
+    },
+    {
+     "title": "Digitimes PTI 2026-04",
+     "url": "https://www.digitimes.com/news/a20260429PD241.html",
+     "date": "2026-04-29"
+    }
+   ]
+  },
+  "Huawei": {
+   "hq_country": "China (Shenzhen)",
+   "main_plants": "China; fabs not disclosed (SMIC/SiCarrier partners)",
+   "listed": "private",
+   "owners": "[\"Huawei Investment & Holding Trade Union Committee (employee shareholding; widely reported ~99%; not confirmed this run)\", \"Ren Zhengfei ~0.59% (Huawei fact sheet, 31 Dec 2025)\", \"Third not found\"]",
+   "ceo": "not found",
+   "chair": "Rotating chair: Sabrina Meng (2025 annual report); Liang Hua listed as board Chairman (fact sheet); Ren Zhengfei is founder/director",
+   "control": "Owned by an employee trade-union committee on behalf of ~employee holders; Ren holds under 1%.",
+   "sources": [
+    {
+     "title": "Huawei 2025 annual report news",
+     "url": "https://www.huawei.com/en/news/2026/3/annual-report-2025",
+     "date": "2026-03"
+    },
+    {
+     "title": "Huawei annual report 2025",
+     "url": "https://www.huawei.com/en/annual-report/2025",
+     "date": "2026-03"
+    }
+   ]
+  },
+  "Alibaba Group (owner of T-Head)": {
+   "hq_country": "China (Hangzhou)",
+   "main_plants": "none (design; T-Head fabless)",
+   "listed": "NYSE BABA; HKEX 9988",
+   "owners": "[\"No holder >=5% (secondary German summary of 2026 annual report)\", \"Jack Ma ~4%+ largest individual\", \"Joe Tsai ~1.5%\"]",
+   "ceo": "Eddie Wu (May 2026 shareholder letter)",
+   "chair": "Joe Tsai (May 2026 letter)",
+   "control": "No controlling holder; Alibaba Partnership nominates a board majority.",
+   "sources": [
+    {
+     "title": "Alibaba: Letter from Chairman and CEO",
+     "url": "https://www.alibabagroup.com/document-1993785120221298688",
+     "date": "2026-05"
+    },
+    {
+     "title": "SCMP: Jack Ma, Joe Tsai replace SoftBank",
+     "url": "https://www.scmp.com/tech/big-tech/article/3249552/jack-ma-joe-tsai-replace-softbank-alibabas-largest-shareholders-scooping-tech-giants-tumbling-shares",
+     "date": "2024"
+    }
+   ]
+  },
+  "Cambricon": {
+   "hq_country": "China (Beijing)",
+   "main_plants": "none (fabless; foundry mainly SMIC, unverified)",
+   "listed": "SSE STAR 688256",
+   "owners": "[\"Chen Tianshi 28.35% (30 Jun 2026)\", \"Beijing Zhongkesuanyuan Asset Mgmt 15.57%\", \"Beijing Aix Technology Center LP 7.27% (controlled by Chen)\"]",
+   "ceo": "Chen Tianshi (general manager; third-party sources)",
+   "chair": "Chen Tianshi (third-party sources)",
+   "control": "Founder Chen Tianshi controls roughly 35% directly and via his partnership, plus ties to CAS-linked Zhongkesuanyuan.",
+   "sources": [
+    {
+     "title": "36Kr on Cambricon shareholders",
+     "url": "https://eu.36kr.com/en/p/3929466054163584",
+     "date": "2026"
+    },
+    {
+     "title": "Wikipedia: Cambricon_Technologies",
+     "url": "https://en.wikipedia.org/wiki/Cambricon_Technologies",
+     "date": "accessed 2026-12"
+    }
+   ]
+  },
+  "Kunlunxin": {
+   "hq_country": "China (Beijing)",
+   "main_plants": "none (fabless)",
+   "listed": "private (planned HK IPO per Reuters Dec 2025; outcome not found)",
+   "owners": "[\"Baidu: largest shareholder, % not found\", \"Others not found\"]",
+   "ceo": "Ouyang Jian (Wikipedia infobox; undated)",
+   "chair": "not found",
+   "control": "Baidu spin-off, Baidu remains the largest shareholder.",
+   "sources": [
+    {
+     "title": "Wikipedia: Kunlunxin",
+     "url": "https://en.wikipedia.org/wiki/Kunlunxin",
+     "date": "accessed 2026-12"
+    }
+   ]
+  },
+  "Hygon Information Technology": {
+   "hq_country": "China (Tianjin/Beijing)",
+   "main_plants": "none (fabless)",
+   "listed": "SSE STAR 688041",
+   "owners": "[\"Sugon (Dawning) 27.96% (Wikipedia, undated)\", \"Others not found\", \"Merger with Sugon reported called off 2025-12-10\"]",
+   "ceo": "Sha Chaoqun (Wikipedia, undated, latest found)",
+   "chair": "Meng Xiantang (Wikipedia, undated, latest found)",
+   "control": "Sugon is the largest holder, with Chinese Academy of Sciences ties not confirmed; no single controller found.",
+   "sources": [
+    {
+     "title": "Wikipedia: Hygon",
+     "url": "https://en.wikipedia.org/wiki/Hygon",
+     "date": "accessed 2026-12"
+    }
+   ]
+  },
+  "Marvell Technology": {
+   "hq_country": "USA (Santa Clara, CA; incorporated Delaware)",
+   "main_plants": "none (fabless; TSMC foundry)",
+   "listed": "Nasdaq MRVL",
+   "owners": "[\"Widely held; Vanguard/BlackRock typical top holders, figures not found\"]",
+   "ceo": "Matt Murphy, CEO since July 2016 (Wikipedia)",
+   "chair": "Matt Murphy listed as chairman (Wikipedia, date not found)",
+   "control": "Widely held, professionally managed, no controlling shareholder.",
+   "sources": [
+    {
+     "title": "Wikipedia: Marvell_Technology",
+     "url": "https://en.wikipedia.org/wiki/Marvell_Technology",
+     "date": "accessed 2026-12"
+    }
+   ]
+  }
+ },
+ "alias": {
+  "Shin-Etsu": [
+   "Shin-Etsu Chemical"
+  ],
+  "SUMCO": [
+   "SUMCO"
+  ],
+  "Siltronic": [
+   "Siltronic"
+  ],
+  "SK Siltron": [
+   "SK Siltron"
+  ],
+  "GlobalWafers": [
+   "GlobalWafers"
+  ],
+  "Sibelco and The Quartz Corp (Spruce Pine)": [
+   "Sibelco",
+   "The Quartz Corp"
+  ],
+  "TOK, JSR and Shin-Etsu": [
+   "Tokyo Ohka Kogyo (TOK)",
+   "JSR Corporation",
+   "Shin-Etsu Chemical"
+  ],
+  "JX Advanced Metals": [
+   "JX Advanced Metals"
+  ],
+  "Wacker, Hemlock and Tokuyama": [
+   "Wacker Chemie",
+   "Hemlock Semiconductor",
+   "Tokuyama"
+  ],
+  "ASML": [
+   "ASML"
+  ],
+  "Applied Materials": [
+   "Applied Materials"
+  ],
+  "Lam Research": [
+   "Lam Research"
+  ],
+  "KLA": [
+   "KLA"
+  ],
+  "Canon and Nikon": [
+   "Canon",
+   "Nikon"
+  ],
+  "Advantest": [
+   "Advantest"
+  ],
+  "Teradyne and others": [
+   "Teradyne"
+  ],
+  "Hanmi Semiconductor": [
+   "Hanmi Semiconductor"
+  ],
+  "Synopsys and Cadence": [
+   "Synopsys",
+   "Cadence Design Systems"
+  ],
+  "Synopsys": [
+   "Synopsys"
+  ],
+  "Cadence": [
+   "Cadence Design Systems"
+  ],
+  "Siemens EDA": [
+   "Siemens AG"
+  ],
+  "Arm": [
+   "Arm Holdings"
+  ],
+  "Chinese makers (Naura, AMEC, Piotech)": [
+   "Naura Technology",
+   "AMEC (Advanced Micro-Fabrication Equipment)",
+   "Piotech"
+  ],
+  "TSMC": [
+   "TSMC"
+  ],
+  "Samsung Foundry": [
+   "Samsung Electronics"
+  ],
+  "Samsung": [
+   "Samsung Electronics"
+  ],
+  "SMIC": [
+   "SMIC"
+  ],
+  "SK hynix": [
+   "SK hynix"
+  ],
+  "SK hynix (incl. Solidigm)": [
+   "SK hynix"
+  ],
+  "Micron": [
+   "Micron"
+  ],
+  "YMTC": [
+   "YMTC (Yangtze Memory)"
+  ],
+  "ASE / SPIL": [
+   "ASE Technology"
+  ],
+  "Amkor": [
+   "Amkor Technology"
+  ],
+  "JCET": [
+   "JCET Group"
+  ],
+  "Tongfu": [
+   "Tongfu Microelectronics"
+  ],
+  "Powertech": [
+   "Powertech Technology"
+  ],
+  "Ibiden": [
+   "Ibiden"
+  ],
+  "Nvidia": [
+   "Nvidia"
+  ],
+  "InfiniBand (Nvidia)": [
+   "Nvidia"
+  ],
+  "Huawei": [
+   "Huawei"
+  ],
+  "T-Head (Alibaba)": [
+   "Alibaba Group (owner of T-Head)"
+  ],
+  "Cambricon": [
+   "Cambricon"
+  ],
+  "Kunlunxin": [
+   "Kunlunxin"
+  ],
+  "Hygon": [
+   "Hygon Information Technology"
+  ],
+  "Broadcom and Marvell": [
+   "Broadcom",
+   "Marvell Technology"
+  ],
+  "Ethernet (Celestica, Nvidia, Arista, Cisco)": [
+   "Nvidia"
+  ],
+  "GE Vernova, Siemens Energy, Mitsubishi Heavy": [
+   "GE Vernova",
+   "Siemens Energy (now branded Omterra)"
+  ],
+  "Hyosung Heavy Industries": [
+   "Hyosung Heavy Industries"
+  ]
+ }
+}
