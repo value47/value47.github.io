@@ -18,6 +18,9 @@ the rest are checked by review. If a rule must change, change it here first, the
   real content **[checked]**.
 - **Short term** = daily and 4-hour candles: days to a few weeks. **Long term** = weekly candles: months.
 - A new level is added only by changing this file first. Prefer shortcuts (palette, switchers) over depth.
+- **Research apps** sit outside the asset hierarchy at `/<app>/` (first: `/ai_supply_chain/`). Source in `apps/<app>/`,
+  built with `npm run build` into one self-contained `index.html` (no CDN, no external requests). They may use React,
+  OpenUI Lang and Material 3 tokens; section 1.2 content rules and section 3 accessibility and responsive rules still apply.
 
 ### 1.2 Content
 - **Facts, not principles.** A fact sheet holds measured values from our system on a stated date. Explanations of how
