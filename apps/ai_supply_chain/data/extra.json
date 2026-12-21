@@ -1,0 +1,274 @@
+{
+ "companies": {
+  "Shin-Etsu Chemical": {
+   "country": "Japan",
+   "research": [
+    "Shin-Etsu Chemical"
+   ],
+   "why": "Leads 300 mm wafers and EUV resist",
+   "ticker": "4063.T"
+  },
+  "Samsung Electronics": {
+   "country": "South Korea",
+   "research": [
+    "Samsung Electronics"
+   ],
+   "why": "HBM share 23% → 35% in a year; first to qualify HBM4",
+   "ticker": "005930.KS"
+  },
+  "Celestica": {
+   "country": "Canada",
+   "research": [
+    "Celestica"
+   ],
+   "why": "Tied first in AI Ethernet switching; 2027 outlook $40bn",
+   "ticker": "CLS"
+  },
+  "Cameco": {
+   "country": "Canada",
+   "research": [
+    "Cameco"
+   ],
+   "why": "Record long-term uranium price",
+   "ticker": "CCJ"
+  },
+  "Siemens Energy": {
+   "country": "Germany",
+   "research": [
+    "Siemens Energy (now branded Omterra)"
+   ],
+   "why": "Turbines and grid; €164bn backlog",
+   "ticker": "ENR.DE"
+  },
+  "Mitsubishi Heavy": {
+   "country": "Japan",
+   "research": [
+    "Mitsubishi Heavy Industries"
+   ],
+   "why": "Third turbine maker; backlog 23 → 35 GW",
+   "ticker": "7011.T"
+  },
+  "Entegris": {
+   "country": "United States",
+   "research": [
+    "Entegris"
+   ],
+   "why": "More materials per wafer at each node",
+   "ticker": "ENTG"
+  },
+  "Almonty": {
+   "country": "Canada; mine in South Korea",
+   "research": [
+    "Almonty"
+   ],
+   "why": "Largest new tungsten supply outside China",
+   "ticker": "ALM"
+  },
+  "BESI": {
+   "country": "Netherlands",
+   "research": [
+    "BESI"
+   ],
+   "why": "Hybrid-bonding leader; Applied Materials stake rising to about 20%",
+   "ticker": "BESI"
+  },
+  "ASM International": {
+   "country": "Netherlands",
+   "research": [
+    "ASM International"
+   ],
+   "why": "ALD and epitaxy for 2 nm; 2030 aim met three years early",
+   "ticker": "ASM.AS"
+  },
+  "Nan Ya PCB": {
+   "country": "Taiwan",
+   "research": [
+    "Nan Ya PCB"
+   ],
+   "why": "Substrate shortage and price rises; fewer long contracts",
+   "ticker": "8046.TW"
+  },
+  "KYEC": {
+   "country": "Taiwan",
+   "research": [
+    "KYEC"
+   ],
+   "why": "AI chips need about 70% more test time",
+   "ticker": "2449.TW"
+  },
+  "Credo": {
+   "country": "United States",
+   "research": [
+    "Credo"
+   ],
+   "why": "Revenue +101% at 67.6% gross margin",
+   "ticker": "CRDO"
+  },
+  "Alchip": {
+   "country": "Taiwan",
+   "research": [
+    "Alchip"
+   ],
+   "why": "Custom-chip design; revenue +267%",
+   "ticker": "3661.TW"
+  },
+  "Fabrinet": {
+   "country": "Thailand / United States",
+   "research": [
+    "Fabrinet"
+   ],
+   "why": "Optics assembly capacity to about $10bn a year",
+   "ticker": "FN"
+  },
+  "Constellation": {
+   "country": "United States",
+   "research": [
+    "Constellation"
+   ],
+   "why": "Largest US nuclear fleet; uprates for Google",
+   "ticker": "CEG"
+  },
+  "Vistra": {
+   "country": "United States",
+   "research": [
+    "Vistra"
+   ],
+   "why": "Meta nuclear deal; DOE loan offer",
+   "ticker": "VST"
+  },
+  "Centrus": {
+   "country": "United States",
+   "research": [
+    "Centrus"
+   ],
+   "why": "Only US HALEU enricher",
+   "ticker": "LEU"
+  },
+  "Prysmian": {
+   "country": "Italy",
+   "research": [
+    "Prysmian"
+   ],
+   "why": "High-voltage cable is a scarce grid link",
+   "ticker": "PRY.MI"
+  },
+  "Bloom Energy": {
+   "country": "United States",
+   "research": [
+    "Bloom Energy"
+   ],
+   "why": "On-site power avoids grid queues; revenue +138%",
+   "ticker": "BE"
+  },
+  "Nebius": {
+   "country": "Netherlands",
+   "research": [
+    "Nebius"
+   ],
+   "why": "Neocloud outside the US with about $40bn backlog",
+   "ticker": "NBIS"
+  },
+  "Oracle": {
+   "country": "United States",
+   "research": [
+    "Oracle"
+   ],
+   "why": "$638bn order backlog; OCI +146%",
+   "ticker": "ORCL"
+  },
+  "Zhipu, MiniMax": {
+   "country": "China",
+   "research": [
+    "Zhipu AI",
+    "MiniMax"
+   ],
+   "why": "Only listed pure-play AI labs",
+   "ticker": "2513.HK"
+  },
+  "Vertiv": {
+   "country": "United States",
+   "research": [
+    "Vertiv"
+   ],
+   "why": "Working on 800 V DC with Nvidia",
+   "ticker": "VRT"
+  },
+  "Oklo, NuScale": {
+   "country": "United States",
+   "research": [
+    "Oklo",
+    "NuScale Power"
+   ],
+   "why": "No revenue yet",
+   "ticker": "OKLO / SMR"
+  },
+  "InnoLight": {
+   "country": "China",
+   "research": [
+    "InnoLight"
+   ],
+   "why": "1.6T optics ramping",
+   "ticker": "300308.SZ"
+  },
+  "OpenAI": {
+   "country": "United States",
+   "research": [
+    "OpenAI"
+   ],
+   "why": "Flat for two months, about 20% under its own plan",
+   "ticker": "private"
+  },
+  "Anthropic": {
+   "country": "United States",
+   "research": [
+    "Anthropic"
+   ],
+   "why": "Up from about $9bn at the end of 2025",
+   "ticker": "private"
+  },
+  "Mistral": {
+   "country": "France",
+   "research": [
+    "Mistral"
+   ],
+   "why": "ASML holds about 11%",
+   "ticker": "private"
+  },
+  "Moonshot (Kimi)": {
+   "country": "China",
+   "research": [
+    "Moonshot AI"
+   ],
+   "why": "Backed by Alibaba and Tencent",
+   "ticker": "private"
+  }
+ },
+ "does": {
+  "Entegris": "Makes ultra-pure chemicals, filters and containers that keep chip factories clean; a single speck of dust can ruin a chip.",
+  "Almonty": "Mines tungsten, a very hard, heavy metal used in chip-making and in defence. Its main new mine is in South Korea.",
+  "BESI": "Builds machines that bond chips directly onto each other ('hybrid bonding'), a key step for stacking chips and memory.",
+  "ASM International": "Builds machines that lay down layers only a few atoms thick (atomic layer deposition), needed for the newest chips.",
+  "Nan Ya PCB": "Makes the boards and substrates that chips are mounted on; part of Taiwan's Formosa Plastics group.",
+  "KYEC": "Tests chips for other companies before they ship (King Yuan Electronics); a large tester of AI chips.",
+  "Credo": "Designs chips and cables that move data very fast between servers and switches inside a data centre.",
+  "Alchip": "Turns customers' AI chip designs into chips that TSMC can manufacture (design services).",
+  "Fabrinet": "Builds optical parts to order (devices that turn electrical signals into light) for Nvidia and others, mainly in Thailand.",
+  "Constellation": "The largest operator of nuclear power plants in the United States; sells power to data centres under long contracts.",
+  "Vistra": "A large US power producer (gas and nuclear plants) and electricity retailer, mostly in Texas.",
+  "Centrus": "Enriches uranium in the United States, including the higher-grade fuel (HALEU) that new small reactors need.",
+  "Prysmian": "The world's largest maker of power and data cables, including high-voltage cables laid under the sea.",
+  "Bloom Energy": "Makes fuel cells that produce electricity on site from gas, so a data centre can run without waiting for a grid connection.",
+  "Nebius": "A cloud company that rents out Nvidia AI computers; formed from the former international business of Yandex.",
+  "Oracle": "The database software company, now also building very large AI data centres, including for OpenAI.",
+  "Zhipu AI": "A Chinese AI lab that makes the GLM language models; listed in Hong Kong.",
+  "MiniMax": "A Chinese AI lab that makes chat, voice and video models.",
+  "Vertiv": "Makes the power and cooling equipment inside data centres: backup power, power distribution and liquid cooling.",
+  "Oklo": "Designs small nuclear reactors and plans to sell their power directly to customers; none is running yet.",
+  "NuScale Power": "Has the first small modular reactor design approved in the United States; no plant has been built yet.",
+  "InnoLight": "Makes optical transceivers, the small modules that turn electrical signals into light for links between AI servers.",
+  "OpenAI": "The AI lab behind ChatGPT. Private; rents its computing from Microsoft, Oracle and others.",
+  "Anthropic": "The AI lab behind Claude. Private; computes on Google's TPU chips, Amazon's Trainium chips and Nvidia GPUs.",
+  "Mistral": "A French AI lab making open and commercial language models. Private.",
+  "Moonshot AI": "A Chinese AI lab behind the Kimi assistant. Private."
+ }
+}

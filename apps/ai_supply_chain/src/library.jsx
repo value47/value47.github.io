@@ -10,7 +10,8 @@ import { CanvasRenderer } from "echarts/renderers";
 import data from "../data/chain.json";
 import explain from "../data/explain.json";
 import owners from "../data/owners.json";
-import does from "../data/does.json";
+import doesBase from "../data/does.json";
+import extra from "../data/extra.json";
 import fall from "../data/fall2026.json";
 import ev from "../data/events2026.json";
 
@@ -111,7 +112,15 @@ function ChokeTip() {
 }
 
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const BY_SLUG = Object.fromEntries(Object.keys(explain).map((k) => [slug(k), k]));
+const EXTRA = extra.companies;
+const does = { ...doesBase, ...extra.does };
+const ALIAS = { ...owners.alias, ...Object.fromEntries(Object.entries(EXTRA).map(([k, v]) => [k, v.research])) };
+const BY_SLUG = Object.fromEntries([...Object.keys(explain), ...Object.keys(EXTRA)].map((k) => [slug(k), k]));
+// the stage a table company belongs to (watch table; gap and labs tables by hand)
+const STAGE_OF = { ...Object.fromEntries(data.labs.map((l) => [l[0], "labs"])),
+  Vertiv: "systems", InnoLight: "systems", "Oklo, NuScale": "energy",
+  ...Object.fromEntries(data.watch.map((w) => [w[0], w[3]])) };
+const coHref = (name) => (BY_SLUG[slug(name)] ? `#stage-${STAGE_OF[name] || "labs"}/co-${slug(name)}` : null);
 
 function OwnerBlock({ name, multi }) {
   const o = owners.companies[name];
@@ -190,6 +199,47 @@ function WeeklyChart({ sym }) {
   );
 }
 
+let QTR = null;
+const loadQtr = () => (QTR ||= fetch("weekly/quarterly.json").then((r) => r.json()));
+function QuarterlyChart({ sym }) {
+  const ref = useRef(null);
+  const [q, setQ] = useState(undefined);
+  useEffect(() => { loadQtr().then((j) => setQ(j.companies[sym] || null)).catch(() => setQ(null)); }, [sym]);
+  useEffect(() => {
+    if (!q || !ref.current) return;
+    const text = cssVar("--md-sys-color-on-surface"), grid = cssVar("--md-sys-color-outline-variant");
+    const chart = echarts.init(ref.current);
+    const rows = q.q, scale = Math.max(...rows.map((r) => Math.abs(r[1] || 0))) >= 1e9 ? [1e9, "bn"] : [1e6, "m"];
+    const m = (i) => rows.map((r) => (r[i] != null && r[1] ? +((100 * r[i]) / r[1]).toFixed(1) : null));
+    const yoy = rows.map((r, i) => (i >= 4 && rows[i - 4][1] ? (r[1] / rows[i - 4][1] - 1) * 100 : null));
+    chart.setOption({
+      animation: false, textStyle: { color: text, fontFamily: cssVar("--font") }, color: ["#00696d", "#c77700", "#5c6bc0"],
+      legend: { top: 0, textStyle: { color: text } },
+      tooltip: { trigger: "axis", confine: true, formatter: (ps) => { const i = ps[0].dataIndex, r = rows[i];
+        return `Quarter to ${r[0]}<br>Revenue ${(r[1] / scale[0]).toFixed(2)} ${scale[1]} ${q.currency || ""}`
+          + (yoy[i] != null ? ` (${yoy[i] >= 0 ? "+" : "−"}${Math.abs(yoy[i]).toFixed(1)}% on a year before)` : "")
+          + ps.filter((p) => p.seriesIndex > 0 && p.value != null).map((p) => `<br>${p.seriesName} ${p.value}%`).join(""); } },
+      grid: { left: 48, right: 44, top: 36, bottom: 28 },
+      xAxis: { type: "category", data: rows.map((r) => r[0].slice(0, 7)), axisLabel: { color: text } },
+      yAxis: [{ type: "value", name: `${scale[1]} ${q.currency || ""}`, nameTextStyle: { color: text }, axisLabel: { color: text }, splitLine: { lineStyle: { color: grid } } },
+        { type: "value", name: "%", nameTextStyle: { color: text }, axisLabel: { color: text }, splitLine: { show: false } }],
+      series: [
+        { name: "Revenue", type: "bar", data: rows.map((r) => +(r[1] / scale[0]).toFixed(2)) },
+        { name: "Operating margin", type: "line", yAxisIndex: 1, data: m(2), connectNulls: true },
+        { name: "Net margin", type: "line", yAxisIndex: 1, data: m(3), connectNulls: true },
+      ],
+    });
+    const ro = new ResizeObserver(() => chart.resize()); ro.observe(ref.current);
+    return () => { ro.disconnect(); chart.dispose(); };
+  }, [q]);
+  return (
+    <div className="std-chart">
+      <div className="std-label">Quarterly results <span className="meta">· revenue (bars), operating and net margin (lines){q ? ` · last ${q.q.length} quarters reported` : ""}</span></div>
+      {q === undefined ? <p className="meta">Loading…</p> : q === null ? <p className="na">Quarterly results not available.</p> :
+        <div ref={ref} className="qchart" role="img" aria-label={`Quarterly revenue and margins of ${sym}`} />}
+    </div>);
+}
+
 const MEASURES = [
   ["revenue_growth", "Revenue growth", "Last fiscal year against the year before.", (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v * 100).toFixed(1)}%`],
   ["operating_margin", "Operating margin", "Share of each sale left after running costs (last 12 months).", (v) => `${(v * 100).toFixed(1)}%`],
@@ -227,6 +277,7 @@ function StandardView({ research, multi }) {
       {does[research] && <><div className="std-label">What it does</div><p className="does">{does[research]}</p></>}
       {sym === undefined ? <p className="meta">Loading…</p> : sym === null ? <p className="na">Not listed on a stock exchange: no price chart or market financials.</p> : <>
         <WeeklyChart sym={sym} />
+        <QuarterlyChart sym={sym} />
         <Measures sym={sym} />
       </>}
       {owners.companies[research] && <><div className="std-label">Who owns and runs it</div><OwnerBlock name={research} multi={false} /></>}
@@ -241,11 +292,12 @@ function CompanyPanel() {
   useEffect(() => { const f = () => setName(read()); addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   useEffect(() => { if (name && ref.current) ref.current.focus(); }, [name]);
   if (!name) return null;
-  const [country, what, why] = explain[name];
+  const ex = EXTRA[name];
+  const [country, what, why] = explain[name] || [ex.country, null, ex.why];
   const st = (location.hash.match(/^#stage-([a-z]+)/) || [])[1];
   const back = st ? `#stage-${st}` : "#map";
   const places = data.nodes.flatMap((n) => n.shares.filter((h) => h[0] === name).map((h) => ({ n, pct: h[3], tk: h[1] })));
-  const tickers = [...new Set(places.map((p) => p.tk).filter((t) => t && t !== "private" && t !== "state"))];
+  const tickers = [...new Set([...places.map((p) => p.tk), ex && ex.ticker].filter((t) => t && t !== "private" && t !== "state"))];
   const srcs = [...new Set(places.flatMap((p) => p.n.src || []))];
   const close = (e) => { if (e.key === "Escape") location.hash = back; };
   return (
@@ -256,18 +308,19 @@ function CompanyPanel() {
         </nav>
         <h2 id="co-h">{name}</h2>
         <p className="meta">{country}{tickers.length ? ` · listed as ${tickers.join(", ")}` : " · not listed on its own"}</p>
-        {owners.alias[name] && <>
-          {owners.alias[name].map((r) => <StandardView key={r} research={r} multi={owners.alias[name].length > 1} />)}
-          <p className="meta">Owners and leaders researched 21 Dec 2026 from filings, company pages and press. Grey text: weakly sourced or not found.</p>
+        {ALIAS[name] && <>
+          {ALIAS[name].map((r) => <StandardView key={r} research={r} multi={ALIAS[name].length > 1} />)}
+          {ALIAS[name].some((r) => owners.companies[r]) ? <p className="meta">Owners and leaders researched 21 Dec 2026 from filings, company pages and press. Grey text: weakly sourced or not found.</p>
+            : <p className="meta">Owners and leaders not yet researched for this company.</p>}
         </>}
-        <h3>What it is</h3><p>{what}</p>
+        {what && <><h3>What it is</h3><p>{what}</p></>}
         {why && <><h3>Why it matters</h3><p>{why}</p></>}
-        <h3>Where it sits in the chain</h3>
+        {places.length > 0 && <><h3>Where it sits in the chain</h3>
         <ul className="plain">{places.map((p) => (
           <li key={p.n.name}><a href={`#stage-${p.n.stage}`}>{stageName(p.n.stage)}</a> › {p.n.name}: <b>{p.pct}%</b> share by {p.n.basis}, {p.n.year}</li>))}</ul>
         <h3>Source of the share figure</h3>
         {srcs.length ? <ol className="src">{srcs.map((i) => <li key={i}><a href={data.sources[i][1]} rel="noopener">{data.sources[i][0]}</a></li>)}</ol>
-          : <p className="meta">Share from our research notes of December 2026, which cite industry estimates; no single public study found.</p>}
+          : <p className="meta">Share from our research notes of December 2026, which cite industry estimates; no single public study found.</p>}</>}
         <a className="chip" href={back}>Back</a>
       </aside>
     </div>
@@ -325,7 +378,7 @@ const StageExplorer = defineComponent({
             </div>
             <p className="intro">{stage.line} {stage.size}.</p>
             {nodes.length ? <div className="grid nodes">{nodes.map((n) => <NodeCard n={n} key={n.name} />)}</div>
-              : stage.id === "labs" ? <LabsTableBody /> : <p className="hint">Node shares for this stage are in the tables below.</p>}
+              : stage.id === "labs" ? <LabCards /> : <p className="hint">Node shares for this stage are in the tables below.</p>}
           </div>
         )}
       </div>
@@ -396,7 +449,7 @@ function SortTable({ columns, rows, caption }) {
     </div>
   );
 }
-const cellName = (name, tk, cc) => ({ text: name, node: <>{name}<span className="tk">{[tk, cc].filter(Boolean).join(" · ")}</span></> });
+const cellName = (name, tk, cc) => ({ text: name, node: <>{coHref(name) ? <a href={coHref(name)}>{name}</a> : name}<span className="tk">{[tk, cc].filter(Boolean).join(" · ")}</span></> });
 
 const WatchTable = defineComponent({
   name: "WatchTable", description: "Sortable list of companies with rising AI exposure, filterable by stage", props: z.object({}),
@@ -426,9 +479,25 @@ const GapTable = defineComponent({
   ),
 });
 
+function LabCards() {
+  return (
+    <div className="grid nodes">{data.labs.map(([n, rev, val, note]) => (
+      <div className="card outlined node" key={n}>
+        <div className="node-head"><h3><a href={coHref(n)}>{n}</a></h3></div>
+        <div className="size">Revenue about {fmtUsd(rev)} a year · private</div>
+        <div className="leader">Valuation <b>{val}</b></div>
+        <details className="more">
+          <summary>Notes and company sheet</summary>
+          <p className="note">{note}</p>
+          <p className="note">{does[(EXTRA[n] || {}).research ? EXTRA[n].research[0] : n]} <a href={coHref(n)}>Open the company sheet</a></p>
+        </details>
+      </div>))}
+      <p className="meta" style={{ gridColumn: "1 / -1" }}>Private companies; figures from company releases and press reports.</p>
+    </div>);
+}
 function LabsTableBody() { return (
     <SortTable columns={["Company", "Revenue run-rate", "Latest valuation", "Note"]}
-      rows={data.labs.map(([n, rev, val, note]) => [{ text: n }, { text: fmtUsd(rev) + " a year", sort: String(rev).padStart(8, "0") }, { text: val }, { text: note }])}
+      rows={data.labs.map(([n, rev, val, note]) => [cellName(n), { text: fmtUsd(rev) + " a year", sort: String(rev).padStart(8, "0") }, { text: val }, { text: note }])}
       caption="Private companies; figures from company releases and press reports." />
   ); }
 
