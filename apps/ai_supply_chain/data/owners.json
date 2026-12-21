@@ -1367,6 +1367,352 @@
      "date": "accessed 2026-12"
     }
    ]
+  },
+  "Celestica": {
+   "hq_country": "Canada (Toronto)",
+   "main_plants": "Thailand, Malaysia, China, Mexico, USA, Czech Republic, Ireland, Japan (general knowledge, not re-verified)",
+   "listed": "TSX and NYSE: CLS",
+   "owners": "FMR LLC 6.4%; BlackRock 5.5% (proxy table as of 27 Mar 2026). No controlling holder; widely held by institutions.",
+   "ceo": "Robert (Rob) Mionis, President and CEO (since 2015 per general knowledge; tenure 11.3 years per Simply Wall St 2026-12-21)",
+   "chair": "Rob Mionis, Chair from May 2026 (annual meeting 19 May 2026); replaced Michael Wilson. Lead independent director: Laurette Koellner.",
+   "control": "Widely held by institutions; no controlling shareholder; the CEO is now also chair.",
+   "sources": [
+    {
+     "title": "Celestica 2026 proxy (stocktitan copy)",
+     "url": "https://www.stocktitan.net/sec-filings/CLS/def-14a-celestica-inc-definitive-proxy-statement-63edaa8e77a8.html",
+     "date": "2026-04-09"
+    },
+    {
+     "title": "Celestica chair succession release",
+     "url": "https://lite.aol.com/tech/story/0022/20260324/9677868.htm",
+     "date": "2026-03-24"
+    },
+    {
+     "title": "Simply Wall St management",
+     "url": "https://simplywall.st/stocks/ca/tech/tsx-cls/celestica-shares/management",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "Arista Networks": {
+   "hq_country": "USA (Santa Clara, CA)",
+   "main_plants": "Design in USA, India, Ireland, Vancouver; manufacturing outsourced (contract makers in Asia, Mexico) (general knowledge)",
+   "listed": "NYSE: ANET",
+   "owners": "Bechtolsheim Family Trust (Andy Bechtolsheim) 14.6%; BlackRock 5.9% (13G of Jan 2024); Jayshree Ullal 2.3%. Executives and directors 2.7% as a group.",
+   "ceo": "Jayshree Ullal, CEO since 2008 (President 2008, CEO since); proxy dated 2026-04-16",
+   "chair": "Jayshree Ullal, Chairperson since December 2023. A lead independent director exists (name not extracted).",
+   "control": "No single controller; co-founder Bechtolsheim holds about 15% and the CEO-chair about 2%, the rest is institutional.",
+   "sources": [
+    {
+     "title": "Arista 2026 proxy statement (DEF 14A)",
+     "url": "https://s21.q4cdn.com/861911615/files/doc_financials/2026/ar/AristaNetworksInc_20260416_DEF-14A-002.pdf",
+     "date": "2026-04-16"
+    }
+   ]
+  },
+  "Cisco Systems": {
+   "hq_country": "USA (San Jose, CA)",
+   "main_plants": "Mostly contract manufacturers (Mexico, China, Thailand, Malaysia, Vietnam etc.); own sites in USA, India, Belgium (general knowledge)",
+   "listed": "Nasdaq: CSCO",
+   "owners": "BlackRock 8.9% (13G Jan 2024); Vanguard Capital Management 7.2% (13G 29 Apr 2026). Widely held by index funds.",
+   "ceo": "Chuck Robbins, CEO (since July 2015, general knowledge; signs 2026 proxy as Chair and CEO)",
+   "chair": "Chuck Robbins, Chair and CEO (chair since Dec 2015, general knowledge). Lead Independent Director: Michael Capellas.",
+   "control": "Widely held, mostly by index funds and institutions; no controlling holder.",
+   "sources": [
+    {
+     "title": "Cisco 2026 proxy statement",
+     "url": "https://www.cisco.com/c/dam/en_us/about/annual-report/2026-cisco-proxy.pdf",
+     "date": "2026-10-29"
+    }
+   ]
+  },
+  "Asia Vital Components": {
+   "hq_country": "Taiwan (New Taipei)",
+   "main_plants": "Taiwan, China (Dongguan, Shenzhen), Vietnam (general knowledge)",
+   "listed": "TWSE: 3017",
+   "owners": "Furukawa Electric 12.26%; New Labor Pension Scheme (Taiwan) 6.96%; BlackRock 5.02% (Simply Wall St / S&P, 2026-12-21). Insiders 0.25%.",
+   "ceo": "Ching-Hang Shen, Chairman, President, CEO and GM (tenure about 27 years)",
+   "chair": "Ching-Hang Shen",
+   "control": "Founder-manager runs it but holds little stock; Furukawa Electric is the largest holder, then Taiwan pension funds and foreign index funds.",
+   "sources": [
+    {
+     "title": "Simply Wall St ownership",
+     "url": "https://simplywall.st/stocks/tw/tech/twse-3017/asia-vital-components-shares/ownership",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Simply Wall St management",
+     "url": "https://simplywall.st/stocks/tw/tech/twse-3017/asia-vital-components-shares/management",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "Delta Electronics": {
+   "hq_country": "Taiwan (Taipei)",
+   "main_plants": "Taiwan, China, Thailand, India, Mexico, Slovakia, Netherlands, Japan (general knowledge)",
+   "listed": "TWSE: 2308",
+   "owners": "Deico International 10.30%; Hong Kong Shangxiangda International 10.30%; Deltron Holding 8.40% (Simply Wall St 2026-12-21). Chairman Ping Cheng personally 2.14% (AGM handbook 2026). Founder Cheng family holdings sit behind these vehicles (attribution not verified).",
+   "ceo": "CEO not found. President: Simon Chang (named in 2026 AGM minutes). Yancey Hai is a director (0.02%).",
+   "chair": "Ping Cheng, Chairman (named as chairman of the 28 May 2026 AGM)",
+   "control": "The Cheng family and founder-linked holding companies are the largest block (about 29% via three vehicles, not verified as one group); the rest is Taiwan pension funds and foreign index funds.",
+   "sources": [
+    {
+     "title": "Delta 2026 AGM minutes",
+     "url": "https://filecenter.deltaww.com/ir/download/calendar/20260528_Minutes of 2026AGM_Eng.pdf",
+     "date": "2026-05-28"
+    },
+    {
+     "title": "Delta 2026 AGM handbook",
+     "url": "https://filecenter.deltaww.com/ir/download/calendar/2026 Annual General Shareholders Meeting Handbook_En.pdf",
+     "date": "2026"
+    },
+    {
+     "title": "Simply Wall St ownership",
+     "url": "https://simplywall.st/stocks/tw/tech/twse-2308/delta-electronics-shares/ownership",
+     "date": "2026-12-21"
+    }
+   ]
+  },
+  "Amazon": {
+   "hq_country": "USA (Seattle, WA)",
+   "main_plants": "USA, Europe, India, Japan, Brazil etc.: fulfilment and AWS data centres worldwide",
+   "listed": "Nasdaq: AMZN",
+   "owners": "Jeff Bezos 8.8% (950.4m shares, 24 Feb 2026; a Dec 2026 source says gifts lowered it to about 8.1%); Vanguard 7.2% and BlackRock 5.9% (proxy figures rest on 2024 filings; later sources about 7-8% and about 7%).",
+   "ceo": "Andy Jassy, President and CEO (since July 2021, general knowledge; proxy 2026 confirms in role)",
+   "chair": "Jeff Bezos, Executive Chair (Chair since 1994; Executive Chair since July 2021)",
+   "control": "Founder Bezos is the largest holder at about 8-9% with one vote per share; otherwise held by index funds. No supervoting stock.",
+   "sources": [
+    {
+     "title": "Amazon 2026 proxy statement",
+     "url": "https://s2.q4cdn.com/299287126/files/doc_financials/2026/ar/Amazon-2026-Proxy-Statement.pdf",
+     "date": "2026-04-09"
+    },
+    {
+     "title": "sec-api holders Q3 2026 analysis",
+     "url": "https://sec-api.io/insights/who-holds-amazon-com-inc-amzn-top-13f-holders-at-q3-2026-bezos-8-1-vanguard-7-9-sec-filing-analysis",
+     "date": "2026-12-11"
+    }
+   ]
+  },
+  "Microsoft": {
+   "hq_country": "USA (Redmond, WA)",
+   "main_plants": "USA and data centres worldwide; devices made by contractors in Asia",
+   "listed": "Nasdaq: MSFT",
+   "owners": "Vanguard Capital Management 7.48%; BlackRock 7.30% (as of 30 Sep 2026, proxy 2026). No third holder above 5%. Ballmer and Gates not in the 5% table (Ballmer is understood to hold about 4%, not verified here).",
+   "ceo": "Satya Nadella, CEO since February 2014",
+   "chair": "Satya Nadella, Chairman (since June 2021, general knowledge; 2026 proxy letter signed as Chairman and CEO). Lead Independent Director: Sandra Peterson.",
+   "control": "Widely held by index funds; no controlling shareholder.",
+   "sources": [
+    {
+     "title": "Microsoft 2026 proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312626427849/d61756ddef14a1.pdf",
+     "date": "2026-10-21"
+    }
+   ]
+  },
+  "Alphabet": {
+   "hq_country": "USA (Mountain View, CA)",
+   "main_plants": "USA, Europe, Asia: data centres and offices worldwide",
+   "listed": "Nasdaq: GOOGL (Class A), GOOG (Class C); Class B unlisted",
+   "owners": "Larry Page 46.5% of Class B, 27.4% of total votes; Sergey Brin 42.9% of Class B, 25.3% of votes (combined about 52.7% of votes); BlackRock 6.1% of Class A, 2.5% of votes. Vanguard no longer reports beneficial ownership after a Jan 2026 realignment.",
+   "ceo": "Sundar Pichai, CEO of Alphabet since December 2019",
+   "chair": "John L. Hennessy, non-executive Chair (since Feb 2018 per Wikipedia; 2026 proxy confirms the role)",
+   "control": "Founders Page and Brin together control a majority of votes through 10-vote Class B shares while owning a much smaller share of the equity.",
+   "sources": [
+    {
+     "title": "Alphabet 2026 proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+     "date": "2026-04-24"
+    },
+    {
+     "title": "Wikipedia: Alphabet Inc.",
+     "url": "https://en.wikipedia.org/wiki/Alphabet_Inc.",
+     "date": "accessed 2026-12-21, undated"
+    }
+   ]
+  },
+  "Meta Platforms": {
+   "hq_country": "USA (Menlo Park, CA)",
+   "main_plants": "USA, Ireland, Denmark, Sweden, Singapore etc.: data centres",
+   "listed": "Nasdaq: META",
+   "owners": "Mark Zuckerberg 99.8% of Class B (341.8m shares), 60.8% of total voting power; BlackRock 7.2% of Class A (2.8% of votes); Fidelity (FMR) 6.1% of Class A (2.4% of votes). Vanguard not listed (13G/A of 27 Mar 2026 reports none).",
+   "ceo": "Mark Zuckerberg, founder CEO (since 2004)",
+   "chair": "Mark Zuckerberg, Chairman and CEO",
+   "control": "Zuckerberg holds about 61% of votes through 10-vote Class B shares and can decide any shareholder vote alone.",
+   "sources": [
+    {
+     "title": "Meta 2026 proxy statement",
+     "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+     "date": "2026-04-16"
+    }
+   ]
+  },
+  "Mitsubishi Heavy Industries": {
+   "hq_country": "Japan (Tokyo)",
+   "main_plants": "Japan (Nagasaki, Kobe, Takasago, Yokohama, Nagoya), Canada, USA, Thailand (partly general knowledge; Wikipedia)",
+   "listed": "Tokyo Stock Exchange 7011 (also Fukuoka)",
+   "owners": "BlackRock 7.12%; Nomura Asset Management 3.98%; Vanguard Capital Management 3.72% (Simply Wall St 2026-12-21). Top 25 hold 37.6%.",
+   "ceo": "Eisaku Ito, President and CEO (about 1.7 years in post, so since about April 2025; exact date not found)",
+   "chair": "Seiji Izumisawa, Chairman (Simply Wall St 2026-12-21; Wikipedia still shows older names)",
+   "control": "Widely held by asset managers, trust banks and Japanese institutions; no controlling holder; sits in the Mitsubishi group.",
+   "sources": [
+    {
+     "title": "Simply Wall St ownership",
+     "url": "https://simplywall.st/stocks/jp/capital-goods/tse-7011/mitsubishi-heavy-industries-shares/ownership",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Simply Wall St management",
+     "url": "https://simplywall.st/stocks/jp/capital-goods/tse-7011/mitsubishi-heavy-industries-shares/management",
+     "date": "2026-12-21"
+    },
+    {
+     "title": "Wikipedia: Mitsubishi Heavy Industries",
+     "url": "https://en.wikipedia.org/wiki/Mitsubishi_Heavy_Industries",
+     "date": "accessed 2026-12-21, undated"
+    }
+   ]
+  },
+  "Kazatomprom": {
+   "hq_country": "Kazakhstan (Astana)",
+   "main_plants": "Kazakhstan (in-situ leach mines in Kyzylorda, Turkistan, Akmola regions); JVs Inkai (Cameco), Katco (Orano)",
+   "listed": "London Stock Exchange (GDRs): KAP; Astana International Exchange: KAP; KASE",
+   "owners": "Samruk-Kazyna 62.99%; Ministry of Finance 12.01%; free float about 25% (Wikipedia, citing July 2024 update; share for Samruk recorded 62.99%).",
+   "ceo": "Meirzhan Yussupov, Chairman of the Management Board; latest found: Nov 2025. A 'management change' RNS appeared 25 and 27 Nov 2026 (body not retrieved); several board members were removed or detained in Nov 2026.",
+   "chair": "Board of Directors chair not found",
+   "control": "The Kazakh state controls it (about 75% via Samruk-Kazyna and the Finance Ministry); Samruk-Kazyna's own head was replaced on 1 Dec 2026 after a corruption probe.",
+   "sources": [
+    {
+     "title": "Wikipedia: Kazatomprom",
+     "url": "https://en.wikipedia.org/wiki/Kazatomprom",
+     "date": "accessed 2026-12-21, undated"
+    },
+    {
+     "title": "Trend.az on management changes",
+     "url": "https://www.trend.az/casia/kazakhstan/4251493.html",
+     "date": "2026-11"
+    },
+    {
+     "title": "KASE: Samruk-Kazyna management change",
+     "url": "https://kase.kz/en/information/news/show/1582076",
+     "date": "2026-12-07"
+    },
+    {
+     "title": "LSE RNS headline",
+     "url": "https://www.londonstockexchange.com/en/news/article/KAP/kazatomprom-announces-management-changes/4f53-4a-62-6b-ea-4771bb",
+     "date": "2026-11-25"
+    }
+   ]
+  },
+  "Cameco": {
+   "hq_country": "Canada (Saskatoon, Saskatchewan)",
+   "main_plants": "Canada (McArthur River/Key Lake, Cigar Lake, Blind River, Port Hope), USA (Nebraska, Wyoming), Kazakhstan (Inkai 40%); 49% of Westinghouse",
+   "listed": "TSX: CCO; NYSE: CCJ",
+   "owners": "Largest holders not found. Widely held by institutions; Brookfield co-owns Westinghouse (51%), not Cameco shares.",
+   "ceo": "Tim Gitzel (cameco.com/about/leadership, undated; latest found: 2026-12-21 page view)",
+   "chair": "Catherine Gignac (cameco.com/about/leadership, undated)",
+   "control": "Widely held public company, no controlling holder; privatised by Canadian governments in 2002.",
+   "sources": [
+    {
+     "title": "Cameco leadership page",
+     "url": "https://www.cameco.com/about/leadership",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Wikipedia: Cameco",
+     "url": "https://en.wikipedia.org/wiki/Cameco",
+     "date": "accessed 2026-12-21, undated"
+    }
+   ]
+  },
+  "Rosatom": {
+   "hq_country": "Russia (Moscow)",
+   "main_plants": "Russia (nuclear plants, Novouralsk, Zelenogorsk, Angarsk, Seversk enrichment/fuel sites, Mayak); builds abroad: Turkey (Akkuyu), Belarus, Egypt, India, Iran",
+   "listed": "state-owned (state corporation, no shares)",
+   "owners": "Russian Federation, 100% (state corporation under federal law)",
+   "ceo": "Alexey Likhachev, Director General since 5 Oct 2016 (Wikipedia, undated; latest found)",
+   "chair": "Supervisory board chair: Sergey Kiriyenko (Wikipedia, undated; not verified in a 2026 source)",
+   "control": "The Russian state through the Kremlin-appointed Director General and supervisory board.",
+   "sources": [
+    {
+     "title": "Wikipedia: Rosatom",
+     "url": "https://en.wikipedia.org/wiki/Rosatom",
+     "date": "accessed 2026-12-21, undated"
+    }
+   ]
+  },
+  "Urenco": {
+   "hq_country": "UK (Stoke Poges, Buckinghamshire)",
+   "main_plants": "Netherlands (Almelo), UK (Capenhurst), Germany (Gronau), USA (Eunice, New Mexico)",
+   "listed": "private (unlisted, owned by two governments and two utilities); bonds only",
+   "owners": "UK Government Investments 33.3%; Ultra-Centrifuge Nederland (Dutch state) 33.3%; Uranit (E.ON 16.5% and RWE 16.5%) (Wikipedia, undated).",
+   "ceo": "Boris Schucht, CEO since May 2019 (urenco.com)",
+   "chair": "Justin Manson, Chairman since July 2024 (urenco.com)",
+   "control": "Two governments (UK, Netherlands) hold two thirds; German utilities E.ON and RWE one third via Uranit; a 1970 treaty governs the group.",
+   "sources": [
+    {
+     "title": "Urenco board page",
+     "url": "https://www.urenco.com/investors/our-governance/our-board-and-committees",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Wikipedia: Urenco Group",
+     "url": "https://en.wikipedia.org/wiki/Urenco_Group",
+     "date": "accessed 2026-12-21, undated"
+    },
+    {
+     "title": "Urenco FY2025 results",
+     "url": "https://www.investegate.co.uk/announcement/rns/urenco-finance-n-v--sr87/urenco-group-full-year-2025-audited-results-/9470260",
+     "date": "2026"
+    }
+   ]
+  },
+  "CNNC (China National Nuclear Corporation)": {
+   "hq_country": "China (Beijing)",
+   "main_plants": "China (Qinshan, Changjiang, Fuqing and other plants; Lop Nur and fuel-cycle sites); exports e.g. Pakistan",
+   "listed": "state-owned (listed subsidiaries exist, e.g. China Nuclear Engineering; not verified here)",
+   "owners": "Chinese State Council via SASAC, 100% (Wikipedia, undated)",
+   "ceo": "not found",
+   "chair": "not found (Wikipedia lists Sun Qin as president, undated and likely stale)",
+   "control": "The Chinese state through SASAC and the Communist Party; its leaders are appointed by the party.",
+   "sources": [
+    {
+     "title": "Wikipedia: China National Nuclear Corporation",
+     "url": "https://en.wikipedia.org/wiki/China_National_Nuclear_Corporation",
+     "date": "accessed 2026-12-21, undated"
+    }
+   ]
+  },
+  "Orano": {
+   "hq_country": "France (Chatillon, Paris area)",
+   "main_plants": "France (La Hague, Tricastin, Melox), USA (Oak Ridge project), Niger, Kazakhstan (Katco), Canada, Mongolia",
+   "listed": "private; unlisted equity, bonds listed (Euronext Paris)",
+   "owners": "French state about 90%; JNFL 5%; MHI 5% (Wikipedia, undated; a 2025-26 capital change was not checked).",
+   "ceo": "Nicolas Maes, CEO since 15 Nov 2023 (still CEO in 2026 results, Feb 2026)",
+   "chair": "Claude Imauven (reappointed 28 Apr 2022 for four years, ending at the AGM on 2025 accounts); successor not found, latest found",
+   "control": "The French state controls it almost fully and appoints most directors.",
+   "sources": [
+    {
+     "title": "Orano board page",
+     "url": "https://www.orano.group/en/group/organization/board-of-directors",
+     "date": "accessed 2026-12-21"
+    },
+    {
+     "title": "Orano annual report 2025",
+     "url": "https://www.orano.group/finance-raa/2025/en/293/",
+     "date": "2026"
+    },
+    {
+     "title": "Orano 2025 results",
+     "url": "https://www.orano.group/en/news/news-group/2026/february/annual-results-2025",
+     "date": "2026-02-20"
+    },
+    {
+     "title": "Wikipedia: Orano",
+     "url": "https://en.wikipedia.org/wiki/Orano",
+     "date": "accessed 2026-12-21, undated"
+    }
+   ]
   }
  },
  "alias": {
@@ -1516,11 +1862,60 @@
    "Marvell Technology"
   ],
   "Ethernet (Celestica, Nvidia, Arista, Cisco)": [
-   "Nvidia"
+   "Celestica",
+   "Nvidia",
+   "Arista Networks",
+   "Cisco Systems"
+  ],
+  "Asia Vital Components": [
+   "Asia Vital Components"
+  ],
+  "Delta Electronics": [
+   "Delta Electronics"
+  ],
+  "Amazon AWS": [
+   "Amazon"
+  ],
+  "Amazon": [
+   "Amazon"
+  ],
+  "Microsoft Azure": [
+   "Microsoft"
+  ],
+  "Microsoft": [
+   "Microsoft"
+  ],
+  "Google Cloud": [
+   "Alphabet"
+  ],
+  "Alphabet": [
+   "Alphabet"
+  ],
+  "Meta": [
+   "Meta Platforms"
   ],
   "GE Vernova, Siemens Energy, Mitsubishi Heavy": [
    "GE Vernova",
-   "Siemens Energy (now branded Omterra)"
+   "Siemens Energy (now branded Omterra)",
+   "Mitsubishi Heavy Industries"
+  ],
+  "Kazakhstan (Kazatomprom)": [
+   "Kazatomprom"
+  ],
+  "Canada (Cameco …)": [
+   "Cameco"
+  ],
+  "Rosatom": [
+   "Rosatom"
+  ],
+  "Urenco": [
+   "Urenco"
+  ],
+  "CNNC": [
+   "CNNC (China National Nuclear Corporation)"
+  ],
+  "Orano": [
+   "Orano"
   ],
   "Hyosung Heavy Industries": [
    "Hyosung Heavy Industries"
